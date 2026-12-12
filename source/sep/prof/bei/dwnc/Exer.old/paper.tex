@@ -1,0 +1,239 @@
+% Christine Ecker May 95
+% Dimitri Bevc May 93
+% Mihai Popovici April 92
+\def\figdir{.}
+\righthead{Computer Assignment 6}
+\lefthead{GP284} 
+\email{christin@sep.stanford.edu}
+\title{LAB 6: Phase shift downward and upward continuation}
+\author{Due: Wednesday May 31, 1995}
+\mhead{Name: Shifty}
+
+
+\boxit{
+In this exercise you are provided with a modified version of the phase shift
+migration and modeling programs found in {\em Basic Earth Imaging} (BEI).
+The program has been arranged so that it outputs snapshots of a
+wavefield as it is upward continued and downward continued.
+This week's programming task will be to add depth variable velocity to
+the phase shift program.
+This lab will also serve to introduce you to {\tt seplib} programs
+and get you used to running them from the command line.}
+
+\INT
+As usual, you can view the interactive version of this document by going
+to your {\tt hw6} directory and typing {\tt cake read}.
+You can do most of this lab by clicking on buttons within this document;
+However, you will have to run some {\tt seplib} programs from the command line
+to select frames from the movies you are going to generate and to print
+your results. {\tt seplib} is a set of subroutines and programs for data 
+processing and display.  Some of the programs you will use are
+{\tt Window}, {\tt Wiggle}, {\tt Tube} and {\tt Pspen}. You can get information
+about these programs by typing the program name on the command line without
+any arguments or by typing {\tt man programname}.
+
+The RATFOR files that generate the figures in this document are
+{\tt Phase.rs}, \GPROG{phaseshift}, \GPROG{phasevofz}.   
+The programs use {\tt ft1axis()} and {\tt ft2axis()} (BEI Chapter 6)
+to perform Fourier transforms. 
+Downward  continuation is carried out by multiplying the 
+wavefield by a complex exponential.  
+After several downward continuation steps the wavefield is
+Fourier transformed back into time-space domain and
+a snapshot of it is saved as a frame in a movie file.
+
+\activeplot{modimg}{width=6.0in,height=3.5in}{.}{Phase shift modeling
+(left) and phase shift migration (right) of a simple synthetic.}
+
+\activeplot{vofz}{width=6.0in,height=3.5in}{.}{Phase shift modeling
+(left) and phase shift migration (right) of a simple synthetic.
+Change {\tt phasevofz()} so that this Figure shows the result of
+migration and modeling with depth variable velocity.}
+
+\newpage
+\mhead{ASSIGNMENT}
+\begin{itemize}
+\item[1.] 
+	In this section we will go through a step by step explanation
+	of how one of the movies you will be looking at is generated.
+	\begin{itemize}
+	\item[i.]	
+	Compile the program {\tt Phase.x} by typing
+        {\tt cake Phase.x}.  
+	\item[ii.]
+	Generate a synthetic model with
+	velocity $v=2000\,m/s$ by typing {\tt cake Model.H}.
+	The program {\tt Phase.x} executes and produces a file
+	called {\tt Model.H} which contains the zero-offset modeled
+        data. The program also produces an auxiliary file {\tt up.H}
+        which contains snapshots from the upward continued wavefield.
+	\item[iii.]
+	Convert this file to a {\tt vplot} file by typing {\tt cake up.v3}.
+	\item[iv.]
+	Now you can view the file by typing {\tt tube up.v3}
+	\end{itemize}
+	This is the same sequence of events that occurs if
+	you type {\tt cake read}. If you are looking at the interactive
+	version of this document, you don't have to go through the
+	above steps. You can just click on the following button
+	\syscall{{\bf MOVIES}}{xtpanel -file movies.xtp} and pop up
+	an {\tt xtpanel}.  You can then choose the movie you want to see.
+	If you don't want to do the lab interactively using {\tt xtpanel},
+	follow the procedure outlined above.
+
+	For the next steps you will have to quit the interactive document
+	and run some programs from the command line.
+	\begin{itemize}
+	\item[a.]
+        Use a program called {\tt Window} to extract the $6th$
+	frame of the movie by typing
+        {\tt Window n3=1 f3=5 < up.H > j1.H}. 
+	\item[b.]
+        Display the frame using the  program {\tt Wiggle} by 
+	typing {\tt Wiggle poly=y <j1.H | Tube}.
+	(If you prefer raster plots type 
+	{\tt Taplot < j1.H | Ta2vplot | Tube}).
+	\item[c.]
+	You can print the frame by typing
+	{\tt Wiggle poly=y <j1.H | Pspen}. 
+	(If you prefer raster plots type 
+	{\tt Taplot < j1.H | Ta2vplot | Pspen}).
+	\end{itemize}
+	Hand in a hardcopy of
+	your favorite snapshot (experiment with different values
+	for the parameter {\tt f3}) and mark artifacts.
+
+\item[2.] Downward continue the zero-offset model by typing {\tt cake Image.H}. 
+        You will generate a file called {\tt down.H} that you 
+	can view by following the same procedure as was outlined above
+	in steps {\tt iii} and {\tt iv}.
+	(just replace {\tt up} with {\tt down} in the commands).
+
+	Make a hardcopy 
+	of your favorite snapshot using {\tt Window} and {\tt Wiggle}.
+        Hand in the
+	hardcopy and mark artifacts.  You can look at the original 
+	model used to produce the zero-offset section by typing
+        {\tt Wiggle poly=y < Spike.H | Tube}.
+	You can compare it with the migrated image {\tt Image.H}.
+
+\item[3.] Change the program, so that it can model a depth-variable
+	  velocity.
+	  You can do this from the interactive document by clicking
+	  the following button
+	\syscall{{\bf MODIFY}}{xtpanel -file modify.xtp} to pop up
+	an {\tt xtpanel} or you can edit the program by typing
+	{\tt vi phasevofz.rt}
+	  To test your program, use only 2 velocities:
+	  {\tt vel=2000.} in the upper half of the model and  
+	  twice that velocity in the lower half of the model. 
+
+	  \begin{itemize}
+	  \item[i.]
+	  Compile the program by typing {\tt cake Phasevofz.x}.
+	  \item[ii.]
+	  Generate the synthetic model by typing {\tt cake Model2.H}.
+	  The program will execute and create a file called {\tt Model2.H}.
+	  The program also produces an auxiliary file {\tt up2.H}
+	  which contains snapshots from the upward continued wavefield.
+	  \item[iii.]
+	  Convert this file to a {\tt vplot} file by typing {\tt cake up2.v3}.
+	  \item[iv.]
+	  View the file by typing {\tt tube up2.v3}.
+	  \end{itemize}
+
+	Use {\tt Window} and {\tt Wiggle} again and
+	  hand in a hardcopy of a relevant snapshot in the upward 
+	  continuation sequence. When you type {\tt cake read} or
+	  {\tt cake print} the result of your modification to
+	  \GPROG{phasevofz} should get included in the document as
+	  Figure~\FIG{vofz}.
+
+\item[4.] Downward continue your zero-offset section using the same
+          depth-variable velocity by typing {\tt cake Image2.H}. 
+	  You will generate a file called {\tt down2.H} that you 
+	  can view by following the same procedure as outlined above
+	  in steps {\tt iii} and {\tt iv}.
+	  (just replace {\tt up2} with {\tt down2} in the commands).
+
+	  Hand in a hardcopy of a 
+          relevant snapshot in the downward 
+	  continuation sequence. 
+
+\end{itemize}
+
+\mhead{QUESTIONS}
+
+\shead{Question 1}
+Imagine that you have a seismic survey which corresponds to the
+geometry and propagation velocity of Figure~\FIG{modimg}.
+What is the maximum angle of propagation that can be observed from a
+reflection point at two way travel time depth $\tau = 0.15 s$ and horizontal
+position $x = 160 m$? How about travel time depth $\tau = 0.3 s$ and
+horizontal position $x = 320 m$? ( If this question sounds familiar, check
+Lab 4!)
+
+
+\shead{Question 2}
+Why are the first couple of frames of the upward continuation movie
+blank?
+
+
+\shead{Question 3}
+Look at the downward continuation movie and compare frames $0$ and $14$.
+Notice any similarity? Explain the relationship between these two frames
+and why frame $14$ looks the way it does.
+You can either press the following button to view the movie, or you can
+type {\tt cake down.v3} on the command line if the {\tt v3} file exists.
+\syscall{{\bf MOVIES}}{xtpanel -file movies.xtp}
+
+
+\shead{Question 4}
+Mark where the imaging condition is invoked in \GPROG{phaseshift}.
+
+
+\shead{Question 5}
+If you programmed $v(z)$ correctly in {\tt phasevofz()}, you should notice that
+the deepest diffractor in Figure~\FIG{vofz} looks different than the 
+shallower diffractors.  Explain how it looks different and why it looks
+different.
+
+
+\shead{EXTRA CREDIT}
+Elliminate the artifacts in the image and model.
+Hint: use the {\tt seplib} program {\tt Pad}.  Type {\tt Pad} or 
+{\tt man Pad} on the command line to find out about this program.
+
+
+\shead{HAND IN}
+
+Remember to enter your name on the paper.
+\syscall{{vi paper.tex}}{xterm -e vi paper.tex}
+Once your figures and answers are all in place, and you have
+done a {\tt cake view} to check that they are OK, then type {\tt cake print}
+or press the following button.
+\syscall{{\bf PRINT and CLEAN}}{cake print ; cake clean}
+The paper will be printed on the
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figure and comments.
+Don't forget to
+turn in the movie frames that you were asked to produce in steps
+1 through 4 of the assignment.
+Remember to type {\tt cake clean} when you are done!
+
+\newpage
+
+
+\mhead{PROGRAMS}
+
+The main program {\tt Phase.rs}, written in saw-ratfor, 
+handles all the in/output of
+parameters and data. It calls the modeling and migration subroutine 
+{\tt phaseshift.rt} or {\tt phasevofz.rt}.
+In order to program $v(z)$, modify {\tt phasevofz.rt}.
+You don't have to change the main program, all necessary changes can be made
+in the subroutine.
+
+\small
+\gprogblock{phaseshift}{phaseshift.rt}
+\gprogblock{phasevofz}{phasevofz.rt}

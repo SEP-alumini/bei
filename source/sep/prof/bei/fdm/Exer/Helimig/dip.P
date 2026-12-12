@@ -1,0 +1,12 @@
+# The parameters my dip filter program takes are a bit strange.
+# ang1-4 define a band of angles (about the vertical) that are rejected.
+#
+#        ang1       ang4
+#     _____           ______
+#          \         /
+#           \       /
+#            \_____/    
+#           ang2  ang3  
+
+ang1=-45 ang2=-20 ang3=20 ang4=45 
+pass=0 angle=1

@@ -1,0 +1,66 @@
+ 
+ 
+# NMO stacking velocity transform 
+ 
+
+subroutine vnmo(cmp,nt,nx, t0,dt, x0,dx, v0,dv,nv, vscan1)
+
+integer		nt,nx,nv
+real		t0,dt, x0,dx, v0,dv 
+real		cmp(nt,nx), vscan1(nt,nv)
+integer 	it,ix,iv,iz,it1,it2,it3,nz
+real		eps,x,z,z2,s,t,df,xmin,sx,sx2,wx,wz
+real		a1,a2,a3,amp1,amp2
+temporary	real	vscan2(nt,nv), xx(nx),zz(nt),zz2(nt),slow(nv)
+temporary	real	wxx(nx)
+
+eps= 1.0e-12
+df= 1./dt
+nz= nt
+
+do ix=1,nx { xx(ix)= abs( x0 + (ix-1)*dx ) }
+do it=1,nt { zz(it)= t0 + (it-1)*dt }
+do it=1,nt { zz2(it)= zz(it)*zz(it) }
+do iv=1,nv { slow(iv)= 1./(v0 + (iv-1)*dv + eps) }
+
+xmin= min(abs(x0), abs(x0+(nx-1)*dx) )
+do ix=1,nx { wxx(ix)= sqrt( xx(ix)/(xmin+eps) ) }
+
+do iv=1,nv { do it=1,nt {
+  vscan1(it,iv)= 0.
+  vscan2(it,iv)= 0.
+}}
+
+
+do iv=1,nv {  
+  s= slow(iv)
+
+  do ix=1,nx {  
+    x= xx(ix); 	sx= s*x; 	sx2= sx*sx;	wx= wxx(ix);
+
+    do iz=1,nz {  
+      z= zz(iz)
+      z2= zz2(iz)
+      t= sqrt( z2 + sx2)
+      it2= (t-t0)*df + 1.5
+      if( it2 .lt. 2 ) goto 10 
+      if( it2 .gt. (nt-1) ) goto 10 
+      it1= it2-1;	it3= it2+1;
+      a1= cmp(it1,ix);	a2= 2*cmp(it2,ix);	a3= cmp(it3,ix);
+      wz= 1./(t*t+dt)
+      amp1= wx*wz*0.25*( a1 + a2 + a3 )
+      amp2= amp1*amp1
+      vscan1(iz,iv)= amp1 + vscan1(iz,iv)
+      vscan2(iz,iv)= amp2 + vscan2(iz,iv)
+10  continue 
+    }
+  }
+}
+
+	
+do iv=1,nv {  do it=1,nt {
+  vscan1(it,iv)= vscan1(it,iv)*vscan1(it,iv)/(vscan2(it,iv)+eps)
+}}
+
+close(21)
+return; end

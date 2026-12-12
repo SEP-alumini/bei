@@ -1,0 +1,39 @@
+subroutine interp1(trc1, n1,n2,n3, ntrp,n1p, trc2,o1,d1, o2,d2, o3,d3)
+
+integer		nt,nv, n1, ntrp,n1p, n2,n3
+real		trc1(n1), trc2(n1p)
+real		o1,d1, o1p,d1p, o2,d2, o3,d3, s
+integer		i1,i1p,i2, i3, j
+
+
+o1p= o1;  d1p= d1/float(ntrp); 
+
+
+call putch('n1', 'i', n1p)
+call putch('d1', 'f', d1p)
+
+call hclose()
+
+do i3=1,n3 {
+	do i2=1,n2 {
+
+	call sreed('in', trc1, 4*n1)
+
+	do i1=1,n1 {
+		if( i1.lt.n1) { 
+		  s= (trc1(i1+1)-trc1(i1))/d1
+		}
+		i1p= (i1-1)*ntrp + 1
+		trc2(i1p)= trc1(i1)
+		do j= 1,ntrp-1 {
+		  trc2(i1p+j)= trc1(i1) + s*float(j)*d1p
+		}
+	}
+	trc2(n1p)= trc2(n1p-1)
+		  
+	call srite('out', trc2, 4*n1p)
+
+} }
+
+return;	end  
+

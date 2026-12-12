@@ -1,0 +1,200 @@
+%%	Jun Ji
+%%	SEP -- 4/29/93
+\noIdocMenu
+%\parindent=0pt
+\def\figdir{.}
+\title{LAB 6: 2-D Fourier Transform}
+\author{ Due: Wednesday, May 12, 1993}
+
+\mhead{Name:  Fourier F. Trans}
+
+\boxit{In this computer exercise you will learn about the properties
+of the 2-D Fourier transform.
+First you will be asked to change the signal in (t,x) space
+to obtain the specified real component and spectrum in (f,k) space.
+And then you will design a dip filter in (f,k) space
+to remove the ground roll in a common-shot gather.}
+
+\mhead{EXERCISES}
+By now you should know how to get around in the UNIX system and do these
+computer exercises.  This exercise is in your home directory under {\tt hw6}.
+Type {\tt cake} to get the electronic document started and
+to begin the interactive session.
+Begin the exercise by editing this document file and entering your name.
+Click on the {\tt REEDIT} button in the {\tt TEXPR CONTROL} window
+with the left mouse key to edit the {\tt LaTeX} file.
+After editing and quiting the {\tt vi} mode, Click on the {\tt Reopen}
+button in the {\tt xtex} window with the left mouse key
+to update the electronic document.
+
+In Chapter 6 of {\em Basic Earth Imaging\/} (BEI) you learned
+about 2-D Fourier transformation.
+The 2-D Fourier transform has many interesting characteristics.
+Some of them are very useful in seismic data processing.
+This computer exercise is designed to help you understand
+the relation between a signal in (x,t) space and its spectrum
+in (f,k) space, and aliasing problems in the Fourier domain.
+As practical example, you will practice how to remove ground roll
+that propagates slowly compared to the major reflections
+in the common-shot gather.
+You will realize how simpley this task can be done in the Fourier
+domain.
+
+
+\newpage
+\shead{PART 1 -- A pulse in (x,t) domain}
+An example of a 2-D Fourier transform of a pulse
+is show in Figure~\FIG{spike}.
+Notice the location of the pulse.
+It is closer to the time axis than the frequency axis.
+This will affect the real part of the FT
+in a certain way.
+It was an impulse smoothed over time (vertically)
+by convolution twice with (1,2,1) and over space (horizontally) with
+(1,4,6,4,1).
+This will affect the real part of the FT in other way.
+
+You are asked to change the location of the spike and
+the smoothing filter length so that
+the real part of the FT has the form of an elliptic ball which
+has a mosaic pattern like a chess board (Figure~\FIG{check-ball}).
+Click on the following button to pop up an {\tt xtpanel}
+that will allow you modify the parameters.
+\syscall{{\bf Spike}}{xtpanel -file spike.panel}
+\activesideplot{check-ball}{width=2.5in,height=2.4in}{.}{Here is the real
+part of the FT of a smoothed spike. Find the corresponding smoothed spike.}
+\activeplot{spike}{width=5.6in,height=2.4in}{.}{A broadened pulse (left) and the
+real part of its FT (right).}
+
+Here is my choice for the spike location and filter length:
+\listing{spike.p}
+ 
+\newpage
+\shead{PART 2 -- Aliased Airwave }
+Another example of a 2-D Fourier transform is given in 
+Figure~\FIG{airwave1}.
+This example simulates an airwave
+originating at a point on the x-axis.
+We see a wave propagating in each direction
+from the location of the source of the wave.
+In Fourier space there are also two lines,
+one for each wave.
+Notice that there are other lines which do not go through
+the origin;
+these lines are called ``{\bf spatial aliases}''.
+The wavelet is a Ricker wavelet which is
+the first derivative of a Gaussian function.
+In order to reduce the spatial aliases, we are going to
+modify the shape of wavelet from a very narrow Ricker wavelet.
+
+Given an air velocity, you are asked to modify the width
+of the wavelet to remove the aliased energy
+in the Fourier domain (Figure~\FIG{airwave1}).
+The width that you change is actually the standard deviation
+of the Gaussian function and the Ricker wavelet is obtained
+by convolution of (1,-1) with the Gaussian wavelet.
+Find the minimum width that make the aliases disappear.
+Click on the following button to pop up an {\tt xtpanel}
+that will allow you modify the width of the Ricker wavelet.
+\syscall{{\bf Airwave1}}{xtpanel -file airwave1.panel}
+
+\activeplot{airwave1}{width=6.in,height=3.0in}{.}{A simulated air wave (left) and the amplitude of its FT(right).}
+
+Here is my choice for the minimum width of the Ricker wavelet:
+\listing{airwave1.p}
+ 
+\newpage
+Now for a given width of wavelet, you are asked to modify the velocity
+of the wave to remove the aliased energy in the Fourier domain
+(Figure~\FIG{airwave1}).
+Find the minimum velocity that make the aliases disappear.
+Use the following button to pop up an {\tt xtpanel}.
+that will allow you to modify the velocity of the air wave.
+\syscall{{\bf Airwave2}}{xtpanel -file airwave2.panel}
+
+\activeplot{airwave2}{width=6.in,height=3.0in}{.}{A simulated air wave (left) and the amplitude spectrum of its FT(right).}
+
+Here is my choice for the minimum velocity of the air wave:
+\listing{airwave2.p}
+ 
+\newpage
+\shead{PART 3 -- Pie slice dip filter }
+Figure~\FIG{dipfltrd} shows a Florida shallow marine profile,
+exhibiting ground roll with frequency dispersion (see IEI, p.51).
+This ground roll blurs the important
+reflection signals.
+You are asked to remove the slowly propagating ground roll
+from the profile.
+One simple way to do that is to dip filter in the spectral domain.
+You are given an incomplete program that dip filters in the
+Fourier domain with some missing lines
+and it is listed at the end of this document.
+Fill in the missing lines of the program.
+Click on the following button to edit
+the program \syscall{{\bf edit}}{xterm -e vi piecut.rs.hw}
+
+Instead of using your program, you are given
+an executable file that is complete.
+Click on the following button to pop up an {\tt xtpanel}
+that will allow you modify the maximum velocity to cut.
+\syscall{{\bf Slice}}{xtpanel -file piecut.panel}
+
+\activeplot{dipfltrd}{width=6in,height=4.3in}{.}{A common-shot gather (left), the dipfiltered common-shot gather (middle), and the spectrum of the filtered shot gather (right).}
+
+Here is my choice for the cutoff velocity (100*m/s):
+\listing{piecut.p}
+
+\newpage
+\mhead{QUESTIONS}
+You can edit this Latex file
+by clicking on the {\tt REEDIT} button in the {\tt TEXPR CONTROL} window
+with the left mouse key to edit the {\tt LaTeX} file.
+After editing and quitting the {\tt vi} mode, Click on the {\tt Reopen}
+button in the {\tt xtex} window with the left mouse key
+to update the {\tt LaTeX} file.
+Or append a {\em neatly\/} written addendum.
+
+\shead{Question 1}
+What is the expression for the real part of the Fourier transform
+of a spike at $(x_0,t_0)$?
+\vspace{1.5cm}
+
+\shead{Question 2}
+In Part 2, you saw two ways to avoid the spatial aliases for slowly propagating
+ground roll.
+Which method can be applied to real situations?
+Explain the reason?
+
+
+\shead{Comments}
+
+Register your comments about this lab.  
+Edit the {\tt LaTeX} as before and search for
+the COMMENTS section.
+Did you find the lab too easy?  Too hard?  Did you learn anything from it?
+If so, what?  Can you suggest any future improvements or changes?  
+
+\mhead{COMMENTS}
+
+\begin{itemize}  \em
+
+	\item comment 1
+
+	\item comment 2
+
+\end{itemize}
+
+\shead{HAND IN}
+
+Remember to enter your name on the paper.
+Once your figures and answers are all in place,
+then type {\tt cake print}.
+%press the {\tt Print All} button in {\tt xtex} window, which
+%is the middle size window among the three windows that
+%poped up when you start this interactive docement.
+The paper will be printed on the 
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figures and comments to 
+complete your assignment.
+
+\gprogblock{Piecut}{piecut.rs.hw}

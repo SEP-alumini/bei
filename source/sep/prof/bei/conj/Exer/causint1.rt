@@ -1,0 +1,19 @@
+# causal integral
+#
+subroutine causint1( adj, add,        n,pp,  qq  )
+integer i,        n, adj, add;   real pp(n), qq(n)
+temporary real tt(n)
+call adjnull(        adj, add,        pp,n,  qq,n)
+if( adj == 0 ) {			tt(1) = pp(1)
+					do i= 2, n
+						tt(i) = tt(i-1) + pp(i)
+					do i= 1, n
+						qq(i) = qq(i) + tt(i)
+					}
+else {		tt(n) = qq(n)
+		do i = n,2,-1
+			tt(i-1) = tt(i) + qq(i-1)
+		do i = 1,n
+			pp(i) = pp(i) + tt(i)	
+}
+return; end

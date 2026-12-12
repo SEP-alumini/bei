@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Seplib and SEP software</TITLE>
+<META NAME="description" CONTENT="Seplib and SEP software">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">THE DATA CUBE</A>
+<B> Up:</B> <A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<B> Previous:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node1.html">RATional FORtran == Ratfor</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Seplib and SEP software</H1>
+<P><P>
+Most of the seismic utility software at <B>SEP</B><A NAME="tex2html2"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/footnode.html#56"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+Stanford Exploration Project (<B>SEP</B>) software
+handles seismic data as a rectangular lattice or ``cube'' of numbers.
+Each cube-processing program appends to the history file for the cube.
+Preprocessors extend <B>Fortran</B> (or <B>Ratfor</B>)
+to enable it to allocate memory at run time,
+to facilitate input and output of data cubes,
+and to facilitate self-documenting programs.
+<P><P>
+At <B>SEP</B>, a library of subroutines
+known as <TT><B>seplib</B></TT> evolved for routine operations.
+These subroutines mostly handle data
+in the form of cubes, planes, and vectors.
+A cube is defined by 14 parameters with standard names
+and two files: one the data cube itself,
+and the other containing the 14 parameters and a history
+of the life of the cube as it passed through a sequence
+of cube-processing programs.
+Most of these cube-processing programs have been
+written by researchers,
+but several nonscientific cube programs
+have become highly developed and are widely shared.
+Altogether there are (1) a library of subroutines,
+(2) a library of main programs,
+(3) some naming conventions,
+and (4) a graphics library called <TT><B>vplot</B></TT>.
+The subroutine library has good manual pages.
+The main programs rarely have manual pages,
+their documentation being supplied by the on-line self-documentation
+that is extracted from the comments at the beginning of the source file.
+Following is a list of the names of popular main programs:
+<P><P>
+<PRE><TT>
+<TT>Byte		 Scale floats to brightness bytes for raster display. 
+<TT>Cat		  Concatenate conforming cubes along the 3-axis. 
+<TT>Contour		 Contour plot a plane. 
+<TT>Cp		  Copy a cube. 
+<TT>Dd		  Convert between ASCI, floats, complex, bytes, etc. 
+<TT>Dots		 Plot a plane of floats. 
+<TT>Ft3d		 Do three-dimensional Fourier transform. 
+<TT>Graph		 Plot a line of floats. 
+<TT>In		  Check the validity of a data cube. 
+<TT>Merge		 Merge conforming cubes side by side on any axis. 
+<TT>Movie		 View a cube with Rick Ottolini's cube viewer. 
+<TT>Noise		 Add noise to data. 
+<TT>Reverse		 Reverse a cube axis. 
+<TT>Spike		 Make a plane wave of synthetic data. 
+<TT>Ta2vplot		Convert a byte format to raster display with <TT>vplot</TT>. 
+<TT>Tpow		 Scale data by a power of time <I>t</I> (1-axis). 
+<TT>Thplot		 Make a hidden line plot. 
+<TT>Transpose		 Transpose cube axes. 
+<TT>Tube		 View a <TT>vplot</TT> file on a screen. 
+<TT>Wiggle		 Plot a plane of floats as ``wiggle traces.'' 
+<TT>Window		 Find a subcube by truncation or subsampling.
+</TT></PRE></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT></TT>
+<P><P>
+To use the cube-processing programs,
+read this document,
+and then for each command,
+read its on-line self-documentation.
+To write cube-processing programs,
+read the manual page for <TT>seplib</TT>
+and the subroutines mentioned there and here.
+To write <TT>vplot</TT> programs, see the references on <TT>vplot</TT>.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html#SECTION00210000000000000000">
+THE DATA CUBE</A>
+<LI><A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html#SECTION00220000000000000000">
+THE HISTORY FILE</A>
+<LI><A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html#SECTION00230000000000000000">
+MEMORY ALLOCATION</A>
+<UL>
+<LI><A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html#SECTION00231000000000000000">
+Memory allocation in subroutines with sat</A>
+<LI><A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html#SECTION00232000000000000000">
+The main program environment with saw</A>
+</UL>
+<LI><A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node8.html#SECTION00240000000000000000">
+SHARED SUBROUTINES</A>
+<LI><A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html#SECTION00250000000000000000">
+REFERENCES</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">THE DATA CUBE</A>
+<B> Up:</B> <A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<B> Previous:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node1.html">RATional FORtran == Ratfor</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

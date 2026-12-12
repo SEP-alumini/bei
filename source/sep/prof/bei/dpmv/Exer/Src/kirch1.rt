@@ -1,0 +1,46 @@
+# Kirchhoff migration and diffraction.  
+# zero-offset,  v(z)= v0 + a*(t-tv0)**b
+#
+#	David Lumley, 5/93
+
+subroutine kirch1( conj, add,  vel, t0,dt,dx, modl,nt,nx, mh, data)
+
+integer iy,iz,it,ix,  conj, add, j1,j2, nt,nx, ih,mh
+real	t,x,z, vel(nt), t0,dt,dx, modl(nt,nx),data(nt,nx)
+real	df, tmax, y, x2,z2, amp
+temporary	real	s2(nt), tt(nt,mh), zz(nt)
+
+# Zero arrays...
+call conjnull(conj, add, modl,nt*nx, data,nt*nx)
+
+# Initializations...
+df= 1./dt
+tmax= (nt-1)*dt + t0
+do iz=1,nt { zz(iz)= (iz-1)*dt+t0 }
+do iz=1,nt { s2(iz)= 4./vel(iz)**2 }		# vel is v/2 for poststack!
+
+# Precompute traveltime and amplitude tables... 
+do iz=1,nt { z2= zz(iz)*zz(iz);
+  do ix=1,mh { x= (ix-1)*dx;  x2= x*x;
+	tt(iz,ix)= sqrt(z2 + x2*s2(iz))
+} }
+
+# Migration/modeling...
+do iy= 1, nx {  y = (iy-1)*dx			# y = trace position
+do ix= 1, nx {	x = (ix-1)*dx 			# x = image coordinate 
+	ih= abs(y-x)/dx + 1.5			# h = trace/image offset
+	if(ih < mh ) {
+	do iz= 1, nt {				# z = travel-time depth
+	  z= zz(iz);  t= tt(iz,ih);
+	  it= (t-t0)*df + 1.5
+	  if( it < nt ) {  
+	    if( conj == 0 ) {
+	      amp= z/(t*t+dt)
+	      data(it,iy)= data(it,iy) + modl(iz,ix)*amp }	# modeling
+	    else {
+	      amp= z/(t*t+dt) 
+	      modl(iz,ix)= modl(iz,ix) + data(it,iy)*amp }	# migration
+	  }
+	}}
+}}
+return; end

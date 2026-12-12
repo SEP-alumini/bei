@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>First derivatives, implicit method</TITLE>
+<META NAME="description" CONTENT="First derivatives, implicit method">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html216"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">Explicit heat-flow equation</A>
+<B> Up:</B> <A NAME="tex2html215"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html">First derivatives, explicit method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+First derivatives, implicit method</A>
+</H2>
+<P><P>
+Let us solve the equation
+<A NAME="eqn:two3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two3">&#160;</A><IMG WIDTH="112" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img59.gif"
+ ALT="\begin{displaymath}
+{ dq \over dt } \eq 2\ r\ q\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+by numerical methods.
+The most obvious (but not the only) approach is the basic definition of 
+elementary calculus.
+For the time derivative, this is 
+<A NAME="eqn:two6a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two6a">&#160;</A><IMG WIDTH="192" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img60.gif"
+ ALT="\begin{displaymath}
+{ dq \over dt } \ \ \ \approx \ \ \ 
+{ q(t+ \Delta t )\ -\ q ( t ) 
+\over \Delta t }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Using this in equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#eqn:two3">19</A>) yields the
+the inflation-of-money equations&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html#eqn:two1a">17</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html#eqn:two1b">18</A>),
+where  <IMG WIDTH="47" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img61.gif"
+ ALT="$2\,r = .1$">.Thus in the inflation-of-money equation
+the expression of  <I>dq</I>/<I>dt</I> is centered at  <IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img62.gif"
+ ALT="$ t+ \Delta t / 2 $">,whereas the expression of  <I>q</I> by itself is at time  <I>t</I>.
+There is no reason the <I>q</I> on the right side of equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#eqn:two3">19</A>)
+cannot be averaged at time  <I>t</I> 
+with time  <IMG WIDTH="40" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img63.gif"
+ ALT="$t+\Delta t$">,thus centering the
+whole equation at <IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img62.gif"
+ ALT="$ t+ \Delta t / 2 $">.When writing difference equations,
+it is customary to write <IMG WIDTH="57" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img64.gif"
+ ALT="$q(t+\Delta t)$"> more simply as <I>q</I><SUB><I>t</I>+1</SUB>.
+(Formally one should say <IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img65.gif"
+ ALT="$t=n\Delta t$"> and write <I>q</I><SUB><I>n</I>+1</SUB> instead of
+<I>q</I><SUB><I>t</I>+1</SUB>, but helpful mnemonic information is carried by using
+<I>t</I> as the subscript instead of some integer like <I>n</I>.)
+Thus, a centered approximation of (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#eqn:two3">19</A>) is
+<A NAME="eqn:two4a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two4a">&#160;</A><IMG WIDTH="246" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+q_{{t+1}}\ -\ q_t \eq 2\,r \,\Delta t \ \ { q_{{t+1}}\ +\ q_t \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+Letting  <IMG WIDTH="54" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img67.gif"
+ ALT="$\alpha = r \Delta t $">,  this becomes
+<A NAME="eqn:two4b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two4b">&#160;</A><IMG WIDTH="243" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+( 1- \alpha )\ q_{{t+1}}\ \ - \ ( 1+ \alpha )\ q_t \eq 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+which is representable as the difference star
+
+<P ALIGN="CENTER"><IMG WIDTH="130" HEIGHT="172"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img69.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{cc}
+ &\begin{tabular}
+{\vert c\vert} \hline...
+ ...r}
+{c}
+ t \\  $\downarrow$ \\  \end{tabular} & \\ \end{tabular}\end{displaymath}"></P>
+<P><P>
+For a fixed  <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $"> this star gives
+a more accurate solution to the differential
+equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#eqn:two3">19</A>) than does the star for the inflation of money.
+The reasons for the names ``<B>explicit method</B>'' and ``<B>implicit method</B>''
+above will become clear only after we study a more complicated
+equation such as the <B>heat-flow equation</B>.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html216"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">Explicit heat-flow equation</A>
+<B> Up:</B> <A NAME="tex2html215"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html">First derivatives, explicit method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

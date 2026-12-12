@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Causal integration</TITLE>
+<META NAME="description" CONTENT="Causal integration">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<B> Up:</B> <A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">Linear interpolation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00117000000000000000">
+Causal integration</A>
+</H2>
+<P>
+Causal integration is defined as
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="167" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img35.gif"
+ ALT="\begin{displaymath}
+y(t) \eq \int_{-\infty}^t \ x(t)\ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+Sampling the time axis gives a matrix equation which
+we should call causal summation, but we often call it causal integration.
+<A NAME="eqn:mytri">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:mytri">&#160;</A><IMG WIDTH="442" HEIGHT="216"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img36.gif"
+ ALT="\begin{displaymath}
+\left[
+ \begin{array}
+{c}
+ y_0 \\  y_1 \\  y_2 \\  y_3 \\  y...
+ ...\\  x_5 \\  x_6 \\  x_7 \\  x_8 \\  x_9 \\  \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+(In some applications the 1 on the diagonal is replaced by 1/2.)
+Causal integration is
+the simplest prototype of a recursive operator.
+<P>
+The coding is trickier than operators we considered earlier.
+Notice when you compute <I>y<SUB>5</SUB></I> that it is the sum of 6 terms,
+but that this sum is more quickly computed as <I>y<SUB>5</SUB></I> = <I>y<SUB>4</SUB></I> + <I>x<SUB>5</SUB></I>.
+Thus equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#eqn:mytri">10</A>) is more efficiently thought of as
+the recursion
+<A NAME="eqn:myrecur">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:myrecur">&#160;</A><IMG WIDTH="288" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+y_t \quad = \quad y_{t-1} + x_t
+\quad
+\quad
+\quad {\rm for\ increasing\ } t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+(which may also be regarded as a numerical representation
+of the <B>differential equation</B> <I>dy</I>/<I>dt</I>=<I>x</I>.)
+<P><P>
+When it comes time to think about the adjoint, however,
+it is easier to think of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#eqn:mytri">10</A>) than of&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#eqn:myrecur">11</A>).
+Let the matrix of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#eqn:mytri">10</A>) be called <IMG WIDTH="10" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img38.gif"
+ ALT="$\bold C$">.Transposing to get <IMG WIDTH="13" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img39.gif"
+ ALT="$\bold C '$"> and applying it to <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img17.gif"
+ ALT="$\bold y$">gives us something back in the space of <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img6.gif"
+ ALT="$\bold x$">,namely <IMG WIDTH="50" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img40.gif"
+ ALT="$\tilde{\bold x} = \bold C' \bold y$">.From it we see that the adjoint calculation,
+if done recursively,
+needs to be done backwards like
+<A NAME="eqn:backrecur">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:backrecur">&#160;</A><IMG WIDTH="308" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img41.gif"
+ ALT="\begin{displaymath}
+\tilde x_{t-1} \quad = \quad \tilde x_{t} + y_{t-1}
+\quad
+\quad
+\quad {\rm for\ decreasing\ } t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+We can sum up by saying that the adjoint of causal integration
+is anticausal integration.
+<P><P>
+A subroutine to do these jobs is <TT>causint()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#_prog:causint"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+The code for anticausal integration is not obvious
+from the code for integration and the adjoint coding tricks we
+learned earlier.
+To understand the adjoint, you need to inspect
+the detailed form of the expression <IMG WIDTH="50" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img40.gif"
+ ALT="$\tilde{\bold x} = \bold C' \bold y$">and take care to get the ends correct.
+<A NAME="_prog:causint">&#160;</A> <FONT COLOR="#800080"><PRE>
+# causal integration  (1's on diagonal)
+#
+subroutine causint( adj, add,        n,xx,  yy   )
+integer i,       n, adj, add;   real xx(n), yy(n )
+temporary real tt( n)
+call adjnull(       adj, add,        xx,n,  yy,n )
+if( adj == 0){                                  tt(1) = xx(1) 
+                                        do i= 2, n
+                                                tt(i) = tt(i-1) + xx(i)
+        do i= 1, n
+                yy(i) = yy(i) + tt(i)
+        }
+else {                                          tt(n) = yy(n)
+                                        do i= n, 2, -1 
+                                                tt(i-1) = tt(i) + yy(i-1)
+        do i= 1, n
+                xx(i) = xx(i) + tt(i)
+        }
+return; end
+</PRE></FONT>
+<P><P>
+<P><CENTER>
+<A NAME="fig:causint">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/conj/Gif/causint.gif">causint</A>
+<BR>
+Figure 2</STRONG> 
+	<TT>in1</TT> is an input pulse.
+	<TT>C in1</TT> is its causal integral.
+	<TT>C' in1</TT> is the anticausal integral of the pulse.
+	<TT>in2</TT> is a separated doublet.
+	Its causal integration is a box and its anticausal integration
+	is the negative.
+	<TT>CC in2</TT> is the double causal integral of <TT>in2</TT>.
+	How can an equilateral triangle be built?
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/conj/Gif/causint.gif" width=225 ALT = "causint"></TD>
+</TABLE>
+ <A HREF="../Gif/causint_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/causint_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/causint_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/causint_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/causint_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+Later we will consider equations
+to march wavefields up towards the earth's surface,
+a layer at a time, an operator for each layer.
+Then the adjoint will start from the earth's surface
+and march down, a layer at a time, into the earth.
+<H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Modify the calculation in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#fig:causint">2</A> to make
+a triangle waveform on the bottom row.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<B> Up:</B> <A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">Linear interpolation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

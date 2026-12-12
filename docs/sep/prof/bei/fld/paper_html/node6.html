@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Texture of land data: near-surface problems</TITLE>
+<META NAME="description" CONTENT="Texture of land data: near-surface problems">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node7.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node4.html">TEXTURE</A>
+<B> Previous:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node5.html">Texture of horizontal bedding,</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Texture of land data: near-surface problems</A>
+</H2>
+<P><P>
+Reflection seismic data recorded on land frequently displays randomness
+because of the irregularity of the soil layer.
+Often it is so disruptive that the seismic energy sources are
+deeply buried (at much cost).
+The geophones are too many for burial.
+For most land reflection data, the texture caused by these near-surface
+irregularities exceeds the texture resulting from the reflecting layers.
+<P><P>
+To clarify our thinking, an ideal mathematical model will be proposed.
+Let the reflecting layers be flat with no texture.
+Let the geophones suffer random time delays of several time points.
+Time delays of this type are called
+<EM>statics.</EM>
+Let the shots have random strengths.
+For this <B>movie</B>, let the data frames be
+<EM>
+common-midpoint gathers,
+</EM>
+that is, let each frame show data in  (<I>h</I>,<I>t</I>)
+-space at a fixed midpoint  <I>y</I>.
+Successive frames will show successive midpoints.
+The study of Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node2.html#fig:sg">1</A> should convince you that the
+traveltime irregularities associated with the geophones should
+move leftward, while the amplitude irregularities associated with
+the shots  should move rightward (or vice versa).
+In real life, both amplitude and time anomalies are associated
+with both shots and geophones.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Modify the program of Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node2.html#fig:cube">2</A> to produce a movie
+of synthetic <EM>midpoint </EM> gathers
+with random shot amplitudes and random geophone time delays.
+<P><CENTER>
+<A NAME="fig:wirecube">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fld/Gif/wirecube.gif">wirecube</A>
+<BR>
+Figure 9</STRONG>
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fld/Gif/wirecube.gif" height=75 ALT = "wirecube"></TD>
+</TABLE>
+ <A HREF="../Gif/wirecube_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Observing this <B>movie</B> you will note the perceptual problem of being
+able to see the leftward motion along with the rightward motion.
+Try to adjust anomaly strengths so that both left-moving
+and right-moving patterns are visible.
+Your mind will often see only one,
+blocking out the other,
+similar to the way you perceive a 3-D cube,
+from a 2-D projection of its edges.
+<LI>
+Define recursive dip filters to pass and reject the
+various textures of shot, geophone, and midpoint.
+</OL>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node7.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node4.html">TEXTURE</A>
+<B> Previous:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fld/paper_html/node5.html">Texture of horizontal bedding,</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

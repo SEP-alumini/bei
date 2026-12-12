@@ -1,0 +1,321 @@
+
+
+
+%%	David E. Lumley
+%%	SEP -- 4/21/93
+
+
+\noIdocMenu
+%\parindent=0pt
+\def\figdir{.}
+
+
+\title{LAB 4:  NMO Velocity Analysis}
+\author{ Due: Wednesday, April 28, 1993}
+
+
+
+\mhead{NAME:  T. G. Vitesse}
+
+
+\mhead{ASSIGNMENT}
+
+Chapter {\bf 4} of Jon's book {\em Basic Earth Imaging\/} (BEI)
+discusses the concept of {\bf NMO velocity analysis},   
+which is a method to find an ``rms'' or  ``NMO stacking velocity'' 
+which optimizes the CMP stack in some sense.
+
+As with your previous Lab, 
+the basic notion is that, in a horizontally layered earth, 
+reflection traveltimes from the flat layers approximately satisfy
+a hyperbolic moveout trajectory:
+
+$$	t^2 \; \approx \;  \tau^2 + \frac{4h^2}{V^2(\tau)} \;, $$
+
+\noindent
+where $t$ is the two-way hyperbolic reflection traveltime, $\tau$ is the two-way
+vertical traveltime to the reflector, $h$ is half of the source/receiver 
+offset, and $V$ is the NMO velocity.
+Last assignment, you interactively drew NMO velocity curves $V$ on a 
+trial-and-error basis,  and saved the velocity function which optimized the
+stacked trace of the associated NMO-corrected CMP gather.
+
+In this assignment, you will learn about velocity ``scans,''  CMP gather
+preprocessing to improve the quality of velocity scans, and picking 
+a good stacking velocity curve from a velocity scan.   
+
+
+
+\mhead{EXERCISES}
+
+Questions 1 and 2 of this Lab require a little extra CPU horsepower.
+I suggest that you open a window on one of: {\tt spur, robson, hakone, 
+taal} if you find oas is too slow.  Ask for help if you don't know
+how to do this.   
+
+In your login directory you should find a directory named
+{\tt hw4}.  Move into it with the command {\tt cd hw4}.
+Type the command {\tt cake} followed by a return.
+Many commands should appear and eventually you should be
+looking at a copy of this document.
+If you do not see this document on your screen, find a TA.
+To turn pages forward,
+move the pointer onto the page and hit {\tt return} or type {\tt n}.
+To turn pages backward,
+type the delete key or the backspace key or type {\tt b}.
+To exit, type {\tt q} and click the mouse on {\em all\/} the quit buttons.
+{\em Please do not leave windows open when you are finished!\/}
+
+
+Begin the exercise by editing this document file and entering your name.
+Click on the following button with the middle mouse key
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+and edit the {\tt LaTeX} file. 
+
+As usual, in order to see the results updated in this file you
+will have to quit the document and type {\tt cake} again.
+Hopefully the document will rebuild again with your changes.
+If you really mess things up and the document does not rebuild, restore
+the original exercise (including text and velocity files!) by typing 
+{\tt cake restore} at the Unix command line.  If you only want to restore
+the text file, type {\tt cp paper.tex.orig  paper.tex}.  
+Type {\tt cake clean} to clean old figures and binary executables if 
+you think the compiled code versions are messed up.
+
+
+
+\shead{PART 1 -- VELOCITY SCANNING}
+%
+To start the assignment, press the {\tt VSCAN} button here: 
+\syscall{{\bf start VSCAN}}{cake q1}.
+
+
+An {\tt xtpanel} should pop up after some programs are compiled.  Be patient, 
+it should only take 1--2 minutes.  The xtpanel window displays three sliders 
+which allow you to set some velocity scanning parameters.  Your objective
+is to find a set of parameters which gives you a nice looking velocity
+scan.  You want the scan to well-sample the main velocity trend, but you
+don't want to needlessly oversample either (inefficient).  
+See my example in Figure 2 for comparison.  
+
+{\tt v0} is the first velocity you want to start scanning at.
+{\tt dv} is the velocity scanning increment, and {\tt nv} is the number
+of velocities to run in the scan.  I have given you a default set of 
+parameters, but you will need to change them to get a good scan.  
+
+If you click the {\tt RUN} xtpanel button, the scanning program will start, 
+and after a few minutes a window will pop up showing a movie of the
+NMO-corrected CMP gathers (left) and their stack contribution to the 
+velocity scan (right).  Each frame of the movie corresponds to a single 
+constant NMO velocity moveout and stack of the CMP gather.
+
+
+Iterate the process until you find a good set for {\tt v0, dv, nv}.
+If you like your scan, click the {\tt SAVE} button to save the three
+scanning parameter values.  Your most recently saved parameter values
+can be reloaded at any time by clicking the {\tt LOAD} button.
+When you exit this document and retype {\tt cake}, you should see your
+velocity scan in Figure 1 in place of mine.  Your parameters
+from {\tt PART 1} are used in the rest of the homework, so find a good set.
+ 
+\activeplot{q1}{width=6.0in,height=3.5in}{}{Figure 1.  Your velocity scan.} 
+ 
+\activeplot{answer1}{width=6in,height=3.5in}{}{Figure 2.  David's velocity scan.}
+ 
+
+%\stop
+
+\newpage
+
+\shead{PART 2 -- PREPROCESSING}
+%
+To continue with the assignment, press the {\tt PREPROCESS} button here: 
+\newline \syscall{{\bf start PREPROCESS}}{cake q2}.
+
+
+An {\tt xtpanel} should pop up after some programs are compiled.  
+The xtpanel window displays four sliders 
+which allow you to set some CMP preprocessing parameters prior to 
+velocity analysis.  Your objective
+is to find a set of preprocessing parameters which gives you a clean and 
+well-defined velocity scan.  Try to get the velocity trend to be fairly
+narrow, and of strong amplitude at shallow as well as deep times.
+In the next part, you will pick a velocity curve through this scan, 
+so keep that in mind as you explore preprocessing parameter space.
+
+
+{\tt vmute} is the mute velocity, which is simply a mute line having 
+an intercept at the origin $(x,t)=(0,0)$ and a slope of {\tt vmute} in
+km/s.  For this ``outer mute'', a scale function is applied to the 
+CMP gather which is zero above the mute line (shallow time), and unity below
+the mute line.  
+Use this parameter to mute out the head waves and direct arrivals
+in the data, but don't cut too much vital shallow reflection arrival energy.
+A {\tt tramp} is -- {\em not\/} what you think it is!!   It is a time ramp over
+a transition zone of width {\tt tramp} seconds from the muted region to
+the non-muted region.   
+
+Finally there are two offset and time dependent gain parameters.
+{\tt tpow} merely gains the trace data by the factor $t**tpow$, and
+similarly, {\tt xpow} gains the trace data by the factor $x**xpow$, 
+where $x$ is offset in this notation.
+Play with these preprocessing parameters until you can match the 
+quality of my velocity scan in Figure 2.  
+ 
+ 
+\activeplot{q2}{width=6in,height=3.5in}{}{Figure 3.  Your CMP preprocessing
+	and subsequent velocity scan. }
+ 
+
+
+
+%%\newpage
+
+\shead{PART 3 -- VELOCITY PICKING}
+ 
+WARNING!  The graphics to this part may not work if you are on a
+Hewlett-Packard workstation (e.g., {\tt spur, hakone}).
+This part of the assignment is similar to last week's assignment.
+The point is to demonstrate how valuable velocity scan information is
+when trying to pick accurate stacking velocity curves.
+To continue with the assignment, press the {\tt VEL PICK} button here: 
+\newline \syscall{{\bf start VEL PICK}}{cake q3}.
+
+
+An {\tt xtpanel} should pop up after some programs are compiled.  
+The xtpanel window displays a velocity
+graph with NMO velocity $V$ increasing from 1.3 km/s to 2.5 km/s along the 
+$x$-axis, and 4 seconds two-way traveltime $t$ along the $y$-axis.  
+Read the directions in the xtpanel and {\bf draw} an NMO velocity curve.  
+To see a plot of your NMO velocity curve overlain on your velocity
+scan, click the {\bf Plot velocity} button in the xtpanel window.  
+Redraw the NMO velocity curve until it overlays the velocity scan peak 
+amplitude trend as best as you can.  
+
+Once you have a nice overlay, 
+check out the NMO corrected gather using your picked NMO velocity curve. 
+Do this by 
+clicking the {\bf Plot NMO + Stack} xtpanel button.  The panel on the left is 
+your NMO velocity pick overlain on the scan.  
+The panel on the right is the NMO-corrected CMP gather.  
+At the far right of your CMP gather is the stacked 
+trace, obtained by simply summing together all traces within the CMP gather.
+If your velocity pick really overlays the scan peaks well, it should
+flattens the reflection events and produce a good stacked trace.
+Your most recent NMO velocity curve can be saved with the {\tt SAVE} button, 
+and can be loaded into the xtpanel window
+by pressing the {\bf Load velocity} xtpanel button. 
+You can see the answer that the automatic velocity estimation program 
+found by clicking the {\bf Plot Answer} xtpanel button.    
+
+%\newpage 
+ 
+\activeplot{vel-nmo}{width=6in,height=3.5in}{}{Figure 5.  
+	Your NMO velocity pick
+	overlain on your velocity scan (left), and the associated 
+	NMO-corrected CMP gather.} 
+
+ 
+\activeplot{nmo-answer2}{width=6in,height=3.5in}{}{Figure 6.  
+	Your NMO-corrected  
+	CMP gather (left), and the automatic answer provided 
+	for comparison (right).}
+ 
+ 
+
+\mhead{QUESTIONS}
+
+You can edit this LaTeX file to answer the Questions, or append a 
+{\em neatly\/} written addendum.
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+
+
+\shead{Question 1}
+
+What is the effect of the $xpow$ parameter?  How does it differ from
+the effect of the $tpow$ parameter?  What happens if your mute velocity
+is too large?  Too small?
+
+
+\shead{Question 2}
+
+Compare and contrast your experience in picking a good stacking velocity 
+curve without
+the aid of a velocity scan (last assignment), versus the current assignment.
+
+
+\shead{Question 3}
+
+Assume you want to fit a parametric NMO velocity function to your 
+scan of the form:
+
+$$	V(\tau)\; \approx \; V_0 + \alpha \tau^{\beta} \;.  $$
+
+\noindent
+For your velocity scan, what are the approximate values of $V_0$, 
+$\alpha$ and $\beta$?
+
+Use the Dix relationship to convert the parametric $V(\tau)$ expression
+above into a parametric {\em interval velocity\/} function $v_i$.
+Check your general result by considering the special case of  
+constant velocity.   There are two choices of $\alpha$ and $\beta$ you can 
+make -- do both.  Show all derivations in full and with clarity.
+
+
+
+
+\shead{Question 4}
+
+You may have noticed some artifacts in the velocity scanning process.
+These are caused by CMP data truncation at (a) near offsets and (b) far 
+offsets.  Consider a CMP gather which contains only an impulse at
+(a) zero offset, and (b) the farthest offset.  Write down a mathematical
+expression for the trajectory each impulse will make in velocity space.
+Use the hyperbolic traveltime equation.  Make a sketch of the artifact
+trajectory for each case in velocity space.  Be clear.
+
+
+%\newpage
+
+\shead{Comments}
+
+Register your comments about this lab.  
+Edit the file by clicking the {\bf Comments} button 
+\syscall{{\bf edit Comments}}{xterm -e vi paper.tex}, and search for
+the COMMENTS section.
+Did you find the lab too easy?  Too hard?  Did you learn anything from it?
+If so, what?  Can you suggest any future improvements or changes?  
+
+
+
+\mhead{COMMENTS}
+
+\begin{itemize}  \em
+
+	\item I love velocity analysis...
+
+	\item Because it's the most important part of seismic imaging...
+
+
+
+\end{itemize}
+
+
+
+
+\shead{HAND IN}
+
+Remember to enter your name on the paper.
+Once your figures and answers are all in place, and you have 
+done a {\tt cake view} to check that they are OK, then type {\tt cake print}.
+The paper will be printed on the 
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figures and comments to 
+complete your assignment.  Also hand in any separate derivations etc. 
+if you did not enter them in this LaTeX file.
+
+
+
+
+
+

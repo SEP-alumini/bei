@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>VELOCITY SPECTRA</TITLE>
+<META NAME="description" CONTENT="VELOCITY SPECTRA">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html">Velocity picking</A>
+<B> Up:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">Gulf of Mexico stack</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+VELOCITY SPECTRA</A>
+</H1>
+<P>
+An important transformation in exploration geophysics
+takes data as a function of shot-receiver offset
+and transforms it to data as a function of apparent velocity.
+Data is summed along hyperbolas of many velocities.
+This important industrial process is adjoint to another that may
+be easier to grasp:  data is synthesized by a superposition
+of many hyperbolas.
+The hyperbolas have various asymptotes (velocities) and various
+tops (apexes).
+Pseudocode for these transformations is
+<P><P>
+<P><PRE><TT>
+		do <I>v</I> {
+		do <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$"> {
+		do <I>x</I> {
+		 		 		<IMG WIDTH="107" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img42.gif"
+ ALT="$t = \sqrt{ \tau^2 + x^2/v^2 }$"> 
+		 		 		if hyperbola superposition
+		 		 						 data(<I>t</I>,<I>x</I>) = data(<I>t</I>,<I>x</I>) + vspace<IMG WIDTH="32" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img43.gif"
+ ALT="$(\tau,v)$"> 
+		 		 		else if velocity analysis
+		 		 						 vspace<IMG WIDTH="32" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img43.gif"
+ ALT="$(\tau,v)$"> = vspace<IMG WIDTH="32" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img43.gif"
+ ALT="$(\tau,v)$"> + data(<I>t</I>,<I>x</I>)
+		 		 }}}
+</TT></PRE>
+<P><P>
+We can ask the question, if we transform data to velocity space,
+and then return to data space,
+will we get the original data?
+Likewise we could begin from the velocity space,
+synthesize some data, and return to velocity space.
+Would we come back to where we started?
+The answer is yes, in some degree.
+Mathematically, the question amounts to this:
+Given the operator <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img44.gif"
+ ALT="$\bold A$">, is <IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img45.gif"
+ ALT="$\bold A'\bold A$"> approximately
+an identity operator, i.e.&nbsp;is <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img44.gif"
+ ALT="$\bold A$"> nearly a unitary operator?
+It happens that <IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img45.gif"
+ ALT="$\bold A'\bold A$"> defined by the pseudocode above
+is rather far from an identity transformation,
+but we can bring it much closer
+by including some simple scaling factors.
+It would be a lengthy digression here to derive all these weighting factors
+but let us briefly see the motivation for them.
+One weight arises because waves lose <B>amplitude</B> as they spread out.
+Another weight arises because some angle-dependent effects should be taken
+into account.  A third weight arises because in creating a velocity space,
+the near offsets are less important than the wide offsets
+and we do not even need the zero-offset data.
+A fourth weight is a frequency dependent one
+which is explained in chapter&nbsp;<A HREF="#ft1_paper:ft1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Basically, the summations in the velocity transformation are like integrations,
+thus they tend to boost low frequencies.
+This could be compensated by scaling
+in the frequency domain
+with frequency as <IMG WIDTH="42" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img46.gif"
+ ALT="$\sqrt{-i\omega}$">with subroutine <TT>halfdifa()</TT> <A HREF="#_prog:halfdifa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><P>
+The weighting issue will be examined in more detail later.
+Meanwhile, we can see nice quality examples
+from very simple programs
+if we include the weights
+in the physical domain, <IMG WIDTH="131" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img47.gif"
+ ALT="$w= \sqrt{1/t}\; \sqrt{x/v}\; \tau /t $">.(Typographical note:  Do not confuse
+the weight <I>w</I> (double you) with omega <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img48.gif"
+ ALT="$\omega$">.)
+To avoid the coding clutter of the frequency domain weighting
+<IMG WIDTH="42" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img46.gif"
+ ALT="$\sqrt{-i\omega}$"> I omit that,
+thus getting smoother results than theoretically preferable.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html#fig:velvel">8</A> illustrates this smoothing by starting
+from points in velocity space, transforming to offset,
+and then back and forth again.
+<P><P><CENTER>
+<A NAME="fig:velvel">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/velvel.gif" width=412 ALT = "velvel"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/velvel.gif">velvel</A>
+<BR>
+Figure 8</STRONG> 
+	Iteration between spaces.
+	Left are model spaces.
+	Right are data spaces.
+	Right derived from left.
+	Lower model space derived from upper data space.
+<P>
+<BR>
+ <A HREF="../Gif/velvel_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/velvel_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/velvel_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/velvel_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/velvel_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+There is one final complication relating to weighting.
+The most symmetrical approach is to put
+<I>w</I> into both <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img44.gif"
+ ALT="$\bold A$"> and <IMG WIDTH="14" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img49.gif"
+ ALT="$\bold A'$">.This is what subroutine <TT>velsimp()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html#_prog:velsimp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> does.
+Thus, because of the weighting by <IMG WIDTH="22" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img50.gif"
+ ALT="$\sqrt{x}$">,the synthetic data in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html#fig:velvel">8</A> is
+nonphysical.
+An alternate view is to <EM>define</EM> <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img44.gif"
+ ALT="$\bold A$">(by the pseudo code above, or by some modeling theory)
+and then for reverse transformation
+use <IMG WIDTH="31" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img51.gif"
+ ALT="$w^2\bold A'$">.<P><A NAME="_prog:velsimp">&#160;</A> <FONT COLOR="#800080"><PRE>
+# velsimp -- simple velocity transform 
+#
+subroutine velsimp( adj,add, t0,dt,x0,dx,s0,ds, nt,nx,ns, modl, data)
+integer it,ix,is,   adj,add,                    nt,nx,ns,              iz,nz
+real x,s,sx, t,z, z0,dz,wt,   t0,dt,x0,dx,s0,ds, modl(nt,ns),data(nt,nx)
+call adjnull(       adj,add,                     modl,nt*ns, data,nt*nx)
+nz= nt;  z0=t0; dz= dt;                 # z is travel time depth
+do is= 1, ns {  s = s0 + (is-1) * ds
+do ix= 1, nx {  x = x0 + (ix-1) * dx
+do iz= 2, nz {  z = z0 + (iz-1) * dz
+        sx =  abs( s * x)  
+        t  = sqrt( z * z + sx * sx)
+        it = 1.5 + (t - t0) / dt
+        if ( it &lt;= nt) {                                wt= (z/t) / sqrt( t)
+                if( adj == 0 )
+                        data(it,ix) = data(it,ix) + modl(iz,is) * sx * wt
+                else
+                        modl(iz,is) = modl(iz,is) + data(it,ix) * sx * wt
+                }
+        }}}
+return; end
+</PRE></FONT>
+<P><P>
+An example of applying subroutine <TT>velsimp()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html#_prog:velsimp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+to field data is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html#fig:mutvel">9</A>.
+<P><P><CENTER>
+<A NAME="fig:mutvel">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/mutvel.gif" width=450 height=270 ALT = "mutvel"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/mutvel.gif">mutvel</A>
+<BR>
+Figure 9</STRONG> 
+	Transformation of data as a function of offset (left)
+	to data as a function of slowness (velocity scans)
+	on the right
+	using subroutine <TT>velsimp()</TT>.
+<P>
+<BR>
+ <A HREF="../Gif/mutvel_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/mutvel_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/mutvel_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/mutvel_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/mutvel_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html#SECTION00141000000000000000">
+Velocity picking</A>
+<LI><A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node13.html#SECTION00142000000000000000">
+Stabilizing RMS velocity</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node12.html">Velocity picking</A>
+<B> Up:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">Gulf of Mexico stack</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,20 @@
+#define USRLIBS BEILIB
+#define TUBEARGS -geometry 220x350
+#include <SEP.defs>
+
+#define FIGLIST hi45 hi45b Mfocus15 Mdipplane Mexpandsphere Mzeroslope Mfortyfive Mlateralvel Mcompart Mabsorbside 
+
+#define PLOT Byte | Ta2vplot crowd=1 >/dev/null
+
+default& : tube
+
+FIGDIR/%.v  FIGDIR/%.v3:	%.x
+	 %.x hello > %.H
+	<%.H Window n3=1 | PLOT out=FIGDIR/%.v
+	<%.H               PLOT out=FIGDIR/%.v3
+
+clean&	: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>PRESTACK MIGRATION</TITLE>
+<META NAME="description" CONTENT="PRESTACK MIGRATION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html">Cheops' pyramid</A>
+<B> Up:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+PRESTACK MIGRATION</A>
+</H1>
+Prestack migration creates an image of the earth's reflectivity
+directly from prestack data.
+It is an alternative to
+the ``<B>exploding reflector</B>'' concept
+that proved so useful in zero-offset migration.
+In <B>prestack migration</B>,
+<P>
+we consider both downgoing and upcoming waves.
+<P><P>
+A good starting point for discussing prestack migration is a reflecting 
+point within the earth.
+A wave incident on the point from any direction
+reflects waves in all directions.
+This geometry is particularly important because
+any model is a superposition of such point scatterers.
+The point-scatterer geometry for a point
+located at (<I>x</I>,<I>z</I>) is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html#fig:pgeometry">1</A>. <P><CENTER>
+<A NAME="fig:pgeometry">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/pgeometry.gif">pgeometry</A>
+<BR>
+Figure 1</STRONG> 
+	Geometry of a point scatterer.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/pgeometry.gif" width=300 ALT = "pgeometry"></TD>
+</TABLE>
+ <A HREF="../Gif/pgeometry_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+The equation
+for travel time  <I>t</I> is the sum of the two travel paths is
+<A NAME="eqn:dsrsg">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:dsrsg">&#160;</A><IMG WIDTH="348" HEIGHT="32"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img1.gif"
+ ALT="\begin{displaymath}
+t\,v\ \eq \ \sqrt { z^2\ +\ {( s \ -\ x ) }^2} 
+\ +\ \sqrt { z^2 \ +\ {( g \ -\ x )}^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+We could model field data
+with equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html#eqn:dsrsg">1</A>) by copying reflections from any point
+in (<I>x</I>,<I>z</I>)-space into (<I>s</I>,<I>g</I>,<I>t</I>)-space.
+The adjoint program would form an image stacked over
+all offsets.
+This process would be called prestack migration.
+The problem here is that the real problem
+is estimating velocity.
+In this chapter we will see that it is not satisfactory
+to use a horizontal layer approximation to estimate velocity,
+and then use equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html#eqn:dsrsg">1</A>) to do migration.
+Migration becomes sensitive to velocity when wide angles are involved.
+Errors in the velocity would spoil whatever benefit could
+accrue from prestack (instead of poststack) migration.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html#SECTION00111000000000000000">
+Cheops' pyramid</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html#SECTION00112000000000000000">
+Prestack migration ellipse</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#SECTION00113000000000000000">
+Constant offset migration</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node3.html">Cheops' pyramid</A>
+<B> Up:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

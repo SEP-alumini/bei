@@ -1,0 +1,169 @@
+%%	Dimitri Bevc
+%%	SEP -- 4/26/93
+\noIdocMenu
+%\parindent=0pt
+\def\figdir{.}
+\email{christin@sep.stanford.edu}
+\title{LAB 4:  Kirchhoff Migration}
+\author{ Due: Wednesday, May 10, 1995}
+
+\mhead{Name:  Ali S. Mig}
+
+\boxit{In this computer exercise you will modify the Kirchhoff migration
+and modeling subroutine that was presented in class.  First you will
+limit the propagation angles in the subroutine, and then
+you will modify the routine to handle {\tt v(z)}.}
+
+\mhead{ASSIGNMENT}
+The subroutine \GPROG{kirchfast} performs migration by summing input data
+along a hyperbolic trajectory and modeling by spraying out along a hyperbolic
+trajectory. Latter on in this course you will study the phenomena of
+operator aliasing.  This occurs when operator moveout across adjacent
+traces exceeds the time sampling rate. Cycle skips occur and the operator is
+aliased.  For a moveout curve with slope $dt/dx$, and data with a spatial
+Nyquist frequency of $k_n$, temporal frequencies above
+$$
+\omega = {k_n\over{dt/dx}}
+$$
+are aliased.
+Latter in the course you will learn about more sophisticated ways of dealing
+with operator aliasing.  In this exercise you will observe the phenomena
+and deal with it by limiting the slope of the moveout curve.
+The criteria for limiting the curve will be based on the maximum angle
+of propagation that you will allow to be migrated.  In Chapter 7 of
+{\em Basic Earth Imaging\/} (BEI) you learned that the ratio of first
+arrival time on a hyperbola to any other arrival time gives the
+cosine of the angle of propagation.
+
+After coding up the angle-limited migration and testing it on a simple
+synthetic, you will modify the subroutine to handle depth variable 
+velocity. Your new program will be used to migrate a near-offset section
+from the Gulf of Mexico.  
+
+\mhead{EXERCISES}
+By now you should know how to get around in the UNIX system and do these
+computer exercises.  This exercise is in your home directory under {\tt hw4}.
+Type {\tt cake} to get the electronic document started and
+to begin the interactive session.
+Begin the exercise by editing this document file and entering your name.
+Click on the following button with the middle mouse key to edit the
+{\tt LaTeX} file.
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+
+\shead{PART 1 -- Angle-limited Migration}
+The subroutine \GPROG{kirchfast} is a version of the fast Kirchhoff
+modeling and migration routine presented in Chapter 5 of
+BEI.  The routine has been modified
+to include a variable called {\tt amax} which is 
+passed from the main program \GPROG{Kapp}.
+You should not have to make any modifications to the calling program 
+{\tt Kapp()}.
+
+Edit {\tt kirchfast()} so that only the energy which is propagating at angles
+less than {\tt amax} is migrated or modeled. 
+Click on the following button with the middle mouse key to start
+the exercise.
+\syscall{{\bf PART 1}}{xtpanel -file synthetic.xtp}
+An {\tt xtpanel} should pop up momentarily.
+The {\tt xtpanel} window has buttons you can press to edit, compile and run
+the Kirchhoff migration and modeling subroutine.  Modify the routine so that
+the inner loop will not be performed for propagation angles greater than the
+parameter {\tt amax}.  When you make the correct changes, your 
+Figure~\FIG{migmodel} should look like Figure~\FIG{answer1}. Remember that
+in order to include the new figure, you have to exit the document and
+type cake again.
+
+\activeplot{migmodel}{width=6.0in,height=3.5in}{.}{After you have modified
+{\tt kirchfast()} your migration and
+modeling result should look like Figure 2.}
+ 
+\activeplot{answer1}{width=6in,height=3.5in}{.}{The answer: Migration and
+modeling limited to $45^\circ$ propagation angle. Your task is to make
+Figure 1 look like this.}
+
+\newpage
+\shead{PART 2 -- Field Data and V(Z) }
+You will now migrate the near-offset section of the Gulf of Mexico data.
+Figure~\FIG{answer2} is an angle-limited migration with a depth variable
+velocity function. Your objective in this section is to make 
+Figure~\FIG{Gulfmig} look better than Figure~\FIG{answer2}.
+Don't worry about the fact that you are migrating a near-offset section
+as if it were a zero-offset section.  The approximation is good enough
+for our purposes.
+
+Click on the following button to view a movie of migration as a function
+of maximum propagation angle and to modify {\tt kirchfast()} for
+depth variable velocity. When you watch the movie, notice how the
+migrated image changes.  As angle increases you should see the flanks
+of the salt dome getting resolved better.  As angle increases you will
+also see more aliasing artifacts.  These artifacts appear as 
+systematic noise and as ``precursors'' above the first arrival.
+\syscall{{\bf PART 2a}}{xtpanel -file gulf.xtp}
+
+Use the next button to pop up an {\tt xtpanel} that will allow you to watch
+your migration movie and to select a frame to include in this document
+as Figure~\FIG{Gulfmig}.
+\syscall{{\bf PART 2b}}{xtpanel -file select.xtp}
+In order to include your new figure in the document you will have to
+quit and type {\tt cake} again.
+
+\activesideplot{velgulf}{width=3in}{.}{Velocity function used to migrate
+Figure 4.}
+
+\activeplot{Gulfmig}{width=6in}{.}{Migration of the Gulf of
+Mexico data.}
+
+\activeplot{answer2}{width=6in}{.}{The answer: Limited angle migration with
+velocity function.}
+
+\newpage
+\mhead{QUESTIONS}
+
+You can edit this LaTeX file to answer the Questions, or append a 
+{\em neatly\/} written addendum.
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+
+\shead{Question 1}
+Imagine that you have a seismic survey which corresponds to the 
+geometry and propagation velocity of Figures~\FIG{migmodel} and~\FIG{answer1}. 
+What is the maximum angle of propagation that can be observed from a 
+reflection point at two way travel time depth $\tau = 0.3 s$ and horizontal
+position $x = 640 m$? How about travel time depth $\tau = 0.6 s$ and
+horizontal position $x = 640 m$?  
+
+\shead{Question 2}
+Watch the migration movie of the Gulf data and describe your observations
+(Go back and press the ``{\bf PART 2b}'' button to view the movie).
+How does the image change as the angle changes?  What kind of changes
+do you see in different parts of the section?  How did adding {\tt v(z)}
+change the image?
+What criteria did you use to select the frame for Figure~\FIG{Gulfmig}.
+
+\shead{Question 3}
+Aperture limitation is sometimes used to avoid aliasing in Kirchhoff
+migration. What would you change in {\tt kirchfast()} to limit the
+aperture (Don't do it, just tell me what you would change)?
+What would be the advantage and/or disadvantage of aperture limitation
+compared to angle limitation?
+
+\shead{HAND IN}
+
+Remember to enter your name on the paper.
+Once your figures and answers are all in place, and you have 
+done a {\tt cake view} to check that they are OK, then type {\tt cake print}
+or press the following button.
+\syscall{{\bf PRINT and CLEAN}}{cake print; cake clean}
+The paper will be printed on the 
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figures and comments to 
+complete your assignment.
+Remember to type {\tt cake clean} when you are done!
+
+\newpage
+\mhead{PROGRAMS}
+
+\vspace*{1.5in}
+\gprogblock{Kapp}{Kapp.rs}
+\newpage
+\vspace*{2in}
+\gprogblock{kirchfast}{kirchfast.rt}

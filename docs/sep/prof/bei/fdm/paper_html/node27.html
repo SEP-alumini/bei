@@ -1,0 +1,258 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Muir square-root expansion</TITLE>
+<META NAME="description" CONTENT="Muir square-root expansion">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">Dispersion relations</A>
+<B> Up:</B> <A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">HIGHER ANGLE ACCURACY</A>
+<B> Previous:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html">Another way to the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00152000000000000000">
+Muir square-root expansion</A>
+</H2>
+<P><P>
+<B>Muir</B>'s method of finding wave extrapolators
+seeks polynomial ratio approximations
+to a square-root dispersion relation.
+Then fractions are cleared
+and the approximate dispersion relation is inverse transformed
+into a differential equation.
+<P>
+Recall equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapdisper">1</A>)
+<A NAME="eqn:one6a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:one6a">&#160;</A><IMG WIDTH="169" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img153.gif"
+ ALT="\begin{displaymath}
+k_z \ \ \ =\ \ \ {\omega \over v }\ \sqrt { 1 \ - \ { v^2 \, k_x^2 
+\over \omega^2 }}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(59)</TD></TR>
+</TABLE>
+<P><P>
+To inverse transform the  <I>z</I>-axis we
+only need to recognize that  <I>i k</I><SUB><I>z</I></SUB> corresponds
+to  <IMG WIDTH="28" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img154.gif"
+ ALT="$ \partial / \partial z $">.Getting into the <I>x</I>-domain, however,
+is not simply a matter of substituting
+a second  <I>x</I> derivative for  <I>k</I><SUB><I>x</I></SUB><SUP>2</SUP>.
+The problem is the meaning of the <B>square root</B> of a differential operator.
+The square root of a differential operator is not defined in
+undergraduate calculus courses and there is no straightforward
+finite difference representation.
+The square root becomes meaningful only when it is regarded
+as some kind of truncated series expansion.
+It is shown in
+IEI that the Taylor series is a poor choice.
+Francis <B>Muir</B> showed that my original 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> and 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> methods were
+just truncations of a continued fraction expansion.
+To see this, define
+<A NAME="eqn:one7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:one7">&#160;</A><IMG WIDTH="286" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img155.gif"
+ ALT="\begin{displaymath}
+X \eq {v k_x \over\omega}
+ \quad\quad {\rm and} \quad\quad
+ R \eq {v k_z \over\omega}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(60)</TD></TR>
+</TABLE>
+With the definitions&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:one7">60</A>)
+equation &nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:one6a">59</A>) is more compactly written as
+<A NAME="eqn:abstract">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:abstract">&#160;</A><IMG WIDTH="138" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img156.gif"
+ ALT="\begin{displaymath}
+R \eq \sqrt { 1 \ - \ X^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(61)</TD></TR>
+</TABLE>
+which you recognize as meaning that cosine
+is the square root of one minus sine squared.
+The desired polynomial ratio of order  <I>n</I> will be
+denoted  <I>R</I><SUB><I>n</I></SUB>,  and
+it will be determined by the recurrence
+<A NAME="eqn:one8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:one8">&#160;</A><IMG WIDTH="184" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img157.gif"
+ ALT="\begin{displaymath}
+R_{n+1} \eq 1 \ -\ { X^2 \over 1 \ +\ R_n }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(62)</TD></TR>
+</TABLE>
+The recurrence is a guess
+that we verify by seeing what it converges to (if it converges).
+Set <IMG WIDTH="43" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img158.gif"
+ ALT="$ n=\infty $"> in (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:one8">62</A>) and solve
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:one9">&#160;</A><A NAME="eqn:one9">&#160;</A><A NAME="eqn:one9">&#160;</A><IMG WIDTH="268" HEIGHT="91" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img159.gif"
+ ALT="\begin{eqnarray}
+R_{\infty} \ \ &=& \ \ 1 \ -\ { X^2 \over 1 \ +\ R_{\infty} }
+\...
+ ...1 \ +\ R_{\infty} \ -\ X^2
+\nonumber
+\\ R^2 \ \ &=& \ \ 1 \ -\ X^2\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(63)</TD></TR>
+</TABLE>
+The square root of (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:one9">63</A>)
+gives the required expression (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:abstract">61</A>).
+Geometrically, (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#eqn:one9">63</A>) says that the cosine squared of the incident
+angle equals one minus the sine squared and
+truncating the expansion leads to angle errors.
+<B>Muir</B> said,
+and you can verify,
+that his recurrence relationship formalizes
+what I was doing
+by re-estimating the <IMG WIDTH="15" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img149.gif"
+ ALT="$\partial_{zz}$"> term.
+Although it is pleasing to think of large values of <I>n</I>,
+in real life
+only the low-order terms in the expansion are used.
+The first four truncations of <B>Muir</B>'s continued fraction expansion
+beginning from <I>R<SUB>0</SUB></I> = 1 are
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=4 ALIGN="CENTER" NOWRAP><A NAME="eqn:oldtab2">&#160;</A><A NAME="eqn:oldtab2">&#160;</A><A NAME="eqn:oldtab2">&#160;</A><IMG WIDTH="282" HEIGHT="240" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img160.gif"
+ ALT="\begin{eqnarray}
+ 5^\circ : \quad\quad & R_0 &\eq 1 \\  
+15^\circ : \quad\quad &...
+ ...rut X^2 \over
+ \displaystyle 2 - {\strut X^2\over 2}}} 
+ \nonumber\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(64)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+<P><P>
+For various historical reasons,
+the equations in
+the above equations
+are often referred to as the
+5<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$">, 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$">, and 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> equations, respectively, 
+the names giving a reasonable qualitative (but poor quantitative) guide to
+the range of angles that are adequately handled.
+A trade-off between complexity and accuracy frequently dictates choice of
+the 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> equation.
+It then turns out that a slightly wider range of angles can be
+accommodated if the recurrence is begun
+with something like  <IMG WIDTH="57" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img161.gif"
+ ALT="$R_0 = \cos$"> 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$">.Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#fig:disper">9</A> shows some plots.
+<P><CENTER>
+<A NAME="fig:disper">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/disper.gif" width=225 ALT = "disper"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/disper.gif">disper</A>
+<BR>
+Figure 9</STRONG> 
+        Dispersion relation of
+        equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html#eqn:oldtab3">65</A>).
+        The curve labeled   <IMG WIDTH="24" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img162.gif"
+ ALT="$45^\circ_+ $">        was constructed
+        with               <IMG WIDTH="80" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img163.gif"
+ ALT="$ R_0 = \cos 45^\circ$">.        It fits exactly at 0<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$">        and                45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$">.<P>
+<BR>
+ <A HREF="../Gif/disper_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">Dispersion relations</A>
+<B> Up:</B> <A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">HIGHER ANGLE ACCURACY</A>
+<B> Previous:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html">Another way to the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

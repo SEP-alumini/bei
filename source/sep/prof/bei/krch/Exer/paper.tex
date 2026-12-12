@@ -1,0 +1,202 @@
+%%	Dimitri Bevc
+%%	SEP -- 4/26/93
+\def\figdir{./Fig} 
+\vspace{1.cm}
+
+\email{james@sep.stanford.edu}
+\title{Lab 4: Kirchoff migration}
+\keywords{Due Monday 20 October 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf Your Name: Glenn Hoddle}
+\end{center}
+ 
+\boxit{In this computer exercise you will modify the Kirchhoff migration
+and modeling subroutine that was presented in class.  First you will
+limit the propagation angles in the subroutine, and then
+you will modify the routine to handle {\tt v(z)}.}
+
+\section{Introduction}
+The subroutine \GPROG{kirchfast} performs migration by summing input data
+along a hyperbolic trajectory and modeling by spraying out along a hyperbolic
+trajectory. Later on in this course you will study the phenomena of
+operator aliasing.  This occurs when operator moveout across adjacent
+traces exceeds the time sampling rate. Cycle skips occur and the operator is
+aliased.  For a moveout curve with slope $dt/dx$, and data with a spatial
+Nyquist frequency of $k_n$, temporal frequencies above
+\[
+\omega = {k_n\over{dt/dx}}
+\]
+are aliased.
+
+Later in the course you will learn about more sophisticated ways of
+dealing with operator aliasing.  In this exercise you will observe the
+phenomena and deal with it by limiting the slope of the moveout curve.
+The criteria for limiting the curve will be based on the maximum angle
+of propagation that you will allow to be migrated.  In Chapter 7 of
+{\em Basic Earth Imaging\/} (BEI) you learned that the ratio of first
+arrival time on a hyperbola to any other arrival time gives the
+cosine of the angle of propagation.
+
+After coding up the angle-limited migration and testing it on a simple
+synthetic, you will modify the subroutine to handle depth variable 
+velocity. Your new program will be used to migrate a near-offset section
+from the Gulf of Mexico.  
+
+\section{Exercise}
+By now you should know how to get around in SEP's system and do these
+computer exercises.  This exercise is in your home directory under
+{\tt hw4}. Type {\tt netscape paper\_html/index.html} to get the 
+electronic document started and to begin the interactive session.
+Kana is a good computer to use for this lab, although Spur should work
+as well.
+
+\subsection{Part 1 -- Angle-limited migration}
+The subroutine \GPROG{kirchfast} is a version of the fast Kirchhoff
+modeling and migration routine presented in Chapter 5 of
+BEI.  The routine has been modified to include a variable called {\tt
+amax} which is passed from the main program \GPROG{Kapp}.
+You should not have to make any modifications to the calling program 
+{\tt Kapp()}.
+
+The {\em edit button} for Figure~\ref{fig:migmodel} below will allow
+you to edit {\tt kirchfast()}. Change it so that only the energy which
+is propagating at angles less than {\tt amax} is migrated or modeled. 
+You the {\em view} button should then rebuild the figure.
+
+Sharp operator truncations can also cause artifacts in a final
+image. The Gibbs effect (ringing) is an example of this problem caused by
+truncation in the Fourier domain.  If you are feeling ambitious (or
+are a SEP student) you can further improve the operator. Instead of
+truncating the operator at {\tt amax}, apply a taper, so its amplitude
+decreases to zero over a small range.
+
+\plot{migmodel}{width=6.0in,height=3.5in}{After you have modified
+{\tt kirchfast()} your migration and modeling result should look like
+Figure 2.}
+\plot{answer1}{width=6in,height=3.5in}{The answer: Migration and
+modeling limited to $45^\circ$ propagation angle. Your task is to make
+Figure 1 look like this.}
+
+\subsection{Part 2 -- Field data and $v(z)$ }
+You will now migrate the near-offset section of the Gulf of Mexico data.
+Figure~\ref{fig:answer2} is an angle-limited migration with a depth variable
+velocity function. Your objective in this section is to make 
+Figure~\ref{fig:Gulfmig} look better than Figure~\ref{fig:answer2}.
+Don't worry about the fact that you are migrating a near-offset section
+as if it were a zero-offset section.  The approximation is good enough
+for our purposes.
+
+Click on the following button to edit {\tt kirchfast.rt} again.  This
+time to use a depth variable velocity function.  You will probably
+need to {\em look} at the main program {\tt Kapp.rs} to see how it is
+called, so you can identify what you need to change.  You should not
+need to edit this program though.
+
+Once you have edited the program rebuild Figure~\ref{fig:Gulfmig} by
+clicking on the {\em burn} and {\em build} buttons below it.  Check
+that it compiles and runs correctly.  The {\em view} should now show a
+movie of migration as a function of maximum propagation angle ({\tt
+amax}).  When you watch the movie, notice how the
+migrated image changes.  As angle increases you should see the flanks
+of the salt dome getting resolved better.  As angle increases you will
+also see more aliasing artifacts.  These artifacts appear as 
+systematic dipping noise and as ``precursors'' above the first arrival.
+
+Before you choose the best frame to include as your final answer, you
+need to improve the migration velocity function. The current velocity
+is shown in Figure~\ref{fig:velgulf}. Click on the {\em edit} for this
+figure to pop up an {\tt xtpanel} that will allow
+you to select a depth variable velocity function.  When it comes
+to choosing a velocity function, just use what you have learnt in
+Chapters~3 and~4 about typical Gulf of Mexico $v(z)$ sections.
+In order to include the new velocity function,
+you will have to {\em burn} and {\em build}, first
+Figure~\ref{fig:velgulf} and then Figure~\ref{fig:Gulfmig}.
+
+Finally replay the Figure~\ref{fig:Gulfmig} movie and use the
+corresponding {\em edit} button to choose which one to include in the
+report you hand in. 
+
+\sideplot{velgulf}{width=3in}{Velocity function used for migrations.}
+\plot{Gulfmig}{width=6in}{Migration of the Gulf of Mexico data.}
+
+\plot{answer2}{width=6in}{What you have to beat: Limited angle
+migration with preliminary depth variable velocity function.}
+
+\section{Questions}
+
+You should edit this \LaTeX file to answer the following Questions.
+Click on the following button with the middle mouse key to edit the
+\LaTeX file.
+\syscall{edit.paper}
+Don't forget to add your name.
+
+\subsection{Question 1}
+Imagine that you have a seismic survey which corresponds to the 
+geometry and propagation velocity of Figures~\ref{fig:migmodel}
+and~\ref{fig:answer1}.  
+What is the maximum angle of propagation that can be observed from a 
+reflection point at two way travel time depth $\tau = 0.3 s$ and horizontal
+position $x = 640 m$? How about travel time depth $\tau = 0.6 s$ and
+horizontal position $x = 640 m$?  
+
+\subsection{Question 2}
+Watch the migration movie of the Gulf data and describe your observations
+How does the image change as the angle changes?  What kind of changes
+do you see in different parts of the section?  How did adding {\tt v(z)}
+change the image?
+What criteria did you use to select the frame for Figure~\FIG{Gulfmig}.
+
+\subsection{Question 3}
+Aperture limitation is sometimes used to avoid aliasing in Kirchhoff
+migration. What would you change in {\tt kirchfast()} to limit the
+spatial size of the aperture and not the angular size.
+(Don't do it, just tell me what you would change)?
+What would be the advantage and/or disadvantage of aperture limitation
+compared to angle limitation?
+
+\subsection{Question 4}
+Kirchhoff operators can be implemented as either {\em push} operators
+or {\em pull} operators.  The forward operator for {\tt kirchfast}
+models data by looping over its input space and {\em pushing} data
+along hyperbolas.  The adjoint operation, migration, is done by
+looping over the output space and {\em pulling} in data from
+hyperbolas in the input space. 
+\begin{enumerate}
+\item
+A different subroutine could 
+be written that does Kirchhoff migration by looping over the dataspace
+and {\em pushing} it out along semi-circles (ellipses for $v(z)$)
+above it.  What would the adjoint operation of this be? 
+\item 
+Although mathematically equivalent, what would you think are the
+implemetation advantages of push operators vs pull 
+operators?  (HINT: Think irregular data)
+\item
+Can the forward and adjoint parts of an operator both be push
+operators or both be pull operators?
+\end{enumerate}
+
+\section{HAND IN}
+
+Once your figures and answers are all in place, and you have 
+checked that they are all OK, then print out the pages with pictures 
+on them and hand them in. {\tt gmake read} will compile the latex, and
+bring up a dvi file for you to read. {\tt gmake paper.ps} will make a
+postscript version that you can print with {\tt lp paper.ps}.
+
+Alternatively you can use the buttons below:
+\syscall{read}
+\syscall{paper.ps}
+\syscall{print}
+
+\vspace*{1.5in}
+\section{PROGRAMS}
+
+\gprogblock{Kapp}{Kapp.rs}
+\vspace*{2in}
+\gprogblock{kirchfast}{kirchfast.rt}
+
+

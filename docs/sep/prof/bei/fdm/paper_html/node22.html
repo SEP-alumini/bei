@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Side-boundary analysis</TITLE>
+<META NAME="description" CONTENT="Side-boundary analysis">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html318"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">Lateral velocity variation</A>
+<B> Up:</B> <A NAME="tex2html319"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">Internals of the film-loop</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00144000000000000000">
+Side-boundary analysis</A>
+</H2>
+<P><P>
+In geophysics, we usually wish the side-boundary question did not arise.
+The only real reason for side boundaries is that
+either our survey or our processing activity is necessarily limited in extent.
+Given that side boundaries are inevitable, we must think about them.
+The subroutine <TT>wavemovie()</TT> included zero-slope boundary conditions.
+This type of boundary treatment resulted from taking
+
+<P ALIGN="CENTER"><IMG WIDTH="210" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img130.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt d(1) = 0. ; d(nx) = 0.}\end{displaymath}"></P>
+<P><P>
+and in the call to <TT>ctris</TT> taking
+
+<P ALIGN="CENTER"><IMG WIDTH="214" HEIGHT="12"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img131.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt endl = - a ; endr = - c}\end{displaymath}"></P>
+<P><CENTER>
+<A NAME="fig:Mexpandsphere90">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mexpandsphere90.gif">Mexpandsphere90</A>
+<BR>
+Figure 5</STRONG> 
+        Given that the domain of computation is 
+        <IMG WIDTH="49" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img132.gif"
+ ALT="$0 \le x \le \ $"><TT>xmax</TT>  and  <IMG WIDTH="47" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img133.gif"
+ ALT="$0 \le z \le $"><TT>zmax</TT>,
+        how would you modify the initial conditions at  <I>z</I>=0 to simulate
+        a point source at (<I>x</I>,<I>z</I>)= <TT>(xmax/3, -zmax/2)</TT>?
+        (Movie)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mexpandsphere90.gif" width=225 ALT = "Mexpandsphere90"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/Mexpandsphere90/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/Mexpandsphere90_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Mexpandsphere90_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Mexpandsphere90_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Mexpandsphere90_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Mexpandsphere90_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+A quick way to get zero-value side-boundary conditions is to take
+
+<P ALIGN="CENTER"><IMG WIDTH="241" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img134.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt endl = endr =}\quad 10^{30} \quad \approx \quad \infty\end{displaymath}"></P>
+Compare the side-boundary behavior of
+Figures&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node22.html#fig:Mexpandsphere90">5</A> and&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node22.html#fig:Mzeroslope90">6</A>.
+<P><CENTER>
+<A NAME="fig:Mzeroslope90">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mzeroslope90.gif">Mzeroslope90</A>
+<BR>
+Figure 6</STRONG> 
+        Modify the program so that zero-slope side boundaries are
+        replaced by zero-value side boundaries.
+        (Movie)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mzeroslope90.gif" width=225 ALT = "Mzeroslope90"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/Mzeroslope90/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/Mzeroslope90_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Mzeroslope90_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Mzeroslope90_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Mzeroslope90_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Mzeroslope90_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+The zero slope boundary condition is explicitly visible
+as identical signal on the two end columns.
+Likewise, the zero-value side boundary condition
+has a column of zero-valued signal on each side.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html318"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html">Lateral velocity variation</A>
+<B> Up:</B> <A NAME="tex2html319"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">Internals of the film-loop</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

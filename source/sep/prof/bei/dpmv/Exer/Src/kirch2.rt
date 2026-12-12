@@ -1,0 +1,35 @@
+# Kirchhoff migration and diffraction modeling.  
+# constant-offset,  v(z)= v0 + a*(t-tv0)**b
+#
+# conj=0 means model,  conj=1 means migrate.
+#
+#	David Lumley, 5/93
+
+subroutine kirch2( conj, add, ihh,hh, dx, itt,aa, modl,nt,nx,mh,data)
+
+integer iy,iz,it,ix,  conj, add, j1,j2, nt,nx, ihs,ihr,mh,ihh, itt(nt,nx)
+real	t,z,x, dx, modl(nt,nx),data(nt,nx), aa(nt,nx)
+real	y, x2, amp, hh
+
+# Zero arrays...
+if((conj.eq.1).and.(ihh.eq.1)) { do ix=1,nx { do iz=1,nt { modl(iz,ix)= 0. } }} 
+else { do ix=1,nx { do iz=1,nt { data(iz,ix)= 0. } } }
+
+# Migration/modeling...
+do iy= 1, nx {  y = (iy-1)*dx 			# y = trace midpoint position
+do ix= 1, nx {	x = (ix-1)*dx 			# x = image coordinate 
+	ihs= abs(y-x+0.5*hh)/dx + 1.5		# hs = source/image offset
+	ihr= abs(y-x-0.5*hh)/dx + 1.5		# hr = receiver/image offset
+	if((ihs.le.mh).and.(ihr.le.mh)) {
+	do iz= 1, nt {  			# z = travel-time depth
+	  it= itt(iz,ihs) + itt(iz,ihr);  
+	  if( it < nt ) {  
+	    amp= aa(iz,ihs)*aa(iz,ihr)
+	    if( conj == 0 ) {
+	      data(it,iy)= data(it,iy) + modl(iz,ix)*amp }	# modeling
+	    else {
+	      modl(iz,ix)= modl(iz,ix) + data(it,iy)*amp }	# migration
+	  }
+	}}
+}}
+return; end

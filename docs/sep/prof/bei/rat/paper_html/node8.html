@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SHARED SUBROUTINES</TITLE>
+<META NAME="description" CONTENT="SHARED SUBROUTINES">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">REFERENCES</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html">The main program environment</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00240000000000000000">
+SHARED SUBROUTINES</A>
+</H1>
+The following smoothing subroutines
+are described in PVI and used in both PVI and BEI.
+<A NAME="_prog:boxconv">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine boxconv( nb, nx, xx, yy)
+# inputs:       nx,  xx(i), i=1,nx      the data
+#               nb                      the box length
+# output:       yy(i),i=1,nx+nb-1       smoothed data
+integer nx, ny, nb, i
+real xx(nx), yy(1)
+temporary real bb(nx+nb)
+if( nb &lt; 1 || nb &gt; nx)  call erexit('boxconv')  # &quot;||&quot; means .OR.
+ny = nx+nb-1
+do i= 1, ny
+        bb(i) = 0.
+bb(1) = xx(1)
+do i= 2, nx
+                bb(i) = bb(i-1) + xx(i)         # make B(Z) = X(Z)/(1-Z)
+do i= nx+1, ny
+                bb(i) = bb(i-1)
+do i= 1, nb
+                yy(i) = bb(i)
+do i= nb+1, ny
+                yy(i) = bb(i) - bb(i-nb)        # make Y(Z) = B(Z)*(1-Z**nb)
+do i= 1, ny
+                yy(i) = yy(i) / nb
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:triangle">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Convolve with triangle
+#
+subroutine triangle( nr, m1, n12, uu, vv)
+# input:        nr      rectangle width (points) (Triangle base twice as wide.)
+# input:        uu(m1,i2),i2=1,n12      is a vector of data.
+# output:       vv(m1,i2),i2=1,n12      may be on top of uu
+integer nr,m1,n12, i,np,nq
+real uu( m1, n12),  vv( m1, n12)        
+temporary real pp(n12+nr-1), qq(n12+nr+nr-2), tt(n12)
+do i=1,n12 {    qq(i) = uu(1,i) }
+if( n12 == 1 )
+        do i= 1, n12
+                tt(i) = qq(i)
+else {
+        call boxconv( nr, n12, qq, pp);         np = nr+n12-1
+        call boxconv( nr, np , pp, qq);         nq = nr+np-1
+        do i= 1, n12
+                        tt(i) = qq(i+nr-1)
+        do i= 1, nr-1                                   # fold back near end
+                        tt(i) = tt(i) + qq(nr-i)
+        do i= 1, nr-1                                   # fold back far end
+                        tt(n12-i+1) = tt(n12-i+1) + qq(n12+(nr-1)+i)
+        }
+do i=1,n12 {    vv(1,i) = tt(i) }
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:triangle2">&#160;</A> <FONT COLOR="#800080"><PRE>
+# smooth by convolving with triangle in two dimensions.
+#
+subroutine triangle2( rect1, rect2, n1, n2, uu, vv)
+integer i1,i2,        rect1, rect2, n1, n2
+real uu(n1,n2), vv(n1,n2)
+temporary real ss(n1,n2)
+do i1= 1, n1
+                call triangle( rect2, n1, n2, uu(i1,1), ss(i1,1))
+do i2= 1, n2
+                call triangle( rect1,  1, n1, ss(1,i2), vv(1,i2))
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node9.html">REFERENCES</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html">The main program environment</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

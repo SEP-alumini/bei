@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Antialiased hyperbolas</TITLE>
+<META NAME="description" CONTENT="Antialiased hyperbolas">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node12.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html">Amplitude pitfall</A>
+<B> Up:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Antialiased hyperbolas</H1>
+<A NAME="paper:trimo">&#160;</A>
+<P><P>
+A most universal practical problem in geophysics
+is that we never have enough recordings.
+This leads to the danger of spatial aliasing of data.
+There is no universal cure for this problem
+(although there are some specialized techniques of limited validity).
+A related, but less severe problem
+arises with Kirchhoff type operators.
+This problem is called ``operator-aliasing''.
+It has a cure, which we investigate in this chapter.
+<P><P>
+Fourier and finite-difference methods of migration
+are immune to the operator-aliasing malady suffered
+by hyperbola summation (Kirchhoff) migration.
+Here we will see a way to overcome the operator-aliasing malady
+shared by all Kirchhoff-like operators
+and bring them up to the quality of phase-shift methods.
+The antialiasing methods we develop here also lead
+to natural ways of handling irregularly sampled data.
+<P><P>
+<P>
+We like to imagine that our data is a continuum
+and that our sums are like integrals.
+For practical purposes, our data is adequately sampled in time,
+but often it is not adequately sampled in space.
+Sometimes the data is sampled adequately in space,
+but our operators, such as hyperbolic integrations,
+are not adequately represented by a summation
+ranging over the <I>x</I>-coordinate
+picking a value at the nearest time <I>t</I>(<I>x</I>).
+First we could improve nearest-neighbor interpolation
+by using linear interpolation.
+Linear interpolation, however, is not enough.
+Trouble arises
+when we jump from one trace to the next,
+<IMG WIDTH="79" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img1.gif"
+ ALT="$x \rightarrow x+\Delta x$">,and find that <I>t</I>(<I>x</I>) jumps more than a single <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img2.gif"
+ ALT="$\Delta t$">.Then we need a bigger ``footprint'' on the time axis
+than the two neighboring points used by linear interpolation.
+See Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html#fig:nmotraj">1</A>.
+Note that in some places each value of <I>x</I> corresponds
+to several values of <I>t</I>,
+and other places it is the opposite where one value of <I>t</I>
+corresponds to several values of <I>x</I>.
+An aliasing problem arises
+when we approximate a line integral
+by a simple sum of points,
+one for each value on the <I>x</I>-axis
+instead of using the more complicated
+trajectory that you see in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html#fig:nmotraj">1</A>.
+<P><CENTER>
+<A NAME="fig:nmotraj">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/nmotraj.gif">nmotraj</A>
+<BR>
+Figure 1</STRONG> 
+	To integrate along hyperbolas without aliasing,
+	you should include (at least) the points shown.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/nmotraj.gif" width=150 ALT = "nmotraj"></TD>
+</TABLE>
+ <A HREF="../Gif/nmotraj_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/nmotraj_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/nmotraj_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/nmotraj_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/nmotraj_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html#SECTION00101000000000000000">
+Amplitude pitfall</A>
+<LI><A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html#SECTION00110000000000000000">
+MIMICING FIELD ARRAY ANTIALIASING</A>
+<UL>
+<LI><A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#SECTION00111000000000000000">
+Adjoint of data acquisition</A>
+<LI><A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html#SECTION00112000000000000000">
+NMO and stack with a rectangle footprint</A>
+<LI><A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node6.html#SECTION00113000000000000000">
+Coding a triangle footprint</A>
+</UL>
+<LI><A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node7.html#SECTION00120000000000000000">
+MIGRATION WITH ANTIALIASING</A>
+<UL>
+<LI><A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node8.html#SECTION00121000000000000000">
+Use of the antialiasing parameter</A>
+<LI><A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node9.html#SECTION00122000000000000000">
+Orthogonality of crossing plane waves</A>
+</UL>
+<LI><A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node10.html#SECTION00130000000000000000">
+ANTIALIASED OPERATIONS ON A CMP GATHER</A>
+<UL>
+<LI><A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html#SECTION00131000000000000000">
+Iterative velocity transform</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node2.html">Amplitude pitfall</A>
+<B> Up:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

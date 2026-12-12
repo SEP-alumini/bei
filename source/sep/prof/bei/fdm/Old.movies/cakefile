@@ -1,0 +1,35 @@
+#define USRLIBS BEILIB
+#include <SEP.defs>
+
+#define FIGLIST trick Mfocus15 Mdipplane Mexpandsphere Mzeroslope Mfortyfive Mlateralvel Mcompart Mabsorbside 
+
+default& : tube
+
+FIGDIR/trick.v: 6a.vr 6b.vr
+	vp_SideBySideAniso 6a.vr 6b.vr > FIGDIR/trick.v
+
+FIGDIR/%.v : %.vr
+	cp %.vr FIGDIR/%.v
+
+%.V %.vr :	%.x
+	%.x - > junk.V
+	<junk.V Byte | Ta2vplot transp=n yreverse=n out=%.vr > %.V
+
+Wavemovie.M: Wavemovie
+	Wavemovie - > junk.H
+	<junk.H Byte > Wavemovie.M
+
+movie&: Wavemovie.M
+	Movie par=Wavemovie.M
+
+Mfocus15.idoc&: Wavemovie.M
+	Watcher <Wavemovie.M
+	clean
+
+clean&	: jclean
+	@-/bin/rm *.M *.vr
+	@-/bin/rm -f Mdipplane Mfocus15
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

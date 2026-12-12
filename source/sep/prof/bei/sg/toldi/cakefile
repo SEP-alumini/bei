@@ -1,0 +1,48 @@
+#define IEI
+#define CHAPTER fff
+#include <SEP.defs>
+$#define RASTER2VPLOT Ta2vplot xll=0 yll=0 xur=13.65 yur=10.24
+#define RASTER2VPLOT Dd esize=4 | Wiggle yreverse=y transp=y title=" "
+#define DATA /q2/movie/dynamics.H
+#define FIGLIST toldi reciptrace recipslice
+#define PATH NMO
+
+default&: tube
+
+FIGDIR/toldi.v : DATA
+	<DATA Window n1=375 n2=1 f2=9 > toldi.A
+	<toldi.A RASTER2VPLOT > junk.H out=FIGDIR/toldi.v
+
+$					Not the same as 1985 book
+#define WIGARG title=" " overplot=1 qclip=99.5 zplot=.4 wantaxis2=n xll=0 xur=13 yll=.5 yur=10.
+FIGDIR/reciptrace.v : DATA cakefile
+	<DATA Window f3=5 n3=1 >junk.H
+	<junk.H Dd esize=4 | NMO conj=1 > cmp.H
+	<cmp.H Window f2=0 n2=1  > farm.H
+	<cmp.H Window f2=27 n2=1 > farp.H
+	<cmp.H Window f2=5 n2=1  > midm.H
+	<cmp.H Window f2=22 n2=1 > midp.H
+	<cmp.H Window f2=5 n2=1  > nerm.H
+	<cmp.H Window f2=22 n2=1 > nerp.H
+	Merge axis=2 space=n farm.H midm.H nerm.H > top.H
+	Merge axis=2 space=n farp.H midp.H nerp.H > bot.H
+	Cat top.H bot.H > cat.H
+	<cat.H Wiggle WIGARG > junk1.H out=FIGDIR/reciptrace.v
+
+FIGDIR/recipslice.v : slice1.v slice2.v
+	vp_OverUnderAniso slice1.v slice2.v out=FIGDIR/recipslice.v
+
+slice%.v : slice %.A
+	<slice1.A Dd esize=4 | Wiggle title=" " >slice1.V out=slice1.v
+
+slice1.A :DATA
+	<DATA Window min1=1   n1=1 | Window | Transp> slice1.A
+
+slice2.A :DATA
+	<DATA Window min1=2.5   n1=1 | Window | Transp> slice2.A
+
+clean&: jclean
+	@-/bin/rm *.o *.f *.v *.V *.H *.A
+	@-/bin/rm junk* core*
+
+#include <SEP.idoc.rules>

@@ -1,0 +1,606 @@
+\def\figdir{./Fig} 
+
+\email{marie@sep.stanford.edu}
+\title{Lab 2: Causal and anti-causal integration plus fun with adjoints}
+
+\author{TA: Marie Prucha}  
+\begin{center}
+{\bf Your Name: Tenessee Williams}
+\end{center}
+
+\vspace{1.cm}
+\begin{center}
+Due Wednesday 18 Oct.
+\end{center}
+
+\boxit{In this computer exercise you are first given a subroutine 
+which performs causal and anti-causal integration.  
+Your task is to code the dot product test to verify
+that the given anti-causal integration is the adjoint of the causal 
+integration. Then you will have to answer some questions and apply the
+concept of causal and anti-causal integration. Secondly, you will have
+several subroutines with the adjoints removed. The adjoints are also
+provided, so you simply have to match the correct adjoint with each
+subroutine.}
+
+\section{Introduction}
+
+Causal integration is defined as:
+\[
+y(t) = \int_{-\infty}^t x(t) dt
+\]
+The subroutine {\tt causint1}
+is a discrete implementation of causal
+integration (see section 2.1.6 of BEI). 
+
+The following triangular matrix is being implemented by the subroutine:
+\begin{equation}
+  \left[
+	\begin{array}{c}
+		y_0 \\
+		y_1 \\
+		y_2 \\
+		y_3 \\
+		y_4 \\
+		y_5 \\
+		y_6 \\
+		y_7 \\
+		y_8 \\
+		y_9 \\
+	\end{array}
+  \right]
+ \quad = \quad
+  \left[
+	\begin{array}{ccccccccccc}
+	1&0&0&0&0&0&0&0&0&0 \\
+	1&1&0&0&0&0&0&0&0&0 \\
+	1&1&1&0&0&0&0&0&0&0 \\
+	1&1&1&1&0&0&0&0&0&0 \\
+	1&1&1&1&1&0&0&0&0&0 \\
+	1&1&1&1&1&1&0&0&0&0 \\
+	1&1&1&1&1&1&1&0&0&0 \\
+	1&1&1&1&1&1&1&1&0&0 \\
+	1&1&1&1&1&1&1&1&1&0 \\
+	1&1&1&1&1&1&1&1&1&1
+	\end{array}
+  \right]
+  \ \ 
+  \left[
+	\begin{array}{c}
+		x_0 \\
+		x_1 \\
+		x_2 \\
+		x_3 \\
+		x_4 \\
+		x_5 \\
+		x_6 \\
+		x_7 \\
+		x_8 \\
+		x_9 \\
+	\end{array}
+  \right]
+\label{eq:mytri}
+\end{equation}
+
+The adjoint of causal integration is anti-causal integration.
+If we call the matrix in equation~\ref{eq:mytri} ${\bf C}$, transposing it to
+get ${\bf C'}$ and applying it to ${\bf y}$ gives us something back in the
+space of ${\bf x}$, namely $\tilde{\bf x} = {\bf C' y}$.
+
+The code for anti-causal integration is not always obvious
+from the code for integration, and it is easy to make little
+mistakes. To verify that the code for causal 
+integration and anti-causal integration are really adjoint 
+to each other, the dot product test has to be performed.
+The vectors ${\bf x}$ and ${\bf y}$ are loaded with random numbers. Then 
+$\tilde{\bf y} = {\bf C x}$ and $\tilde{\bf x} = {\bf C' y}$
+have to fullfill the following relationship: 
+${\bf y' (A x) = (y' A) x}$.
+
+To understand the adjoint, you need to inspect
+the detailed form of the expression $\tilde{\bf x} = {\bf C' y}$
+and take care to get the ends correct.
+\gprogblock{causint1}{causint1.rt}
+
+\newpage
+\section{Causal and Anti-causal integration}
+
+\subsection{Getting started...}
+
+You will need to be logged onto an SEP workstation to do this
+exercise.  Again {\tt kana} is probably a good one.
+Once again, download the {\tt Lab2.tar.gz} file from the class
+web page at {\tt http://sepwww.stanford.edu/class/210/}.  Then
+run the commands
+{\tt gunzip Lab2.tar.gz} and {\tt tar xvf Lab2.tar} to create
+a lab2 directory.  Everything you need for this lab is in the
+lab2 directory.
+
+For this lab, if you really mess things up and want to start over
+with any paper or program, you can restore the original 
+the original file by typing {\tt cp file.orig file}.
+Be careful, though, because you will lose all of your changes.
+
+\subsection{Questions}
+
+The program {\tt Causint} calls the subroutine {\tt causint1} to
+create Figure~\FIG{causint} below. 
+
+\sideplot{causint}{width=3.00in}{
+	{\tt in1} is an input pulse.
+	{\tt C in1} is its causal integral.
+	{\tt CC in1} is double causal integral.
+	{\tt in2} is a pulse doublet.
+	{\tt C in2} is the causal integration of {\tt in2}.
+	{\tt CC in2}  is double causal integration.
+	{\tt CCC in2} is triple causal integration.
+}
+
+\begin{enumerate}
+\item
+Change the location of the input spike on the first line of
+Figure~\FIG{causint} by editing the calling program, {\bf Causint.rs}.
+
+\item
+After you have made your changes, run {\tt make causint.view} to 
+compile the program and pop up your figure. 
+
+\item
+Call {\tt causint1} with {\tt adj=1} so that the third line of 
+Figure~\ref{fig:causint} is the anti-causal integration of in1 and the
+sixth line in Figure~\ref{fig:causint} is the anti-causal integration
+of in2.  Do this by editing {\bf Causint.rs}, and running 
+{\tt make causint.view} again. 
+
+\item
+Before you start to work with the causal and anti-causal integration,
+you have to make sure that the program given by {\tt causint1} really 
+defines two adjoint processes, i.e. make sure that the 
+anti-causal integration given in {\tt causint1} is really the
+adjoint of the causal integration. To do that, you will have to
+perform the dot product test for causal and anti-causal
+integration. The program you will have to change is called {\tt
+Dottest.rs}.  You must 
+code $\tilde {\bf x} = {\bf C' y}$ and $\tilde {\bold y} = \bold C
+\bold x$ by filling in the two missing lines in {\tt Dottest.rs}.
+
+If the two parts of the code are truly adjoint to each other, the two
+numbers {\tt xscalar} and {\tt yscalar} will be identical (to within
+machine precision), and non-zero. Record the values and hand them in
+with this assignment. 
+
+\boxit{
+{\tt xscalar} = 
+\newline
+{\tt yscalar} = 
+}
+
+\item
+After you have checked that the program does what it is supposed to do,
+change the signal named {\tt in2} so that the seventh line in
+Figure~\FIG{causint} turns out to be a triangle function which is
+symetrically placed in time with respect to the signal {\tt in2}. 
+(Hint:  Try ${\bf C' C}$ or ${\bf C C'}$.)  You will once again be
+editing {\bf Causint.rs}.
+
+\item
+Now change your signal in such a way that you obtain an antisymmetrical 
+triangle function instead of a symmetrical triangle function (one side 
+is longer than the other). Describe what has to be changed with respect 
+to the symmetric triangle function.
+
+\boxit{
+{\bf Your answer:}
+}
+
+\item
+Change the plot labels and the figure caption:
+\begin{enumerate}
+\item
+Change the labels in the plot by editing the line in the {\tt
+Makefile} where they are defined. 
+Correct them to describe your calculation. 
+
+\item
+Find the section in the paper where the plot is defined and
+edit the figure caption to describe your calculation. 
+\end{enumerate}
+
+\item
+What you have done in this lab, is convolve a spike (delta) function
+with a triangle function, by two passes of causal integration.
+Triangle smoothing is popular amongst geophysicists because of it's
+speed. Integration is fast because it is {\em recursive}.
+\begin{enumerate}
+\item How does the cost of triangle smoothing compare with the cost
+of smoothing by applying a time-domain convolution filter? (Hint: how
+do the costs vary with the length of smoothing operator).
+
+\boxit{
+{\bf Your answer:}
+}
+
+\item If you were to filter with a triangle a few more times, it would
+quickly become equivalent to smoothing with what function? 
+
+\boxit{
+{\bf Your answer:}
+}
+
+\end{enumerate}
+
+\item
+You may earn extra credit if you figure out how to get 
+{\bf Causint.rs} to produce more lines in Figure~\ref{fig:causint}
+and display every signal and processed line asked for in this
+lab. 
+\end{enumerate}
+
+\section{Fun with adjoints}
+
+Understanding the adjoint operator for each forward operator is
+important.  Most of geophysics is based on knowing how to convert from
+model space to data space and back again.  The following exercise
+is designed to help you learn what the adjoint to a particular operator
+will be, without asking you to code it.  
+
+The first subsection has several subroutines with the adjoints
+removed.  The second subsection has several orphaned adjoints.
+Your task is to determine which adjoint belongs in which subroutine.
+You can then move the proper adjoint into the proper subroutine 
+in {\tt paper.tex}.  If you are using {\tt vi} as your text editor,
+remember that you can copy multiple lines by going to the first
+line to be copied, pushing the number key of the number of lines
+to be copied, typing {\tt yy} to "yank" those lines, moving your
+cursor to the line above where you want your lines put, and
+typing {\tt p}. 
+
+
+Note that there are more adjoints than there are subroutines - I've
+got to make it tricky for you, right? 
+
+\subsection{Subroutines}
+
+{\bf Subroutine 1}
+
+\begin{verbatim} 
+subroutine charming(adj, add, xx, nx, yy, ny)
+integer i1, i2,     adj, add,    nx,     ny
+real                         xx(nx), yy(ny)
+if( add == 0 )
+        if( adj == 0 )
+                do i2= 1, ny
+                        yy(i2) = 0.
+        else
+
+						INSERT ADJOINT
+
+return; end
+\end{verbatim}
+
+\noindent
+{\bf Subroutine 2}
+
+\begin{verbatim} 
+subroutine bashful( adj, add, nx, array, nb, xx, yy)
+integer i2, i1, ny, adj, add, nx,     nb
+real    array(nx)               
+real    xx(nb)                
+real    yy(nx+nb-1)        
+ny = nx + nb - 1         
+call adjnull(       adj, add,         xx, nb, yy, ny)
+do i1= 1, nb {
+do i2= 1, nx {
+        if( adj == 0 )
+                yy(i1+i2-1) = yy(i1+i2-1) + array(i2) * xx(i1)
+        else
+            
+						INSERT ADJOINT
+
+        }}
+return; end
+\end{verbatim}
+
+\noindent
+{\bf Subroutine 3}
+
+\begin{verbatim} 
+subroutine sleepy(adj, add,   n1,n2,  xx,        yy )
+integer            adj, add
+integer i1,i2,                   n1,n2
+real                        xx(n1,n2), yy(n1,n2,2)
+call adjnull(adj, add,xx,n1*n2,  yy,n1*n2*2)
+do i1= 1, n1-1 {
+do i2= 1, n2-1 {
+        if( adj == 0 ) {
+                yy(i1,i2,1) = yy(i1,i2,1) + (xx(i1+1,i2) - xx(i1,i2))
+                yy(i1,i2,2) = yy(i1,i2,2) + (xx(i1,i2+1) - xx(i1,i2))
+                }
+        else {  
+            
+						INSERT ADJOINT
+
+                }
+        } }
+return; end
+\end{verbatim}
+
+\noindent
+{\bf Subroutine 4}
+
+\begin{verbatim} 
+subroutine happy(adj,add, array,t0,dt,dx,xx,nt,nx,yy)
+integer i3,i2,i1,i4,  adj, add,                          nt,nx
+real    amp,t,z,b,              array(nt), t0,dt,dx, xx(nt,nx),yy(nt,nx)
+call adjnull(         adj, add,                     xx,nt*nx, yy,nt*nx)
+do i4= -nx, nx {        b = dx * i4                     
+        do i2= 2, nt {  z = t0 + dt * (i2-1)          
+                        t = sqrt( z**2  +  (b*2/array(i2))**2 )
+                        i1 = 1.5 + (t - t0) / dt
+             if( i1 > nt )  break
+                amp = (z / t)  *  sqrt( nt*dt / t )
+                do i3= max0(1, 1-i4),  min0(nx, nx-i4)
+                        if( adj == 0 )
+                                yy(i1,i3+i4)=yy(i1,i3+i4)+xx(i2,i3)*amp
+                        else
+            
+						INSERT ADJOINT
+
+                }
+        }
+return; end
+\end{verbatim}
+
+\noindent
+{\bf Subroutine 5}
+
+\begin{verbatim} 
+subroutine grumpy( adj, add, nt,t0,dt, t, xx, yy)
+integer i1, i1c,  adj, add, nt
+real tc, amp,             t0,dt, t, xx,    yy(nt)
+call adjnull(    adj, add,               xx, 1, yy,nt)
+tc      = (t-t0) / dt
+i1c     =  tc
+i1      = 1 + i1c;                      amp = tc - i1c
+if( 1 <= i1  &&  i1 < nt)
+        if( adj == 0) {                                
+                yy(i1  ) = yy(i1  ) + (1.-amp) * xx
+                yy(i1+1) = yy(i1+1) +   amp    * xx
+                }
+        else                                         
+            
+						INSERT ADJOINT
+
+return; end
+\end{verbatim}
+
+\noindent
+{\bf Subroutine 6}
+
+\begin{verbatim} 
+subroutine doc( adj, add,  n1,n2,  xx,  yy )
+integer i1,i2,       adj, add,  n1,n2
+real                        xx(n1,n2),     yy( n1+1,  n2+1, 2)
+call adjnull(     adj, add, xx,n1*n2,      yy,(n1+1)*(n2+1)*2 )
+do i1= 1, n1 {
+do i2= 1, n2 {
+        if( adj == 0 ) {
+                yy(i1,i2,1) = yy(i1,i2,1) + xx(i1,i2)
+                yy(i1+1,i2,1) = yy(i1+1,i2,1) - xx(i1,i2)
+                yy(i1,i2,2) = yy(i1,i2,2) + xx(i1,i2)
+                yy(i1,i2+1,2) = yy(i1,i2+1,2) - xx(i1,i2)
+                }
+        else {
+            
+						INSERT ADJOINT
+
+                }
+        } }
+return; end
+\end{verbatim} 
+
+\noindent
+{\bf Subroutine 7}
+
+\begin{verbatim} 
+subroutine snowhite( adj, add, array,n,  xx,    yy)
+integer i1,       adj, add,        n                  
+real                       array(n), xx(n), yy(n)
+if( adj == 0 ) {
+        if( add == 0 ) { do i1=1,n {  yy(i1) =         array(i1) * xx(i1) } }
+        else           { do i1=1,n {  yy(i1) = yy(i1) + array(i1) * xx(i1) } }
+        }
+else {  
+            
+						INSERT ADJOINT
+
+        }
+return; end
+\end{verbatim} 
+
+\noindent
+{\bf Subroutine 8}
+
+\begin{verbatim} 
+subroutine sneezy( adj, add, array,    x, t0, dt, n,xx,  yy )
+integer  i1, i2, adj, add,                        n
+real  xs, t , z,           array(n), x, t0, dt, xx(n), yy(n)
+call adjnull(    adj, add,                     xx,n,  yy,n)
+do i2= 1, n {   z = t0 + dt*(i2-1)              
+                xs= x * array(i2)
+                t = sqrt ( z * z + xs * xs)
+                i1= 1 + .5 + (t - t0) / dt     
+                if( i1 <= n )
+                        if( adj == 0 )
+                                yy(i1) = yy(i1) + xx(i2)
+                        else
+            
+						INSERT ADJOINT
+
+        }
+return; end
+\end{verbatim} 
+
+\noindent
+{\bf Subroutine 9}
+
+\begin{verbatim} 
+subroutine dopey( adj, n, xx, yy)
+integer i1,          adj,       n
+real                        xx(n), yy( n-1)
+call adjnull(       adj, 0, xx,n,  yy, n-1)
+do i1= 1, n-1 {
+        if( adj == 0 )
+                yy(i1) = yy(i1) + xx(i1+1) - xx(i1)
+        else {
+            
+						INSERT ADJOINT
+
+                }
+        }
+return; end
+\end{verbatim} 
+
+
+\subsection{Adjoints}
+
+{\bf Adjoint A}
+
+\begin{verbatim}
+        xx(i1) = 0. 
+\end{verbatim}
+
+\noindent
+{\bf Adjoint B}
+
+\begin{verbatim}
+        xx = xx + (1.-amp) * yy(i1)  +  amp * yy(i1+1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint C}
+
+\begin{verbatim}
+        xx(i2) = xx(i2)+yy(i1)+yy(i1-1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint D}
+
+\begin{verbatim}
+        do i1= 1, nx
+           xx(i1) = 0.
+\end{verbatim}
+
+\noindent
+{\bf Adjoint E}
+
+\begin{verbatim}
+        if(add == 0) {do i1=1,n {  xx(i1) = array(i1)*yy(i1)
+                                            +(1-array(i1))*yy(i1-1)}
+        else {do i1=1,n {  xx(i1) = xx(i1) + array(i1)*yy(i1)
+                                            +(1-array(i1))*yy(i1-1)}
+\end{verbatim}
+
+\noindent
+{\bf Adjoint F}
+
+\begin{verbatim}
+        xx(i2,i3)=xx(i2,i3)+yy(i1,i3+i4)*amp
+\end{verbatim}
+
+\noindent
+{\bf Adjoint G}
+
+\begin{verbatim}
+        if(add == 0) { do i1=1,n {  xx(i1) = array(i1) * yy(i1) } }
+        else { do i1=1,n {  xx(i1) = xx(i1) + array(i1) * yy(i1) } }
+\end{verbatim}
+
+\noindent
+{\bf Adjoint H}
+
+\begin{verbatim}
+        xx = xx + (1-amp)*yy(i1) + yy(i1-1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint I}
+
+\begin{verbatim}
+        xx(i1) = xx(i1) + array(i2) * yy(i1+i2-1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint J}
+
+\begin{verbatim}
+        xx(i1+1) = xx(i1+1) + yy(i1)
+        xx(i1) = xx(i1) - yy(i1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint K}
+
+\begin{verbatim}
+        xx(i1+1) = xx(i1) + yy(i1+1)
+        xx(i1) = xx(i1) - yy(i1-1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint L}
+
+\begin{verbatim}
+        xx(i2) = xx(i2) + yy(i1)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint M}
+
+\begin{verbatim}
+        xx(i1+1,i2) = xx(i1+1,i2) + yy(i1,i2,1)
+        xx(i1,i2) = xx(i1,i2) - yy(i1,i2,1)
+        xx(i1,i2+1) = xx(i1,i2+1) + yy(i1,i2,2)
+        xx(i1,i2) = xx(i1,i2) - yy(i1,i2,2)
+\end{verbatim}
+
+\noindent
+{\bf Adjoint N}
+
+\begin{verbatim}
+        xx(i1,i2) = xx(i1,i2) + (yy(i1,i2,1)-yy(i1+1,i2,1) +
+                            yy(i1,i2,2)-yy(i1,i2+1,2))
+\end{verbatim}
+
+\noindent
+{\bf Adjoint O}
+
+\begin{verbatim}
+        xx(i2,i3) = xx(i2,i3) + yy(i1,i3+i4)*amp
+        xx(i2,i3+i4) = xx(i2,i3+i4) + yy(i1,i3)*amp
+\end{verbatim}
+
+\noindent
+{\bf Adjoint P}
+
+\begin{verbatim}
+        xx(i1) = xx(i1) + array(i2)*yy(i1+i2-1)
+        xx(i1+1) = xx(i1+1) + array(i2)*yy(i1+i2)
+\end{verbatim}
+
+\subsection{All done??}
+When you are all done, at a shell prompt type {\tt gmake paper.ps} to
+rebuild a postscript version of this report, and print it with {\tt
+lp}.  Clean up after yourself by typing {\tt gmake clean}.
+
+\subsection{TIPS}
+\begin{itemize}
+\item
+If you mess up while editing any of the programs, you can restore them
+to their original by typing {\tt cp filename.orig filename}.
+
+\item If you need any help, ask your TA. TA's office and email are:
+       \begin{itemize}
+               \item marie@sep, \hspace{1.0cm} MB463
+       \end{itemize}
+\end{itemize}

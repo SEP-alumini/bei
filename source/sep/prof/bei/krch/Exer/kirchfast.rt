@@ -1,0 +1,23 @@
+# Kirchhoff migration and diffraction.  (greased lightning)
+#
+subroutine kirchfast(adj, add,velhalf,amax,t0,dt,dx, nt,nx, modl, data)
+integer ix,iz,it,ih, adj, add,                       nt,nx,     xstart, xend
+real	amp,t,z,h,            velhalf,amax,t0,dt,dx,modl(nt,nx), data(nt,nx)
+call adjnull(        adj, add,                      modl,nt*nx,  data,nt*nx)
+do ih= -nx, nx {	h = dx * ih 			# h = offset
+	do iz= 2, nt {	z = t0 + dt * (iz-1)		# z = travel-time depth
+			t = sqrt( z**2  +  (h/velhalf)**2 )
+			it = 1.5 + (t - t0) / dt
+	     if( it > nt )  break
+		amp = (z / t)  *  sqrt( nt*dt / t )
+		xstart =  1-ih;		xstart = max0(  1, xstart)
+		xend   = nx-ih;		xend   = min0( nx, xend)
+		if( adj == 0 )
+			do ix= xstart, xend
+				data(it,ix+ih)=data(it,ix+ih)+modl(iz,ix   )*amp
+		else
+			do ix= xstart, xend
+				modl(iz,ix   )=modl(iz,ix   )+data(it,ix+ih)*amp
+		}
+	}
+return; end

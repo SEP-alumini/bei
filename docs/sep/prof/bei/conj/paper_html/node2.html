@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FAMILIAR OPERATORS</TITLE>
+<META NAME="description" CONTENT="FAMILIAR OPERATORS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html">Adjoint derivative</A>
+<B> Up:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+FAMILIAR OPERATORS</A>
+</H1>
+<P><P>
+<P>
+The operation <IMG WIDTH="84" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img4.gif"
+ ALT="$ y_i = \sum_j b_{ij} x_j$"> is the multiplication
+of a matrix <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img5.gif"
+ ALT="$\bold B$"> by a vector <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img6.gif"
+ ALT="$\bold x$">.The adjoint operation is
+<IMG WIDTH="85" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img7.gif"
+ ALT="$\tilde x_j = \sum_i b_{ij} y_i$">.The operation adjoint to multiplication by a matrix
+is multiplication by the transposed matrix
+(unless the matrix has complex elements,
+in which case we need the complex-conjugated transpose).
+The following <B>pseudocode</B> does matrix multiplication
+<IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img8.gif"
+ ALT="$\bold y=\bold B\bold x$"> and multiplication by the transpose
+<IMG WIDTH="49" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img9.gif"
+ ALT="$\tilde \bold x = \bold B' \bold y$">:<P><P>
+<PRE><TT>
+		if operator itself
+		 		then erase y
+		if adjoint
+		 		then erase x
+		do iy = 1, ny {
+		do ix = 1, nx {
+		 		if operator itself
+		 		 		y(iy) = y(iy) + b(iy,ix) <IMG WIDTH="9" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img10.gif"
+ ALT="$\times$"> x(ix)
+		 		if adjoint
+		 		 		x(ix) = x(ix) + b(iy,ix) <IMG WIDTH="9" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img10.gif"
+ ALT="$\times$"> y(iy)
+		 }		 }
+</TT></PRE> 
+<P><P>
+<P>
+Notice that the ``bottom line'' in the program is that <I>x</I> and <I>y</I>
+are simply interchanged.
+The above example is a prototype of many to follow,
+so observe carefully the similarities and differences between the operation
+and its adjoint.
+<P><P>
+A formal subroutine<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/footnode.html#30"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+for <B>matrix multiply</B> and its adjoint is found below.
+The first step is a subroutine, <TT>adjnull()</TT>,
+for optionally erasing the output.
+With the option <TT>add=1</TT>, results accumulate like <TT>y=y+B*x</TT>.
+<A NAME="_prog:adjnull">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine adjnull( adj, add, x, nx,  y, ny )
+integer ix, iy,     adj, add,    nx,     ny
+real                          x( nx), y( ny )
+if( add == 0 )
+        if( adj == 0 )
+                do iy= 1, ny 
+                        y(iy) = 0.
+        else
+                do ix= 1, nx 
+                        x(ix) = 0. 
+return; end
+</PRE></FONT>
+<P>
+The subroutine <TT>matmult()</TT>
+for matrix multiply and its adjoint
+exhibits the style that we will use repeatedly.
+<A NAME="_prog:matmult">&#160;</A> <FONT COLOR="#800080"><PRE>
+# matrix multiply and its adjoint
+#
+subroutine matmult( adj, add, bb,        x,nx,  y,ny)
+integer ix, iy,     adj, add,              nx,    ny
+real                          bb(ny,nx), x(nx), y(ny)
+call adjnull(       adj, add,            x,nx,  y,ny)
+do ix= 1, nx {
+do iy= 1, ny {
+        if( adj == 0 )
+                        y(iy) = y(iy) + bb(iy,ix) * x(ix)
+        else
+                        x(ix) = x(ix) + bb(iy,ix) * y(iy)
+        }}
+return; end
+</PRE></FONT>
+<P><P>
+Sometimes a matrix operator reduces to a simple row or a column.
+<P><P>
+A <B>row</B> &nbsp;&nbsp;  is a summation operation.
+<P><P>
+A <B>column</B>       is an impulse response.
+<BR>
+<BR>
+<P><P>
+If the inner loop of a matrix multiply ranges within a
+<P><P>
+<B>row,</B> &nbsp;&nbsp;  the operator is called <I>sum</I> or <I>pull</I>.
+<P><P>
+<B>column,</B>       the operator is called <I>spray</I> or <I>push</I>.
+<P><P>
+A basic aspect of adjointness is that the
+adjoint of a row matrix operator is a column matrix operator.
+For example,
+the row operator [<I>a</I>,<I>b</I>]
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="281" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img11.gif"
+ ALT="\begin{displaymath}
+y \eq
+\left[ \ a \ b \ \right] 
+\left[
+\begin{array}
+{l}
+ x_1 \\  x_2\end{array}\right] 
+\eq
+a x_1 + b x_2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+has an adjoint that is two assignments:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="161" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img12.gif"
+ ALT="\begin{displaymath}
+\left[
+ \begin{array}
+{l}
+ \hat x_1 \\  \hat x_2
+ \end{array...
+ ...q
+ \left[
+ \begin{array}
+{l}
+ a \\  b
+ \end{array} \right]
+ \ y\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+<P>
+The adjoint of a sum of <I>N</I> terms
+is a collection of <I>N</I> assignments.
+<P></TD>
+</TABLE>
+</P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html#SECTION00111000000000000000">
+Adjoint derivative</A>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html#SECTION00112000000000000000">
+Zero padding is the transpose of truncation</A>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node5.html#SECTION00113000000000000000">
+Adjoints of products are reverse-ordered products of adjoints</A>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html#SECTION00114000000000000000">
+Nearest-neighbor coordinates</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html#SECTION00115000000000000000">
+Data-push binning</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html#SECTION00116000000000000000">
+Linear interpolation</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#SECTION00117000000000000000">
+Causal integration</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html">Adjoint derivative</A>
+<B> Up:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,282 @@
+\def\figdir{./Fig} 
+\vspace{1.cm}
+
+\email{james@sep.stanford.edu}
+\title{Lab 3: Normal move-out, multiples and velocity analysis}
+\keywords{Due Monday 20 October 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf Your Name: Frank Bough}
+\end{center}
+
+\boxit{
+This lab is based on material from Chapters 3 and 4 of BEI.
+In the first portion you will be asked to select a velocity function
+that best flattens an NMO gather.  In the second portion of the lab
+you will be given a velocity scan of the same cmp gather and asked to
+reselect the velocity function. In the final portion you will be given
+a multiple contaminated CMP gather, and asked to correct it based on
+both the the primary and multiple trend of the data. 
+}
+
+\section{Part 1: Normal moveout}
+\subsection{Introduction}
+
+Chapter {\bf 3} of Jon's book {\em Basic Earth Imaging\/} (BEI)
+discusses the concept of {\bf normal moveout (NMO) velocity}.  
+It is closely related to the ``RMS velocity'' and so-called 
+``stacking velocity''.
+The basic notion is that, in a horizontally layered earth, 
+reflection travel-times from the flat layers approximately satisfy
+a hyperbolic move-out trajectory:
+\[
+t^2 \; \approx \;  \tau^2 + \frac{4h^2}{V^2(\tau)} \;, 
+\]
+where $t$ is the two-way hyperbolic reflection travel-time, $\tau$ is
+the two-way vertical travel-time to the reflector, $h$ is half of the
+source/receiver offset, and $V$ is the NMO velocity.
+
+In this assignment, you are given a CMP gather to which you must apply
+an NMO correction.  You will draw various NMO velocity curves $V(\tau)$ 
+until you find one which best flattens the hyperbolic reflection
+events.
+
+\subsection{Exercise}
+
+This lab uses the AVS (Advanced Visual Systems) visualization
+package with some SEP customizations (thanks to Bob Clapp).
+
+You will have to work on a SPUR window in order to do this exercise. 
+In your home directory, you should find a directory named {\tt hw3}.
+{\tt cd} into it, and start the assignment by bringing up netscape
+with {\tt netscape paper\_html/index.html}.
+
+Then you can bring up AVS from the html version of this document, by
+clicking on the following button. 
+\syscall{avs}
+
+An {\tt AVS-panel} should pop up. Click on the button {\bf Network Editor}.
+The original panel will disappear and after one minute two new panels will
+pop up, a narrow one on the left side and a wide one on the right side.
+These are two AVS windows.
+Go to the right window. In the upper left corner, click on the button
+{\bf Read Network}. Choose {\bf lab3-pt1} from the list of displayed files.
+After a delay, lots of small icons will appear in the middle of the 
+right window and one more window will pop up, entitled geometry viewer.
+
+The geometry viewer will show three panels. The left one is the
+original CMP  gather, the right one is the CMP gather after NMO
+correction with a constant velocity function which is the middle
+panel. The constant velocity is represented by the straight yellow
+line.  You can also see a red line which represents interval
+velocity. You will have to change this velocity function until all
+reflections in the right CMP gather will be flattened. Changing the
+velocity is done by clicking your left mouse button on the center
+window. After you have changed one velocity pick, the corresponding
+change in the NMO corrected right CMP gather will be visible almost
+instantaneously. In addition In this way, you will see immediately
+which effect higher or lower RMS velocity has on the corrected gather.
+
+{\bf WARNING!!!!!}
+
+Once you have started to change your velocity model, you will have to
+continue until you have a velocity function that you think flattens the 
+events best. You will {\bf NOT} be able to save a preliminary new 
+velocity function, leave AVS and then read the previously changed function
+back in. That means that your changes will be lost after you exit AVS. 
+Don't despair. If you do it with concept, without trying to make changes
+randomly within the velocity curve, it should not take you too long.
+
+If you change the velocity randomly and get stuck, you can restore the
+original constant velocity function. To do so, go to the 
+left AVS control window. In that window you will see a number of
+modules listed.  Select the one entitled {\it nmoavs} with the left
+mouse button. You will then see a number of {\it widgets} displayed
+on the bottom of the panel. By selecting {\tt restartit} you can
+restore the original velocity function.  If you feel like being 
+adventurous, or you don't think that the velocity range you are allowed
+to pick from sufficiently describes the velocity of the CMP you can
+change the {\tt minvel} and {\tt maxvel} widgets.
+
+Once you like your velocity function and the NMO corrected CMP
+gather, you will have to write all three to  files to your directory. 
+Going to the left AVS window, you will see {\bf Write SEP2} in three
+different locations. Click on each {\bf Write SEP2} in turn and select
+the {\it writeit} button.
+
+Once you have saved your files, you will be able to create the 
+new figures for the document by pressing the {\em view} button for the
+figures below.  If this doesn't seem to be rebuilding them correctly
+try {\em burning} them, and {\em building} them again.
+
+\plot{pt1.combo.tr}{height=3.0in}{RMS and interval velocity. Dashed line
+represents interval velocity.}
+\plot{pt1.combo.nmo}{height=3.0in}{CMP gather after NMO.}
+
+\subsection{Questions}
+
+Now edit {\tt paper.tex} with the following button to answer the
+questions below.
+\syscall{edit.paper}
+
+\begin {enumerate}
+\item How does a reflection event changes in the NMO corrected gather 
+when the chosen velocity was too high/too low?
+
+\item While making your picks, pay attention to the interval 
+velocity curve. Dramatic changes in interval velocity are unreasonable
+considering seismic reflection methodology. Why?
+\end {enumerate}
+
+\section{PART 2: Velocity analysis}
+\subsection{Introduction}
+
+Chapter {\bf 4} of Jon's book {\em Basic Earth Imaging\/} (BEI)
+discusses the concept of {\bf NMO velocity analysis}. This is a
+method to estimate the ``rms'' by finding the ``NMO stacking
+velocity'' which optimizes the CMP stack in some sense.
+
+As with the first part of the lab, the basic notion is that, in a
+horizontally layered earth, reflection travel-times from the flat
+layers approximately satisfy a hyperbolic move-out trajectory.
+
+In the last portion, you interactively drew NMO velocity curves $V$ on
+a trial-and-error basis, and saved the velocity function which
+optimized the stacked trace of the associated NMO-corrected CMP gather.
+Now you will do the same thing but with the help of velocity
+``scans''.  The velocity scans in this lab display {\em semblance},
+which is the normalized output-to-input energy ratio.
+
+\subsection{Exercise}
+
+If you are still in AVS select {\bf Read Network} from the
+main panel (otherwise follow the start up process
+described in part 1).  A window will then pop up asking if you want to
+clear the network or merge the network, select clear.
+Then select {\bf hw3-pt2} from the window that pops up.  In a minute
+you will see another {\tt Geometry Viewer} appear.  The same two
+outer panels  that you saw in the first portion will appear,  the
+center panel will be replaced with a velocity scan.  Select a new
+velocity function for the CMP gather and then save it in the same
+manner as you did in the first portion.
+
+Once you have saved your files, you will be include your results in
+this paper by clicking on the {\em view} buttons for the figures
+below. 
+
+\plot{pt2.combo.tr}{height=3.0in}{RMS and interval velocity
+selected using semblance scan. Dashed line represents interval
+velocity.}
+\plot{pt2.combo.nmo}{height=3.0in}{CMP gather after NMO using
+semblance scan.}
+\plot{comparison.tr}{height=3.0in}{RMS and interval velocity. Left
+panel is the result without semblance scan, right panel with semblance scan.}
+\plot{comparison.nmo}{height=3.0in}{CMP gather after NMO left without
+semblance as guide, right with.}
+
+\subsection{Questions}
+
+For some of the questions below you have to write equations.  Either
+use \LaTeX to format them, or use the {\tt $\backslash$vspace\{3in\}}
+to give yourself 3~inches more space, and write them in by hand.
+
+\begin{enumerate} 
+\item Compare and contrast your experience in picking a good stacking
+velocity curve without the aid of a velocity scan (the first portion
+of the assignment), versus with the aid of a velocity scan (this
+portion). 
+
+\item RMS vs interval velocity
+\begin{enumerate}
+\item How accurate do you think your estimates of RMS velcity are (in
+km/s)~?  
+\item How about your estimates of interval velocity~?
+\end{enumerate}
+
+\item Assume you want to fit a parametric NMO velocity function to your 
+scan of the form:
+\[
+V(\tau)\; \approx \; V_0 + \alpha \tau^{\beta} \;.
+\]
+For your velocity scan, what are the {\em approximate} values of
+$V_0$, $\alpha$ and $\beta$? (You are not expected to do any explicit
+curve fitting).
+
+Use the Dix relationship to convert the parametric $V(\tau)$ expression
+above into a parametric {\em interval velocity\/} function
+$v_i$. Check your general result by considering the special case of
+constant velocity. There are two choices of $\alpha$ and $\beta$ you
+can make -- do both.  Show all derivations in full and with clarity.
+
+\item
+You may have noticed some artifacts in the velocity scanning process.
+These are caused by CMP data truncation at (a) near offsets and (b)
+far offsets.  Consider a CMP gather which contains only an impulse at
+(a) zero offset, and (b) the farthest offset.  Write down a
+mathematical expression for the trajectory each impulse will make in
+velocity space. Use the hyperbolic travel-time equation.  Make a
+sketch of the artifact trajectory for each case in velocity space.  Be
+clear. 
+\end{enumerate}
+
+\section{PART 3: Multiple infested data}
+\subsection{Exercise}
+
+Load the network {\tt hw3-pt3} in the same manner you loaded the
+last portion of the lab.  You will see a new CMP gather appear.
+Select a velocity function that flattens the primary reflections and
+save the result. You will find this a much more difficult task, the
+CMP gather is infected with multiples while the semblance scan  energy
+is concentrated at the multiple energy velocity.
+ 
+Now repeat this process one more time using the network {\tt hw4-pt4}
+and this time select the multiple train.
+
+Once you have saved your files, you will be able to create the 
+new figure for this document by pressing:
+
+\plot{pt3.combo.tr}{height=3.0in}{RMS and interval velocity of primary
+trend.}
+\plot{pt3.combo.nmo}{height=3.0in}{CMP gather after NMO using primary
+trend.}
+\plot{pt4.combo.tr}{height=3.0in}{RMS and interval velocity of multiple
+trend.}
+\plot{pt4.combo.nmo}{height=3.0in}{CMP gather after NMO using multiple
+trend.}
+
+This portion of the lab demonstrates a large problem
+in seismic imaging, namely the existence and strength
+of multiples.  Often, as in this example, the strength of the multiples
+is so much greater than that of the primaries that primary energy
+is overwhelmed.  This makes picking a suitable velocity function,
+difficult, and severely hinders any automated picking approach.
+
+\subsection{Questions}
+
+\begin{enumerate}
+\item How could either 
+\begin{itemize}
+\item the prominence of the multiple energy be decreased or
+\item a criteria be designed that would pick the primaries rather
+than the multiples.
+\end{itemize}
+Don't forget
+\begin{itemize}
+\item that multiples are not limited to the sea floor bottom
+\item rms velocity can decrease as a function of time
+\end{itemize}
+\end{enumerate}
+
+\section{HAND IN}
+
+Once your figures and answers are all in place, and you have 
+done checked that they are all OK, then print out the pages with pictures 
+on them and hand them in. {\tt gmake read} will compile the latex, and
+bring up a dvi file for you to read. {\tt gmake paper.ps} will make a
+postscript version that you can print with {\tt lp paper.ps}.
+
+Alternatively you can use the buttons below:
+\syscall{read}
+\syscall{paper.ps}
+\syscall{print}

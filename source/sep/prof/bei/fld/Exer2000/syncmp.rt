@@ -1,0 +1,33 @@
+subroutine syncmp ( data, nt,nh,ny, nz, maxamp, maxdelay)
+integer                   nt,nh,ny, nz,    it,ih,iy,is,iz, ns,ng, iseed, ig
+          real	    data( nt,nh,ny),    maxamp, maxdelay, layer, rand01
+temporary real	                        refl(nz,ny),depth(nz),shotamp(ny)
+temporary integer	                geodelay(ny)
+
+iseed= 1992;	ns = ny; ng = ny
+do iz= 1, nz {					# 0 < rand01() < 1
+	depth( iz) =  nt * rand01(iseed)	# Reflector depth
+	layer      =  2. * rand01(iseed) - 1.	# Reflector strength
+	do iy= 1, ny {				# Impose texture on layer
+		refl(iz,iy) = layer * (1. + rand01(iseed))
+		}
+	}
+#-----------------------------------------------------------------------------
+do is= 1, ns {  shotamp(is) = 1. + ( maxamp - 1.)*rand01(iseed)	}
+do ig= 1, ng {  geodelay(ig) = maxdelay*rand01(iseed) 		}
+#-----------------------------------------------------------------------------
+call null(             data, nt*nh*ny)		# erase data space
+do iy= 1, ny {					# midpoint
+do ih= 1, nh {					# down cable h = (g-s)/2
+#-----------------------------------------------------------------------------
+	is = iy - (ih-1)			# s = shotpoint
+	if(is <= 0) { is = ny + is }		# periodic with midpoint
+	ig = iy + (ih-1) 			# g = geophone location
+	ig = 1 + (ig-ng*(ig/ng))		# periodic with midpoint
+#-----------------------------------------------------------------------------
+do iz= 1, nz {					# Add hyperbola for each layer
+	it = 1 + sqrt( depth(iz)**2 + 25.*(ih-1)**2 ) + geodelay(ig)
+	if( it <= nt) 
+		data(it,ih,iy) = data(it,ih,iy) + refl(iz,iy)*shotamp(is)
+	}}}
+return;	end

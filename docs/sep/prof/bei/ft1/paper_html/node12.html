@@ -1,0 +1,198 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SETTING UP THE FAST FOURIER TRANSFORM </TITLE>
+<META NAME="description" CONTENT="SETTING UP THE FAST FOURIER TRANSFORM ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">Shifted spectrum</A>
+<B> Up:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node11.html">Common signals</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+SETTING UP THE FAST FOURIER TRANSFORM </A>
+</H1>
+Typically we Fourier transform seismograms about a thousand points long.
+Under these conditions another Fourier summation method
+works about a hundred times faster than those already given.
+Unfortunately, the faster Fourier transform program
+is not so transparently clear as the programs given earlier.
+Also, it is slightly less flexible.
+The speedup is so overwhelming, however,
+that the fast program is always used in routine work.
+<P><P>
+Flexibility may be lost because the basic fast program
+works with complex-valued signals,
+so we ordinarily convert our real signals to complex ones
+(by adding a zero imaginary part).
+More flexibility is lost because typical fast FT programs require
+the data length to be an integral power of 2.
+Thus geophysical datasets often
+have zeros appended (a process called ``<B>zero pad</B>ding&quot;)
+until the data length is a power of 2.
+From time to time I notice clumsy computer code written to deduce
+a number that is a power of 2 and is larger than the
+length of a dataset.
+An answer is found by rounding up the logarithm to base 2.
+The more obvious and the quicker way to get the desired value,
+however, is
+with the simple Fortran function <TT>pad2()</TT>.<A NAME="_prog:pad2">&#160;</A> <FONT COLOR="#800080"><PRE>
+integer function pad2( n )
+integer n
+pad2 = 1
+while( pad2 &lt; n )
+        pad2 = pad2 * 2 
+return; end
+</PRE></FONT>
+<P><P>
+How fast is the fast Fourier transform method?
+The answer depends on the size of the data.
+The matrix times vector operation in&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node3.html#eqn:3-3">8</A>)
+requires <I>N<SUP>2</SUP></I> multiplications and additions.
+That determines the speed of the slow transform.
+For the fast method the number of adds and multiplies
+is proportional to <IMG WIDTH="56" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img60.gif"
+ ALT="$N \,\log_2 N$">.Since 2<SUP>10</SUP>=1024, the speed ratio is typically 1024/10 or about 100.
+In reality, the fast method is not quite that fast,
+depending on certain details of overhead and implementation.
+<P><P>
+Below is <TT>ftu()</TT>, a version of the <B>fast Fourier transform</B> program.
+<P>
+There are many versions of the program--I have chosen
+this one for its simplicity.
+Considering the complexity of the task,
+it is remarkable that no auxiliary memory vectors are required;
+indeed, the output vector lies on top of the input vector.
+To run this program, your first step might be to copy
+your real-valued signal into a complex-valued array.
+Then append enough zeros to fill in the remaining space.<A NAME="_prog:ftu">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine ftu( signi, nx, cx )
+#   complex fourier transform with unitary scaling
+#
+#               1         nx          signi*2*pi*i*(j-1)*(k-1)/nx
+#   cx(k)  =  ---- * sum cx(j) * e
+#             sqrt(nx)   j=1             for k=1,2,...,nx=2**integer
+#
+integer nx, i, j, k, m, istep, pad2
+real    signi, scale, arg
+complex cx(nx), cmplx, cw, cdel, ct
+if( nx != pad2(nx) )    call erexit('ftu: nx not a power of 2')
+scale = 1. / sqrt( 1.*nx)
+do i= 1, nx
+        cx(i) = cx(i) * scale
+j = 1;  k = 1
+do i= 1, nx {
+        if (i&lt;=j) { ct = cx(j); cx(j) = cx(i); cx(i) = ct }
+        m = nx/2
+        while (j&gt;m &amp;&amp; m&gt;1) { j = j-m; m = m/2 }          # &quot;&amp;&amp;&quot; means .AND.
+        j = j+m
+        }
+repeat {
+        istep = 2*k;   cw = 1.;   arg = signi*3.14159265/k
+        cdel = cmplx( cos(arg), sin(arg))
+        do m= 1, k {
+                do i= m, nx, istep
+                        { ct=cw*cx(i+k);  cx(i+k)=cx(i)-ct;  cx(i)=cx(i)+ct }
+                cw = cw * cdel
+                }
+        k = istep
+	if(k&gt;=nx) break
+        }  
+return; end
+</PRE></FONT>
+<P><P>
+The following two lines serve to Fourier transform
+a vector of 1024 complex-valued points,
+and then to <B>inverse Fourier transform</B> them back to the original data:
+<P><PRE>
+    call ftu(  1., 1024, cx)
+    call ftu( -1., 1024, cx)
+</PRE>
+<P><P>
+A reference given at the end of this chapter
+contains many other versions of the FFT program.
+One version transforms real-valued signals to complex-valued
+frequency functions in the interval <IMG WIDTH="67" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img61.gif"
+ ALT="$0 \le \omega < \pi$">.Others that do not transform data on top of itself
+may be faster with specialized computer architectures.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html#SECTION00141000000000000000">
+Shifted spectrum</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">Shifted spectrum</A>
+<B> Up:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node11.html">Common signals</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

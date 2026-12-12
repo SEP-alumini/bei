@@ -1,0 +1,32 @@
+#define DEBUG
+#define TUBEARGS -geometry 700x700
+#define USRLIBS BEILIB
+#include <SEP.defs>
+#define FIGLIST stackw
+
+$ FIGLIST mutter nmogath have moved to chapter wvs and could be removed
+$ from this cakefile.
+
+#define TA2VPLOT Ta2vplot title=" " > /dev/null
+
+default&: tube
+
+FIGDIR/stackw.v! : stack2.H
+	<   stack2.H Byte > junk1.H;<junk1.H TA2VPLOT  out=FIGDIR/stackw.v
+
+#define STACK2 Stack2.o nmow.o stack2.o waiter.o
+Stack2.x : STACK2
+	FLINK(STACK2,Stack2.x)
+
+
+dcube.H: CLASSDATA/midpts.HH            dcube.p 
+	<CLASSDATA/midpts.HH Window par=dcube.p| Mutter > dcube.H
+
+stack2.H!: dcube.H  Stack2.x         CLASSDATA/bestfit.H 
+	<  dcube.H  Stack2.x slowfit=CLASSDATA/bestfit.H > stack2.H
+
+clean&: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

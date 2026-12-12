@@ -1,0 +1,504 @@
+% copyright (c) 1991 Jon Claerbout
+
+\appendix
+
+\chapter{RATional FORtran  ==  Ratfor}
+\label{'Ratfor'}
+
+%{\em \today . This chapter is owned by JFC}
+
+Bare-bones \bx{Fortran} is our most universal computer language
+for computational physics.
+For general programming,
+however,
+it has been surpassed by \bx{C}.
+``\bx{Ratfor}" is Fortran with C-like syntax.
+I believe Ratfor is the best available expository language
+for mathematical algorithms.
+Ratfor was invented by the people who invented C.
+Ratfor programs
+are converted to Fortran with the Ratfor \bx{preprocessor}.
+Since the preprocessor is publicly available,
+Ratfor is practically as universal
+as Fortran.\footnote{Kernighan, B.W. and Plauger, P.J., 1976,
+	Software Tools:
+	Addison-Wesley.
+	Ratfor was invented at AT\&T, which makes it available
+	directly or through many computer vendors.
+        The original Ratfor transforms Ratfor code to \bx{Fortran} 66.
+        See {\tt http://sepwww.stanford.edu/sep/prof} for
+        a public-domain Ratfor translator to \bx{Fortran} 77.
+	}
+\par
+You will not really need the
+Ratfor preprocessor or any precise definitions
+if you already know Fortran or almost any other computer language, because
+then the Ratfor language will be easy to understand.
+Statements on a line may be separated by ``;".
+Statements may be grouped together with braces \{ \}.
+Do loops do not require statement numbers because \{ \} defines the range.
+Given that {\tt if( )} is true,
+the statements in the following \{ \} are done.
+{\tt else\{ \}} does what you expect.
+We may {\em  not} contract
+{\tt else if} to {\tt elseif}.
+We may always omit the braces \{ \} when they contain only one statement.
+{\tt break} will cause premature termination of the enclosing \{ \}.
+{\tt break 2} escapes from \{\{ \}\}.
+{\tt while( ) \{ \}} repeats the statements in \{ \}
+while the condition ( ) is true.
+{\tt repeat \{ ... \} until( )} is a loop that tests at the bottom.
+A looping statement more general
+than {\tt do} is
+{\tt for(\rm initialize\tt;\ \rm condition\tt;\ \rm reinitialize\tt)\ \{ \}}.
+An example of one equivalent to 
+{\tt do i=0,n-1}
+is the looping statement
+{\tt for(i=0;i$<$n;i=i+i)}.
+The statement
+{\tt next} causes
+skipping to the end of any loop and a retrial of the test condition.
+{\tt next} is rarely used,
+but when it is,
+we must beware of an inconsistency
+between Fortran and C-language.
+Where Ratfor uses {\tt next}, the C-language uses {\tt continue}
+(which in Ratfor and Fortran is merely a place holder for labels).
+The Fortran relational operators
+{\tt.gt.\rm,\ \tt.ge.\rm, \tt.ne.}, etc. may
+be written $>$, $>$=, !=, etc.
+The logical operators  {\tt.and.} and  {\tt.or.}  may be written  \&  and  $|$.
+Anything from a \# to the end of the line  is a comment.
+Anything that does not make sense to the Ratfor preprocessor,
+such as Fortran input-output, is passed through without change.
+(Ratfor has a {\tt switch} statement but we never use it
+because it conflicts with the {\tt implicit undefined} declaration.
+Anybody want to help us fix the switch in public domain Ratfor?)
+
+\par
+Indentation in {\tt Ratfor} is used for readability.
+It is not part of the {\tt Ratfor} language.
+Choose your own style. I have overcondensed.
+There are two \bx{pitfall}s associated with indentation.
+The beginner's pitfall is to assume that a {\tt do} loop ends where
+the indentation ends.
+The loop ends after the first statement.
+A larger scope for the {\tt do} loop is made by enclosing
+multiple statements in braces.
+The other pitfall arises
+in any construction like {\tt if() ... if() ... else}.
+The {\tt else} goes with the last {\tt if()} regardless of indentation.
+If you want the {\tt else} with the earlier {\tt if()},
+you must use braces like {\tt if() \{ if() ... \} else ...}.
+
+\par
+The most serious limitation of \bx{Fortran}-77 is its lack of ability
+to allocate temporary memory.
+I have written a \bx{preprocessor} to \bx{Ratfor} or \bx{Fortran} to overcome
+this memory-allocation limitation.
+This program, named {\tt \bx{sat}},
+\label{'sat'}
+allows subroutines to include the declaration
+{\tt temporary real data(n1,n2)},
+so that memory is allocated
+during execution of the subroutine where the declaration is written.
+Fortran-77 forces us to accomplish something like this
+More recently Bob Clapp
+has prepared Ratfor90,
+a Perl-based preprocessor to Fortran 90
+that incorporates the desireable features of both ratfor and Fortran 90
+and is backward compatible to the codes of this book.
+
+\chapter{Seplib and SEP software}
+\par
+Most of the seismic utility software at \bx{SEP}\footnote{
+	Old reports of the Stanford Exploration Project
+	can be found in the library
+	of the Society of Exploration Geophysicists in Tulsa, Oklahoma.
+	}
+Stanford Exploration Project (\bx{SEP}) software
+handles seismic data as a rectangular lattice or ``cube'' of numbers.
+Each cube-processing program appends to the history file for the cube.
+Preprocessors extend \bx{Fortran} (or \bx{Ratfor})
+to enable it to allocate memory at run time,
+to facilitate input and output of data cubes,
+and to facilitate self-documenting programs.
+
+\par
+At \bx{SEP}, a library of subroutines
+known as {\tt \bx{seplib}} evolved for routine operations.
+These subroutines mostly handle data
+in the form of cubes, planes, and vectors.
+A cube is defined by 14 parameters with standard names
+and two files: one the data cube itself,
+and the other containing the 14 parameters and a history
+of the life of the cube as it passed through a sequence
+of cube-processing programs.
+Most of these cube-processing programs have been
+written by researchers,
+but several nonscientific cube programs
+have become highly developed and are widely shared.
+Altogether there are (1) a library of subroutines,
+(2) a library of main programs,
+(3) some naming conventions,
+and (4) a graphics library called {\tt \bx{vplot}}.
+The subroutine library has good manual pages.
+The main programs rarely have manual pages,
+their documentation being supplied by the on-line self-documentation
+that is extracted from the comments at the beginning of the source file.
+Following is a list of the names of popular main programs:
+
+\def\bxp#1{\tt{#1}\sx{#1 program}}
+\par
+\begin{tabbing}
+Ta2vplotYX \= \kill
+\bxp{Byte}\>	Scale floats to brightness bytes for raster display. \\
+\bxp{Cat}\>		Concatenate conforming cubes along the 3-axis. \\
+\bxp{Contour}\>	Contour plot a plane. \\
+\bxp{Cp}\>		Copy a cube. \\
+\bxp{Dd}\>		Convert between ASCI, floats, complex, bytes, etc. \\
+\bxp{Dots}\>	Plot a plane of floats. \\
+\bxp{Ft3d}\>	Do three-dimensional Fourier transform. \\
+\bxp{Graph}\>	Plot a line of floats. \\
+\bxp{In}\>		Check the validity of a data cube. \\
+\bxp{Merge}\>	Merge conforming cubes side by side on any axis. \\
+\bxp{Movie}\>	View a cube with Rick Ottolini's cube viewer. \\
+\bxp{Noise}\>	Add noise to data. \\
+\bxp{Reverse}\>	Reverse a cube axis. \\
+\bxp{Spike}\>	Make a plane wave of synthetic data. \\
+\bxp{Ta2vplot}\>Convert a byte format to raster display with {\tt vplot}. \\
+\bxp{Tpow}\>	Scale data by a power of time $t$ (1-axis). \\
+\bxp{Thplot}\>	Make a hidden line plot. \\
+\bxp{Transpose}\>	Transpose cube axes. \\
+\bxp{Tube}\>	View a {\tt vplot} file on a screen. \\
+\bxp{Wiggle}\>	Plot a plane of floats as ``wiggle traces.'' \\
+\bxp{Window}\>	Find a subcube by truncation or subsampling.
+\end{tabbing}
+
+\par
+To use the cube-processing programs,
+read this document,
+and then for each command,
+read its on-line self-documentation.
+To write cube-processing programs,
+read the manual page for {\tt seplib}
+and the subroutines mentioned there and here.
+To write {\tt vplot} programs, see the references on {\tt vplot}.
+
+\section{THE DATA CUBE}
+
+The data cube itself is like a Fortran three-dimensional matrix.
+Its location in the computer file system is denoted by
+{\tt in=PATHNAME},
+where
+{\tt in=} is the literal occurrence of those three characters,
+and
+{\tt PATHNAME}
+is a directory tree location like
+{\tt /data/western73.F}.
+Like the Fortran cube, the data cube can be real, complex,
+double precision, or byte,
+and these cases are distinguished by the element size in bytes.
+Thus the history file contains one of
+{\tt esize=4},
+{\tt esize=8}, or 
+{\tt esize=1}, respectively.
+Embedded blanks around the ``{\tt =}'' are always forbidden.
+The cube values are binary information;
+they cannot be printed or edited
+(without the intervention of something like a Fortran ``format'').
+To read and write cubes, see the manual pages for such routines
+as {\tt reed, sreed, rite, srite, snap}.
+
+\par
+A cube has three axes.
+The number of points on the 1-axis is {\tt n1}.
+A Fortran declaration of a cube could be
+{\tt real mydata(n1,n2,n3)}.
+For a plane, {\tt n3=1}, and for a line, {\tt n2=1}.
+In addition, many programs take ``1'' as the default
+for an undefined value of
+{\tt n2} or {\tt n3}.
+The physical location of the single data value
+{\tt mydata(1,1,1)},
+like a mathematical origin
+$(o_1,o_2,o_3)$,
+is denoted by the three real variables
+{\tt o1},
+{\tt o2}, and
+{\tt o3}.
+The data-cube values are presumed to be uniformly spaced
+along these axes like the mathematical increments
+$(\Delta_1,\Delta_2,\Delta_3)$,
+which may be negative
+and are denoted by the three real variables
+{\tt d1},
+{\tt d2}, and
+{\tt d3}.
+
+Each axis has a label, and naturally these labels are called
+{\tt label1},
+{\tt label2}, and
+{\tt label3}.
+Examples of labels are
+{\tt kilometers},
+{\tt sec},
+{\tt Hz}, and
+{\tt "offset, km"}.
+Most often, {\tt label1="time, sec"}.
+Altogether that is $2+3\times 4$ parameters,
+and there is an optional title parameter
+that is interpreted by most of the plot programs.
+An example is {\tt title="Yilmaz and Cumro Canada profile 25"}.
+We reserve the names {\tt n4,o4,d4, and label4}
+(a few programs support them already),
+and please do not use {\tt n5} etc.
+for anything but a five-dimensional cubic lattice.
+
+\section{THE HISTORY FILE}
+The 15 parameters above, and many more parameters
+defined by authors of cube-processing programs,
+are part of the ``\bx{history file}"
+(which is ASCI, so we can print it).
+A great many cube-processing programs are simple filters---i.e.,
+one cube goes in and one cube comes out---and
+that is the case I will describe in detail here.
+For other cases, such as where two go in and one comes out,
+or none go in and one comes out (synthetic data),
+or one goes in and none come out (plotting program),
+I refer you to the manual pages,
+particularly to subroutine names beginning with
+{\tt aux} (as in ``auxiliary").
+
+\par
+Let us dissect an example of a simple cube-processing program and its use.
+Suppose we have a seismogram in a data cube
+and we want only the first 500 points on it,
+i.e.,~the first 500 points on the 1-axis.
+A utility cube filter named {\tt Window} will do the job.
+Our command line looks like
+
+	{\tt $<$ mygiven.H  Window  n1=500  $>$ myshort.H }
+
+\noindent
+On this command line,
+{\tt mygiven.H}
+is the name of the history file
+of the data we are given, and 
+{\tt myshort.H}
+is the history file we will create.
+The moment {\tt Window},
+or any other {\tt seplib} program, begins,
+it copies
+{\tt mygiven.H}
+to
+{\tt myshort.H};
+from then on, information can only be appended to
+{\tt myshort.H}.
+When {\tt Window} learns that we want the
+1-axis on our output cube to be 500,
+it does {\tt call putch('n1','i',500)},
+which appends {\tt n1=500} to
+{\tt myshort.H}.
+But before this, some other things happen.
+First, {\tt seplib}'s internals will get our log-in name,
+the date, the name of the computer we are using,
+and {\tt Window}'s name (which is {\tt Window}),
+and append these to {\tt myshort.H}.
+The internals will scan
+{\tt mygiven.H}
+for {\tt in=somewhere} to find the input data cube itself,
+and will then figure out where we want to keep the output cube.
+{\tt Seplib} will guess that someone named professor
+wants to keep his data cube
+at some place like
+{\tt /scr/professor/\_Window.H@}.
+You should read the manual page for
+{\tt datapath}
+to see how you can set up the default location for your datasets.
+The reason {\tt datapath} exists
+is to facilitate isolating data from text,
+which is usually helpful for archiving.
+
+\par
+When a cube-processing filter wonders what the value is
+of {\tt n1}
+for the cube coming in, it makes a subroutine call like
+{\tt call hetch("n1","i",n1)}.
+The value returned for {\tt n1} will be the {\em  last} value of {\tt n1}
+found on the history file.
+{\tt Window} also needs to find a different {\tt n1},
+the one we put on the command line.
+For this it will invoke something like
+{\tt call getch("n1","i",n1out)}.
+Then, so the next user will know how big the output cube is, it will
+{\tt call putch("n1","i",n1out)}.
+For more details, see the manual pages.
+
+\par
+If we want to take input parameters from a file
+instead of from the command line,
+we type something like
+{\tt $<$in.H Window par=myparfile.p $>$ out.H}.
+The {\tt .p} is my naming convention
+and is wholly optional, as is the {\tt .H}
+notation for a history file.
+
+\par
+{\tt Sepcube} programs are self-documenting.
+When you type the name of the program
+with no input cube and no command-line arguments,
+you should see the self-documentation
+(which comes from the initial comment lines in the program).
+
+\par
+\bx{SEP} software supports ``pipelining.''
+For example, we can slice a plane out of a data cube,
+make a contour plot, and display the plot,
+all with the command line
+
+{\tt
+$<$in.H Window n3=1 | Contour | Tube
+}
+
+\noindent
+where, as in UNIX pipes, the ``{\tt |}''
+denotes the passage of information
+from one program to the next.
+Pipelining is a convenience for the user because it saves
+defining a location for necessary intermediate files.
+The history files do flow down UNIX pipes.
+You may not have noticed that some location had to be assigned
+to the data at the intermediate stages,
+and when you typed the pipeline above, you were spared that clutter.
+To write {\tt seplib} programs that allow pipelining,
+you need to read the manual page on {\tt hclose()}
+to keep the history file from intermingling with the data cube itself.
+
+\par
+A sample history file follows:
+this was an old one, so I removed a few anachronisms manually.
+
+\footnotesize
+\begin{verbatim}
+# Texaco Subduction Trench: read from tape by Bill Harlan
+n1=1900 n2=2274
+o1=2.4 it0=600 d1=.004 d2=50.  in=/d5/alaska
+
+Window:   bill   Wed Apr 13 14:27:57 1983
+		input() :    in ="/d5/alaska"
+		output() : sets next in="/q2/data/Dalw"
+		Input: 	float	Fortran (1900,2274,1)
+		Output:	float	Fortran (512,128,1)
+	 n1=512 n2=128 n3=1
+
+Swab:   root@mazama   Mon Feb 17 03:23:08 1986
+#	input history file /r3/q2/data/Halw
+		input() :    in ="/q2/data/Dalw"
+		output() : sets next in="/q2/data/Dalw_002870_Rcp"
+		#ibs=8192 #obs=8192
+
+Rcp: paul Mon Feb 17 03:23:15 PST 1986
+	Copying from mazama:/r3/q2/data/Halw
+	to hanauma:/q2/data/Halw
+	in="/q2/data/Dalw"
+
+Cp:   jon@hanauma   Wed Apr  3 23:18:13 1991
+		input() :    in ="/q2/data/Dalw"
+		output() : sets next in="/scr/jon/_junk.H@"
+\end{verbatim}
+\normalsize
+
+\section{MEMORY ALLOCATION}
+Everything below is for Fortran 77.
+This approach still works,
+but has been superceded by a backward compatible
+Fortran 90 preprocessor
+by Bob Clapp which is called Ratfor90.
+
+{\tt Sepcube} programs can be written in Fortran, Ratfor, or C.
+A serious problem with \bx{Fortran}-77 (and hence Ratfor)
+is that memory cannot be allocated
+for arrays whose size is determined at run time.
+We have worked around this limitation by using
+two home-grown preprocessors,
+one called {\tt \bx{saw}} (Stanford Auto Writer)
+for main programs, and 
+one called {\tt \bx{sat}} (Stanford Auto Temporaries)
+for subroutines.
+Both preprocessors transform either Fortran or Ratfor.
+
+\subsection{Memory allocation in subroutines with sat}
+The {\tt \bx{sat}} preprocessor allows us to
+declare temporary arrays of arbitrary dimension, such as
+
+{\tt temporary real*4 data(n1,n2,n3), convolution(j+k-1)}
+
+\noindent
+These declarations must follow other declarations and precede
+the executable statements.
+
+\subsection{The main program environment with saw}
+\par
+The {\tt \bx{saw}} preprocessor also calls an essential
+initialization routine {\tt initpar()},
+organizes the self-doc,
+and simplifies data-cube input.
+See the on-line self-documentation or the manual pages
+for full details.
+Following is a complete {\tt \bx{saw}} program for a simple task:
+
+{\tt\footnotesize\begin{verbatim}
+
+# <in.H  Scale scaleval=1. > out.H
+#
+#	Copy input to output and scale by scaleval
+# keyword generic scale
+#%
+integer n1, n2, n3, esize
+from history:	integer n1, n2, n3, esize
+if (esize !=4)	call erexit('esize != 4')
+allocate:	real x(n1,n2)
+
+subroutine scaleit( n1,n2, x)
+integer	i1,i2, n1,n2
+real	x(n1,n2), scaleval
+from par:	real scaleval=1.
+call hclose()			# no more parameter handling.
+call sreed('in', x, 4*n1*n2)
+do i1=1,n1
+	do i2=1,n2
+		x(i1,i2) = x(i1,i2) * scaleval
+call srite( 'out', x, 4*n1*n2) 
+return;	end
+\end{verbatim}
+}
+
+\section{SHARED SUBROUTINES}
+The following smoothing subroutines
+are described in PVI and used in both PVI and BEI.
+\progdex{boxconv}{smooth}
+\progdex{triangle}{smooth}
+\progdex{triangle2}{2-D smooth}
+
+\section{REFERENCES}
+
+\reference{Claerbout, J., 1990,
+	Introduction to {\tt seplib} and SEP utility software:
+	\bx{SEP}--{\bf 70}, 413--436.
+	}
+
+%\reference{Claerbout, J., 1986,
+%	A canonical program library:
+%	\bx{SEP}--{\bf 50}, 281--290.
+%	}
+
+\reference{Cole, S., and  Dellinger, J.,
+	Vplot: \bx{SEP}'s plot language:
+	SEP-{\bf 60}, 349--389.
+	}
+
+\reference{Dellinger, J., 1989, Why does \bx{SEP} still use Vplot?:
+	SEP--{\bf 61}, 327--335.
+	}
+

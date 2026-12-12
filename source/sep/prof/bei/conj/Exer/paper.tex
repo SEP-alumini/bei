@@ -1,0 +1,267 @@
+\def\figdir{./Fig} 
+
+\email{james@sep.stanford.edu}
+\title{Lab 2: Causal and anti-causal integration}
+\keywords{Due Monday 13 October 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf Your Name: Vince Vontaine}
+\end{center}
+
+\boxit{In this computer exercise you are given a subroutine which performs
+causal and anti-causal integration.  
+Your task is to code the dot product test to verify
+that the given anti-causal integration is the adjoint of the causal 
+integration. Then you will have to answer some questions and apply the
+concept of causal and anti-causal integration.}
+
+\section{Introduction}
+
+Causal integration is defined as:
+\[
+y(t) = \int_{-\infty}^t x(t) dt
+\]
+The subroutine {\tt causint1}
+is a discrete implementation of causal
+integration (see section 2.1.6 of BEI). 
+
+The following triangular matrix is being implemented by the subroutine:
+\begin{equation}
+  \left[
+	\begin{array}{c}
+		y_0 \\
+		y_1 \\
+		y_2 \\
+		y_3 \\
+		y_4 \\
+		y_5 \\
+		y_6 \\
+		y_7 \\
+		y_8 \\
+		y_9 \\
+	\end{array}
+  \right]
+ \quad = \quad
+  \left[
+	\begin{array}{ccccccccccc}
+	1&0&0&0&0&0&0&0&0&0 \\
+	1&1&0&0&0&0&0&0&0&0 \\
+	1&1&1&0&0&0&0&0&0&0 \\
+	1&1&1&1&0&0&0&0&0&0 \\
+	1&1&1&1&1&0&0&0&0&0 \\
+	1&1&1&1&1&1&0&0&0&0 \\
+	1&1&1&1&1&1&1&0&0&0 \\
+	1&1&1&1&1&1&1&1&0&0 \\
+	1&1&1&1&1&1&1&1&1&0 \\
+	1&1&1&1&1&1&1&1&1&1
+	\end{array}
+  \right]
+  \ \ 
+  \left[
+	\begin{array}{c}
+		x_0 \\
+		x_1 \\
+		x_2 \\
+		x_3 \\
+		x_4 \\
+		x_5 \\
+		x_6 \\
+		x_7 \\
+		x_8 \\
+		x_9 \\
+	\end{array}
+  \right]
+\label{eq:mytri}
+\end{equation}
+
+The adjoint of causal integration is anti-causal integration.
+If we call the matrix in equation~\ref{eq:mytri} ${\bf C}$, transposing it to
+get ${\bf C'}$ and applying it to ${\bf y}$ gives us something back in the
+space of ${\bf x}$, namely $\tilde{\bf x} = {\bf C' y}$.
+
+The code for anti-causal integration is not always obvious
+from the code for integration, and it is easy to make little
+mistakes. To verify, that the code for causal 
+integration and anti-causal integration are really adjoint 
+to each other, the dot product test has to be performed.
+The vectors ${\bf x}$ and ${\bf y}$ are loaded with random numbers. Then 
+$\tilde{\bf y} = {\bf C x}$ and $\tilde{\bf x} = {\bf C' y}$
+have to fullfill the following relationship: 
+${\bf y' (A x) = (y' A) x}$.
+
+To understand the adjoint, you need to inspect
+the detailed form of the expression $\tilde{\bf x} = {\bf C' y}$
+and take care to get the ends correct.
+\gprogblock{causint1}{causint1.rt}
+
+\newpage
+\section{EXERCISE}
+
+\subsection{Getting started...}
+
+You will need to be logged onto an SEP workstation to do this
+exercise.  Again {\tt kana} is probably a good one.
+In your home directory you should find a directory named
+{\tt hw2}.  Move into it with the command and bring up the html
+version of this lab with {\tt netscape paper\_html/index.html}.
+
+Begin the exercise by putting your name on this document. 
+Click on the {\em edit} button below to edit the {\tt paper.tex}
+file.  The editor that will come up is defined by the {\tt EDITOR}
+environmental variable. To change from the default ({\tt vi}), try
+something like {\tt setenv EDITOR emacs} at a shell prompt and then
+restart netscape.  The {\em view} button will rerun latex to bring up
+a dvi file, and allow you to see your changes.
+ 
+\sideplot{editpaper}{width=3in}{Edit button brings up {\tt
+paper.tex}. View button rebuilds paper.}
+
+Hopefully the document will rebuild again with your changes.
+If you really mess things up and the document does not rebuild, restore
+the original document by typing {\tt cp paper.tex.orig paper.tex}.
+
+\subsection{Questions}
+
+The program {\tt Causint} calls the subroutine {\tt causint1} to
+create Figure~\FIG{causint} below. 
+
+\sideplot{causint}{width=3.00in}{
+	{\tt in1} is an input pulse.
+	{\tt C in1} is its causal integral.
+	{\tt CC in1} is double causal integral.
+	{\tt in2} is a pulse doublet.
+	{\tt C in2} is the causal integration of {\tt in2}.
+	{\tt CC in2}  is double causal integration.
+	{\tt CCC in2} is triple causal integration.
+}
+
+\begin{enumerate}
+\item
+Change the location of the input spike on the first line of
+Figure~\FIG{causint} by clicking on the {\em edit} button and editing 
+the calling program, {\bf Causint.rs}.
+
+\item
+After you have made your changes, Hit the {\em view} button to
+compile the program. You can monitor the actions of the buttons by
+looking at the xterms that pop-up.
+If the compilation is successful, run the program will automatically
+run and the new figure will appear.
+
+\item
+Call {\tt causint1} with {\tt adj=1} so that the third line of 
+Figure~\ref{fig:causint} is the anti-causal integration of in1 and the
+sixth line in Figure~\ref{fig:causint} is the anti-causal integration
+of in2.  Again the {\em edit} button will let you edit {\bf
+Causint.rs}, and the {\em view} button will recompile and run the
+program. 
+
+\item
+Before you start to work with the causal and anti-causal integration,
+you have to make sure that the program given by {\tt causint1} really 
+defines two adjoint processes, i.e. make sure that the 
+anti-causal integration given in {\tt causint1} is really the
+adjoint of the causal integration. To do that, you will have to
+perform the dot product test for causal and anti-causal
+integration. The program you will have to change is called {\tt
+Dottest.rs}.  You can edit this program by clicking on the {\em edit}
+button below, and the {\em view} button will recompile and run the
+test. 
+Code $\tilde {\bf x} = {\bf C' y}$ and $\tilde {\bold y} = \bold C
+\bold x$ by filling in the two missing lines in {\tt Dottest.rs}.
+
+\sideplot{dottest}{width=3in}{View button runs dotproduct test. Edit
+button brings up {\tt Dottest.rs}}
+
+If the two parts of the code are truly adjoint to each other, the two
+numbers {\tt xscalar} and {\tt yscalar} will be identical (to within
+machine precision), and non-zero. Record the values and hand them in
+with this assignment. 
+
+\boxit{
+{\tt xscalar} = 
+\newline
+{\tt yscalar} = 
+}
+
+\item
+After you have checked that the program does what it is supposed to do,
+change the signal named {\tt in2} so that the seventh line in
+Figure~\FIG{causint} turns out to be a triangle function which is
+symetrically placed in time with respect to the signal {\tt in2}. 
+(Hint:  Try ${\bf C' C}$ or ${\bf C C'}$.)  
+Use the {\em edit} and {\em view} buttons next to Figure~\FIG{causint}
+again.
+
+\item
+Now change your signal in a way, that you obtain an antisymmetrical triangle
+function instead of a symmetrical triangle function (one side is longer 
+than the other). Describe what has to be changed with respect to the
+symmetric triangle function.
+
+\boxit{
+{\bf Your answer:}
+}
+
+\item
+Change the plot labels and the figure caption:
+\begin{enumerate}
+\item
+Change the labels in the plot by editing the line in the {\tt
+Makefile} where they are defined. 
+Correct them to describe your calculation. You can bring up the {\tt 
+Makefile} by clicking on the {\em edit} button below.
+
+\sideplot{editmake}{width=3in}{Edit button brings up the {\tt
+Makefile}.}
+
+\item
+Find the section in the paper where the plot is defined and
+edit the figure caption to describe your calculation. 
+The {\em edit} button for Figure~\ref{fig:editpaper} brings up {\tt 
+paper.tex}. 
+\end{enumerate}
+
+\item
+What you have done in this lab, is convolve a spike (delta) function
+with a triangle function, by two passes of causal integration.
+Triangle smoothing is popular amongst geophysicsts because of it's
+speed. Integration is fast because it is {\em recursive}.
+\begin{enumerate}
+\item How does the cost of triangle smoothing compare with the cost
+of smoothing by applying a time-domain convolution filter? (Hint: how
+do the costs vary with the length of smoothing operator).
+
+\boxit{
+{\bf Your answer:}
+}
+
+\item If you were to filter with a triangle a few more times, it would
+quickly become equivalent to smoothing with what function? 
+
+\boxit{
+{\bf Your answer:}
+}
+
+\end{enumerate}
+\end{enumerate}
+
+\subsection{All done??}
+When you are all done, at a shell prompt type {\tt gmake paper.ps} to
+rebuild a postscript version of this report, and print it with {\tt
+lp}.  Clean up after yourself by clicking on the clean button at the
+bottom of the page, or by typing {\tt gmake clean}
+
+\subsection{TIPS}
+\begin{itemize}
+\item
+If you mess up while editing any of the programs, you can restore them
+to their original by typing {\tt gmake restore\_orig} at a shell prompt.
+These buttons perform the action {\tt cp filename.orig filename}.
+
+\item If you need any help, ask your TA. TA's office and email are:
+       \begin{itemize}
+               \item james@sep, \hspace{1.0cm} MB417A
+       \end{itemize}
+\end{itemize}

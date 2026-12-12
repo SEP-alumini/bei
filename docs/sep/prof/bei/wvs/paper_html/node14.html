@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Root-mean-square velocity</TITLE>
+<META NAME="description" CONTENT="Root-mean-square velocity">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">Layered media</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">CURVED WAVEFRONTS</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">CURVED WAVEFRONTS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Root-mean-square velocity</A>
+</H2>
+<P>
+When a ray travels in a depth-stratified medium,
+Snell's parameter <IMG WIDTH="80" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img30.gif"
+ ALT="$p=v^{-1}\sin\theta$"> is constant along the ray.
+If the ray emerges at the surface,
+we can measure the distance <I>x</I> that it has traveled,
+the time <I>t</I> it took, and its apparent speed <I>dx</I>/<I>dt</I>=1/<I>p</I>.
+A well-known estimate <IMG WIDTH="6" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img31.gif"
+ ALT="$\hat v$">for the earth velocity contains this apparent speed.
+<A NAME="eqn:vrmsobs">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:vrmsobs">&#160;</A><IMG WIDTH="120" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img32.gif"
+ ALT="\begin{displaymath}
+\hat v \eq \sqrt{ {x\over t} \ {dx\over dt} }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+To see where this velocity estimate comes from,
+first notice that the stratified velocity <I>v</I>(<I>z</I>) can be parameterized
+as a function of time and take-off angle of a ray from the surface.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="229" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img33.gif"
+ ALT="\begin{displaymath}
+v(z) \eq v(x,z) \eq v'(p,t)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+The <I>x</I> coordinate of the tip of a ray with Snell parameter <I>p</I> is
+the horizontal component of velocity integrated over time.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="444" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+x(p,t) \eq \int_0^t \ v'(p,t) \ \sin\theta(p,t)\ dt
+ \eq p\ \int_0^t v'(p,t)^2\ dt \ \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Inserting this into equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node14.html#eqn:vrmsobs">18</A>)
+and canceling <I>p</I>=<I>dt</I>/<I>dx</I> we have
+<A NAME="eqn:vrmsdefine">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:vrmsdefine">&#160;</A><IMG WIDTH="296" HEIGHT="52"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img35.gif"
+ ALT="\begin{displaymath}
+\hat v \eq
+v_{\rm RMS}\eq \sqrt{ {1\over t} \ \int_0^t v'(p,t)^2\ dt\ \ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+which shows that the observed velocity is the ``root-mean-square'' velocity.
+<P><P>
+When velocity varies with depth,
+the traveltime curve is only roughly a hyperbola.
+If we break the event into many short line segments where the
+<I>i</I>-th segment has a slope <I>p</I><SUB><I>i</I></SUB> and a midpoint (<I>t</I><SUB><I>i</I></SUB>,<I>x</I><SUB><I>i</I></SUB>)
+each segment gives a different <IMG WIDTH="46" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img36.gif"
+ ALT="$\hat v(p_i,t_i)$">and we have the unwelcome chore of assembling the best model.
+Instead, we can fit the observational data to the best fitting hyperbola
+using a different velocity hyperbola for each apex,
+in other words,
+find <IMG WIDTH="29" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img37.gif"
+ ALT="$V(\tau )$"> so this equation
+will best flatten the data in <IMG WIDTH="31" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img12.gif"
+ ALT="$(\tau,x)$">-space.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="170" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+t^2 \eq \tau^2 + x^2/V(\tau)^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Differentiate with respect to <I>x</I> at constant <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img1.gif"
+ ALT="$ \tau $"> getting
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="185" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+2t\, dt/dx \eq 2x/V(\tau)^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+which confirms that the observed velocity
+<IMG WIDTH="6" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img31.gif"
+ ALT="$\hat v$"> in equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node14.html#eqn:vrmsobs">18</A>),
+is the same as <IMG WIDTH="29" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img37.gif"
+ ALT="$V(\tau )$"> no matter where you measure
+<IMG WIDTH="6" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/img31.gif"
+ ALT="$\hat v$"> on a hyperbola.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node15.html">Layered media</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">CURVED WAVEFRONTS</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node13.html">CURVED WAVEFRONTS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

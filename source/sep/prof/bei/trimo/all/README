@@ -1,0 +1,13 @@
+Corrections since SEP report 73
+
+Halfdif was out of order in cakefile.  fixed.
+
+New version of causint is picked up from library.
+	This version will cause boxmo to have double widths.
+
+Also, insert a .5 in spotw.
+
+Dimitri says new causint() makes output lower frequency.  How much?
+
+Jon wanted to make doubint strictly causal instead of symmetric.
+Now wonders if there is any difference.

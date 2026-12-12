@@ -1,0 +1,143 @@
+#define SRCDIR ./
+#define S	SRCDIR
+#include <SEP.defs>
+#define LIBS	SEPLIB SEPCLASSLIB FLIB2 SYSLIB
+
+#define	CLASSDATA	/r5/jon/bei-old/classdata
+
+#define	T	title
+#define	L1	label1
+#define	L2	label2
+#define	NULL	/dev/null
+
+#define TARG1	-geometry 400x800  stretchy=y want_text=n   
+
+
+
+
+
+
+default&:	figures
+		cake view
+
+
+restore&:	vel.dat.orig  nmo.v.save paper.orig.tex
+                cp nmo.v.save nmo.v
+		cp vel.dat.orig vel.dat
+		cp paper.orig.tex paper.tex
+		-rm vel.H
+	        -rm *.x *.o 
+		cake vel.H
+
+
+
+
+#define	PSFIGS	vel-nmo.ps   nmo-answer.ps
+#define	VFIGS	vel-nmo.v   nmo-answer.v
+#define FIGURES	VFIGS PSFIGS
+
+figures&:	FIGURES
+
+
+view&:		FIGURES paper.dvi
+		texpr -s -v paper.dvi
+
+print&:		FIGURES paper.tex
+		texpr -s -2 paper.tex
+		cake clean
+
+paper.dvi:	FIGURES paper.tex 
+		texpr -s -v -2 -d paper.tex
+
+Avs&:
+		avs & 
+
+
+
+Plot_vel&:	vel.H
+		Graph < vel.H transp=y yreverse=y min2=1 max2=3 | Tube TARG1 
+
+
+
+vel64.H:	veldat.HH
+		Dd < veldat.HH ein=0 esize=4 > vel64.H
+
+
+vel.H:		vel64.H  Interp1.x
+		Interp1.x < vel64.H ntrp=8 > junkI.H
+		Window < junkI.H  n1=500 > vel.H
+		Rm junkI.H
+
+
+vel.v:		vel.H
+		Graph < vel.H min2=1 max2=3 transp=y yreverse=y                                   T="YOUR NMO VELOCITY" L2="velocity (km/s)" out=vel.v > NULL
+
+nmo.v:		cmp.H
+                Window f2=57 n2=47 <cmp.H>junk
+                Scale dscale=2. <junk |Tpow tpow=1 >cmp-nmo.H
+		Wiggle transp=y yreverse=y poly=y pclip=96 <cmp-nmo.H                           T="your NMO" out=nmo.v>/dev/null
+ 
+vel-nmo.v:	nmo.v vel.v
+		vp_SideBySideAniso vel.v nmo.v>vel-nmo.v
+
+
+
+
+
+Plot_nmo&:	vel-nmo.v
+		tube vel-nmo.v  -geometry 800x800 stretchy=y want_text=n
+
+answer2.v:	answer2.v.save
+		cp answer2.v.save answer2.v
+
+nmo-answer.v:	nmo.v answer2.v
+		vp_SideBySideAniso  nmo.v  answer2.v > nmo-answer.v
+
+nmo-answer.ps:	nmo-answer.v
+		pstexpen  nmo-answer.v   nmo-answer.ps
+
+vel-nmo.ps:	vel-nmo.v
+		pstexpen  vel-nmo.v vel-nmo.ps
+
+
+Plot_answer&:	nmo-answer.v
+		tube nmo-answer.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+
+
+
+$$$ BINARIES $$$
+
+binaries&:	Interp1.x
+
+Interp1.x:	Interp1.o
+                FC LDOPTS Interp1.o  LIBS   -o  Interp1.x
+
+Interp.x:	Interp.o
+		FC LDOPTS Interp.o LIBS -o Interp.x
+
+Mutter.x:	Mutter.o mutter.o
+		FC LDOPTS Mutter.o mutter.o LOBS -o Mutter.x
+
+
+
+
+
+
+
+%.action:	%.v
+		tube %.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+clean&:
+		rm -f vel.H vel64.H vel.v vel-nmo.v nmo-answer.v cmp-nmo.H                               *.Ta *.ps  *.x *.o  *.aux *.log *.dvi *junk*
+
+
+#include <SEP.prog.rules>
+#include <SEP.obj.rules>
+#include <SEP.idoc.rules>

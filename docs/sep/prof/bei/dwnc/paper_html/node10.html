@@ -1,0 +1,225 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Pseudocode to working code</TITLE>
+<META NAME="description" CONTENT="Pseudocode to working code">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">Kirchhoff versus phase-shift migration</A>
+<B> Up:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00131000000000000000">
+Pseudocode to working code</A>
+</H2>
+Next is the task of imaging.
+Conceptually, at each depth an inverse Fourier transform is followed
+by selection of its value at  <I>t</I> = 0.
+(Reflectors explode at  <I>t</I>=0).
+Since only the Fourier transform at one point,
+<I>t</I> = 0,
+is needed,
+other times need not be be computed.
+We know the <IMG WIDTH="38" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img42.gif"
+ ALT="$\omega =0$"> Fourier component
+is found by the sum over all time,
+analogously, the <I>t</I>=0 component
+is found as the sum over all <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img36.gif"
+ ALT="$\omega$">.(This is easily shown by substituting <I>t</I>=0
+into the inverse Fourier integral.)
+Finally,
+inverse Fourier transform  <I>k</I><SUB><I>x</I></SUB> to  <I>x</I>.
+The migration process,
+computing the image from the upcoming wave  <I>u</I>,
+may be summarized in the following pseudo code:
+<P><P>
+<P>
+<P ALIGN="CENTER"><IMG WIDTH="414" HEIGHT="233"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+\vbox{
+\begin{tabbing}
+ $U(\omega, k_x, \tau = 0) = FT[u(t, ...
+ ... gt image$(x, \tau) = FT[$Image$(k_x, \tau)]$ \\ \end{tabbing}}\end{displaymath}"></P>
+<P><P>
+This pseudo code Fourier transforms a wavefield
+observed at the earth's surface <IMG WIDTH="35" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img44.gif"
+ ALT="$\tau =0$">,and then it marches that wavefield down into the earth (<IMG WIDTH="35" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img45.gif"
+ ALT="$\tau\gt$">)filling up a three-dimensional function, <IMG WIDTH="66" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img46.gif"
+ ALT="$U(\omega, k_x, \tau)$">.Then it selects <I>t</I>=0, the time of the exploding reflectors
+by summing over all frequencies <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img36.gif"
+ ALT="$\omega$">.(Mathematically,
+this is like
+finding the signal at <IMG WIDTH="38" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img42.gif"
+ ALT="$\omega =0$"> by summing over all <I>t</I>).
+<P><P>
+Turning from pseudocode to real code,
+an important practical reality
+is that computer memories are not big enough
+for the three-dimensional function <IMG WIDTH="66" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img46.gif"
+ ALT="$U(\omega, k_x, \tau)$">.But it is easy to intertwine the downward continuation
+with the summation over <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img36.gif"
+ ALT="$\omega$">so a three-dimensional function need not be kept in memory.
+This is done in the real code in subroutine <TT>phasemig()</TT>.
+<A NAME="_prog:phasemig">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine phasemig( up, nt, nx, dt, dx, image, ntau, dtau, vel)
+integer                  nt, nx,                ntau,         iw,nw,ikx,itau
+real    dt,dx, w,w0,dw, kx,kx0,dkx,dtau, vel, sig1,sig2,pi, w2, vkx2
+complex up(nt,nx), image(ntau,nx), cc
+                        pi = 3.14159265;        sig1 = +1.;    sig2 = -1.
+call ft1axis( 0, sig1, nt, nx, up)   
+call ft2axis( 0, sig2, nt, nx, up)
+        nw = nt;             w0  = -pi/dt;      dw = 2.*pi/(nt*dt)
+                             kx0 = -pi/dx;      dkx= 2.*pi/(nx*dx)
+call null( image, ntau*nx*2)
+do iw   = 2, nw  {      w  = w0  + (iw -1) * dw
+do ikx  = 2, nx  {      kx = kx0 + (ikx-1) * dkx
+        w2   = w * w
+        vkx2 = vel*vel * kx*kx / 4.
+        if( w2 &gt; vkx2 ) {
+                cc = cexp( cmplx( 0., - w * dtau * sqrt( 1. - vkx2/w2 ) ) )
+                do itau = 1, ntau {
+                        up(iw,ikx) = up(iw,ikx) * cc
+                        image(itau,ikx) = image(itau,ikx) + up(iw,ikx)
+                        }
+                }
+        }}
+call ft2axis( 1, sig2, ntau, nx, image)
+return; end
+</PRE></FONT>
+<P><P>
+Conjugate migration (modeling) proceeds in much the same way.
+Beginning from an upcoming wave that is zero at great depth,
+the wave is marched upward in steps
+by multiplication with  <IMG WIDTH="70" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img47.gif"
+ ALT="$\exp ( i k_z \Delta z )$">.As each level in the earth is passed,
+exploding reflectors from that level are added into the upcoming wave.
+Pseudo code for modeling the upcoming wave  <I>u</I> is
+<P><P>
+
+<P ALIGN="CENTER"><IMG WIDTH="303" HEIGHT="234"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+\vbox{
+\begin{tabbing}
+Image$(k_x, z) = FT[$image$(x, z)]$ \...
+ ...gt \} \} \} \\ $u(t, x) = FT[U(\omega, k_x)]$ \\ \end{tabbing}}\end{displaymath}"></P>
+<P><P>
+Some real code for this job is in subroutine <TT>phasemod()</TT>.
+<A NAME="_prog:phasemod">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine phasemod( image, nz, nx, dz, dx, up, nt, dt, vel)
+integer                     nz, nx,            nt,       iw,nw,ikx,iz
+real    dt,dx,dz, w,w0,dw, kx,kx0,dkx, vel, sig1,sig2,pi, w2, vkx2
+complex up(nt,nx), image(nz,nx), cc
+                pi = 3.14159265;        sig1 = +1.;     sig2 = -1.
+call ft2axis( 0, sig2, nz, nx, image)
+        nw = nt;        w0  = -pi/dt;   dw = 2.*pi/(nt*dt)
+                        kx0 = -pi/dx;   dkx= 2.*pi/(nx*dx)
+call null( up, nw*nx*2)
+do iw  = 2, nw  {  w  = w0  + (iw-1)  * dw     
+do ikx = 2, nx  {  kx = kx0 + (ikx-1) * dkx
+        w2   = w * w
+        vkx2 = vel*vel * kx*kx / 4.
+        if( w2 &gt; vkx2 ) {
+                cc = cexp( cmplx( 0., w * dz * sqrt(1. - vkx2/w2) ))
+                do iz = nz, 1, -1 
+                        up(iw,ikx) = up(iw,ikx) * cc  + image(iz,ikx)
+                }
+        }}
+call ft1axis( 1, sig1, nt, nx, up)
+call ft2axis( 1, sig2, nt, nx, up)
+return; end
+</PRE></FONT>
+<P><P>
+The positive sign in the complex exponential is a combination of two negatives,
+the <EM>up</EM>
+coming wave and the <EM>up</EM>ward extrapolation.
+In principle,
+the three loops on  <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img36.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>, and  <I>z</I> are interchangeable,
+however, since this tutorial program uses
+a velocity <I>v</I> that is a constant function of depth,
+I speeded it by a large factor by putting the <I>z</I>-loop on the inside
+and pulling the complex exponential out of the inner loop.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node3.html#fig:stormhole">2</A> was made with subroutine&nbsp;<TT>phasemod()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node10.html#_prog:phasemod"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node11.html">Kirchhoff versus phase-shift migration</A>
+<B> Up:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

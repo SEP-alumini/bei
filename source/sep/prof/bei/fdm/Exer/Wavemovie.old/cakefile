@@ -1,0 +1,36 @@
+#define USRLIBS -lsepclass
+#define BINDIR .
+#include <SEP.defs>
+
+default&: view
+
+view&:  Wavemovie.rs wavemovie.rt Wavemovie.ps
+	texpr -s -2 -v assignment.tex
+
+print&: Wavemovie.rs wavemovie.rt Wavemovie.ps
+	texpr -s -2 printer=sparc assignment.tex
+
+Wavemovie.H: Wavemovie.x movie.p
+	Wavemovie.x par=movie.p > Wavemovie.H
+
+%.M: %.H
+	Taplot <%.H gainpanel=every >%.M
+
+%.v: %.M
+	Window f3=11 n3=1 <%.M |Ta2vplot title=% >/dev/null out=%.v
+
+%.ps: %.v
+	pstexpen %.v %.ps
+
+%.idoc&: %.M
+	Animator <%.M &
+
+#define WAVEMV Wavemovie.o wavemovie.o
+Wavemovie.x: WAVEMV
+	FLINK(WAVEMV,Wavemovie.x)
+
+clean&:
+	-RM_CMD *trace *.x *.o *.log *.aux a.out core junk* H* *.f *.M *.H *.h *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

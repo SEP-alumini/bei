@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Ideal weighting functions for stacking</TITLE>
+<META NAME="description" CONTENT="Ideal weighting functions for stacking">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">Gulf of Mexico stack</A>
+<B> Up:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">COMMON-MIDPOINT STACKING</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">Crossing traveltime curves</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Ideal weighting functions for stacking</A>
+</H2>
+The difference between <B>stack</B>ing as defined by
+<TT>nmo0()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html#_prog:nmo0"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> and by
+<TT>nmo1()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html#_prog:nmo1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is in the weighting function <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img40.gif"
+ ALT="$(\tau/t)(1/\sqrt{t})$">.This weight made a big difference in the resolution of the stacks
+but I cannot explain
+whether this weighting function is the best possible one,
+or what systematic procedure
+leads to the best weighting function in general.
+To understand this better, 
+notice that <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img40.gif"
+ ALT="$(\tau/t)(1/\sqrt{t})$">can be factored into two weights, <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$"> and <I>t<SUP>-3/2</SUP></I>.
+One weight could be applied before NMO and the other after.
+That would also be more efficient than weighting inside NMO,
+as does <TT>nmo1()</TT>.
+Additionally, it is likely that
+these weighting functions should take into account
+data truncation at the cable's end.
+Stacking is the most important operator in seismology.
+Perhaps some objective measure of quality can be defined
+and arbitrary powers of <I>t</I>, <I>x</I>, and <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">can be adjusted until the optimum stack is defined.
+Likewise, we should consider weighting functions in the spectral domain.
+As the weights <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$"> and <I>t<SUP>-3/2</SUP></I>
+tend to cancel one another,
+perhaps we should filter with opposing filters
+before and after <B>NMO</B> and stack.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html">Gulf of Mexico stack</A>
+<B> Up:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">COMMON-MIDPOINT STACKING</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">Crossing traveltime curves</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,235 @@
+
+
+
+%%	David E. Lumley
+%%	SEP -- 4/14/93
+%%	Christine Ecker
+%%	04-95
+
+
+\noIdocMenu
+\parindent=0pt
+\def\figdir{.}
+
+
+\email{christin@sep.stanford.edu}
+
+
+\title{LAB 3:  Normal Moveout Velocity}
+\author{ Due: Wednesday, May 3 , 1995}
+
+
+
+\mhead{NAME:  Norma L.  Moveout }
+
+
+\mhead{ASSIGNMENT}
+
+Chapter {\bf 3} of Jon's book {\em Basic Earth Imaging\/} (BEI)
+discusses the concept of {\bf normal moveout (NMO) velocity}.  
+It is closely related to the ``rms velocity'' and so-called 
+``stacking velocity''.
+The basic notion is that, in a horizontally layered earth, 
+reflection traveltimes from the flat layers approximately satisfy
+a hyperbolic moveout trajectory:
+
+$$	t^2 \; \approx \;  \tau^2 + \frac{4h^2}{V^2(\tau)} \;, $$
+
+where $t$ is the two-way hyperbolic reflection traveltime, $\tau$ is the two-way
+vertical traveltime to the reflector, $h$ is half of the source/receiver 
+offset, and $V$ is the NMO velocity.
+
+In this assignment, you are given a CMP gather to which you must apply 
+an NMO correction.  You will draw various NMO velocity curves $V(\tau)$ 
+until you find one which best flattens the hyperbolic reflection events, 
+and optimizes the stacked trace.  As a challenge, I have given you 
+an NMO-corrected gather which was obtained by using 
+an automatic NMO velocity estimation technique.  With a little 
+experience, a human should have no trouble beating a mere computer program!
+Your job is to find an NMO velocity which flattens the reflections  
+{\em as good or better\/} than the 
+automatic ``answer'' provided for you.
+
+
+\mhead{EXERCISE}
+
+You will need to be logged onto a workstation to do this exercise.
+Log onto one of the workstations in the terminal room.
+If you log onto the SUN, type {\tt ow} after login to start
+the window system (The windows will be started automatically on the Dec and
+the HP). You have to work in a {\bf SPUR} window in order to do this 
+exercise. It will {\bf NOT} work in any other window!.
+In your login directory you should find a directory named
+{\tt hw3}.  Move into it with the command
+{\tt cd hw3}.
+Type the command {\tt cake} followed by a return.
+Many commands should appear and eventually you should be
+looking at a copy of this document.
+If you do not see this document on your screen, find a TA.
+To turn pages forward,
+move the pointer onto the page and hit {\tt return} or type {\tt n}.
+To turn pages backward,
+type the delete key or the backspace key or type {\tt b}.
+To exit, type {\tt q} and click the mouse on all the quit buttons.
+
+
+
+{\bf 1.}
+Begin the exercise by editing this document file and entering your name.
+Click on the following button with the middle mouse key
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+and edit the {\tt tex} file. 
+In order to see the results of your editing you
+will have to quit the document and type {\tt cake} again.
+Hopefully the document will rebuild again with your changes.
+If you really mess things up and the document does not rebuild, restore
+the original exercise by typing 
+{\tt cake restore} at the Unix command line.  
+
+
+
+
+{\bf 2.}
+To start the assignment, press the {\tt Nmo} button here: 
+\syscall{{\bf start NMO}}{cake Avs}.
+An {\tt AVS-panel} should pop up. Click on the button {\bf Network Editor}.
+The original panel will disappear and after one minute two new panels will
+pop up, a narrow one on the left side and a wide one on the right side.
+These are two AVS windows.
+Go to the right window. In the upper left corner, click on the button
+{\bf Read Network}. Choose {\bf hw3} from the list of displayed files.
+After a few seconds, lots of small icons will appear in the middle of the 
+right window and two more windows will pop up. One of these two new windows is 
+an AVS image viewer, while the second one is an AVS geometry viewer. They
+ display the data you will work with. 
+\par
+Go again to the right AVS window. In the lower part of the window, there is
+a icon called {\bf geometry viewer}. Click on the small rectangular button
+on the right side of this icon with the left mouse button. A new AVS 
+window will pop up on the left side. Go there and select the {\bf Normalize}
+button below the empty rectangular area. Now, after you have set up your AVS
+system, you are ready to work with the data displayed in the AVS image viewer
+window and the AVS geometry viewer window. 
+\par
+The image viewer shows two CMP gathers. The left one is the original CMP 
+gather, the right one is the CMP gather after NMO correction with a
+constant velocity function which is displayed in the geometry viewer
+window. The constant velocity is represented by the straight line. The t-axis
+is in both windows along the y-axis.
+You will have to change this velocity function until all reflections 
+in the right CMP gather will be flattened. Changing the velocity is
+done by clicking your left mouse button in the velocity window. After you
+have changed one velocity pick, the corresponding change in the NMO corrected
+right CMP gather will be visible almost instantaneously.   
+In this way, you will see immediately which effect higher or lower 
+RMS velocity has on the corrected gather.
+\par
+You might want to have the time axis of the velocity function comparable 
+with the time axis of the CMP gathers. The window size can be simply adjusted 
+using the middle mouse button. Simply decrease the velocity window size until
+your velocity function has the same time scale as the CMP gathers.
+
+\mhead{WARNING!!!!!}
+
+Once you have started to change your velocity model, you will have to
+continue until you have a velocity function that you think flattens the 
+events best. You will {\bf NOT} be able to save a preliminary new 
+velocity function, leave AVS and then read the previously changed function
+back in. That means that your changes will be lost after you exit AVS. 
+Don't despair. If you do it with concept, without trying to make changes
+randomly within the velocity curve, it should not take you too long.
+\par
+If you have changed the velocity randomly and got stuck, you are able to 
+restore the 
+original constant velocity function. To do so, you have to go to the right 
+AVS control window. In the middle part of the window, where all the icons are 
+connect by lines of different color, you have to go to {\bf velan}. Click
+on the rectangular button on its right side. A new AVS window will pop
+up. Click on the last button, called {\bf restart}. This will recreate the
+original velocity function. 
+\par
+Once you like your velocity function and the NMO corrected CMP gather, you
+will have to write both files to your directory. Going to the right AVS window,
+you will see two {\bf Write SEP2} icons. One is on the left side, one is on
+the right side. The left icon will be used to write out your CMP gather,
+while the right icon will write out your velocity function. Go first to the 
+left {\bf Write SEP2} icon. Click on the rectangular button on its right side.
+A new AVS window will pop up to your left. Choose {\bf New File} at the bottom 
+of the menu list. Enter the name of your new file as {\bf cmp.H}. Then click
+on {\bf writeit} just below the {\bf New File} button. Go back to the right 
+AVS window and choose this time {\bf Write SEP2} on the right side. Click again
+on the rectangular button on its right side. Go again on the left AVS window.
+Choose the {\bf New File} button and enter the file name as {\bf vel.H}. 
+Then click on the {\bf writeit} button.
+\par
+To exit AVS, click on the {\bf exit} or {\bf close} button in the upper 
+right corner of the left AVS window. A panel will pop up asking if you
+want to exit without saving. Choose {\bf OK}. Then choose the {\bf EXIT}
+button in the last AVS window. It will ask you again if it is OK to
+exit without saving. Click again on {\bf OK}.
+\par
+Once you have saved your files, you will be able to create the new figure for
+this document buy pressing:
+\syscall{{\bf Run}}{cake figures}
+The first figure shows your velocity curve and the resulting NMO corrected
+gather. The second figure shows your NMO corrected gather in comparison with
+the ``answer'' found by an automatic velocity estimation program.
+
+
+\activeplot{vel-nmo}{width=6in}{.}{Your NMO velocity curve (left), and 
+	your NMO-corrected CMP gather (right).  } 
+
+\activeplot{nmo-answer}{width=6in}{.}{Your NMO-corrected CMP gather (left), 
+	and our automatic NMO-corrected CMP gather (right).  
+	HopefullY 
+	yours looks better!}
+
+
+{\bf 4.}
+Now answer the following questions. Edit the file by clicking
+\syscall{{\bf edit Paper}}{xterm -e vi paper.tex}. In order to see these
+changes, you will have to exit this document and type {\tt cake view}.
+
+\shead{Question:}
+How does a reflection event changes in the NMO corrected gather
+when the chosen velocity was too high/too low? \\
+
+\shead{Your Answer:}
+
+
+\shead{Question:}
+How does your result compare with the automatic result? Explain!
+(Hint: Do not worry about possible amplitude differences. This is
+probably just a scaling difference.)
+
+\shead{Your Answer:}
+
+
+{\bf 5.}
+
+
+When you are done with everything, print out the document and turn it
+in. In order to print, you have to exit this document. Then you
+have to change from the {\bf SPUR} window to an {\bf OAS} window. 
+Go again in your {\bf hw3} directory, and type there {\tt cake print}.
+You will {\bf NOT} be able to print while you are in a {\bf SPUR}
+window! But remember to change the windows only after you have finished 
+the exercise.
+
+
+\mhead{TIPS}
+If you mess up, you can simply restore the entire exercise by clicking
+here:
+\syscall{{\bf restore EXERCISE}}{cake restore}
+\par
+If you need any help, ask your TA. TA's office and email are:\\
+                christin@sep, \hspace{1.0cm} MB417B
+
+
+\ACK
+
+A big HURRAY and thank you to Robert Clapp, who incorporated AVS into this
+exercise.
+
+
+

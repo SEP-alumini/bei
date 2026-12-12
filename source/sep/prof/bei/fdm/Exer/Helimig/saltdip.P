@@ -1,0 +1,9 @@
+v=8000
+ang1=-45
+ang2=-20
+ang3=20
+ang4=45
+pass=0
+angle=1
+taper=1
+

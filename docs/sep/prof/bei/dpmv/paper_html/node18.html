@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>DMO IN THE PROCESSING FLOW</TITLE>
+<META NAME="description" CONTENT="DMO IN THE PROCESSING FLOW">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html216"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html">Residual NMO</A>
+<B> Up:</B> <A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html">Restatement of ellipse equations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00170000000000000000">
+DMO IN THE PROCESSING FLOW</A>
+</H1>
+<P><P>
+Instead of implementing equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html#eqn:opdmo">28</A>)
+in one step we can split it into two steps. 
+The first step converts raw data at time <I>t</I><SUB><I>h</I></SUB>
+to NMOed data at time <I>t</I><SUB><I>n</I></SUB>.
+<P><A NAME="eqn:nmoeq">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:nmoeq">&#160;</A><IMG WIDTH="132" HEIGHT="46"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+ t_n^2 \eq t_h^2 - {h^2 \over{v_{\rm half}^2}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+<P>
+The second step is the <B>DMO</B> step which
+like Kirchhoff migration itself
+is a convolution over the <I>x</I>-axis (or <I>b</I>-axis) with
+<A NAME="eqn:dmoeq">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:dmoeq">&#160;</A><IMG WIDTH="152" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img69.gif"
+ ALT="\begin{displaymath}
+ t_0^2 \eq t_n^2 \left( 1 - {b^2 \over h^2} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+and it converts time <I>t</I><SUB><I>n</I></SUB> to time <I>t<SUB>0</SUB></I>.
+Substituting (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#eqn:nmoeq">29</A>) into (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#eqn:dmoeq">30</A>) leads back to (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html#eqn:opdmo">28</A>).
+As equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#eqn:dmoeq">30</A>) clearly states,
+the <B>DMO</B> step itself is essentially velocity independent, 
+but the NMO step naturally is not.
+<P>
+Now the program.
+Backsolving equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#eqn:dmoeq">30</A>) for <I>t</I><SUB><I>n</I></SUB> gives
+<P><A NAME="eqn:dmoprog">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:dmoprog">&#160;</A><IMG WIDTH="144" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img70.gif"
+ ALT="\begin{displaymath}
+ t_n^2 \eq
+ {t_0^2 \over 1-b^2/h^2 } .\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+<P>
+Like subroutine&nbsp;<TT>flathyp()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#_prog:flathyp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+our <B>DMO</B> subroutine&nbsp;<TT>dmokirch()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#_prog:dmokirch"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> is based on
+subroutine&nbsp;<TT>kirchfast()</TT> <A HREF="#_prog:kirchfast"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+It is just the same,
+except where <TT>kirchfast()</TT> has a hyperbola
+we put equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#eqn:dmoprog">31</A>).
+In the program,
+    the variable <I>t<SUB>0</SUB></I> is called <TT>z</TT>
+and the variable <I>t</I><SUB><I>h</I></SUB> is called <TT>t</TT>.
+Note, that the velocity <TT>velhalf</TT> does exclusively
+occur in the break condition
+(which we have failed to derive,
+but which is where the circle and ellipse touch at <I>z</I>=0).
+<A NAME="_prog:dmokirch">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine dmokirch( adj, add, velhalf, h, t0,dt,dx, modl,nt,nx, data)
+integer ix,iz,it,ib, adj, add,                            nt,nx
+real    amp,t,z,b,             velhalf, h, t0,dt,dx, modl(nt,nx),data(nt,nx)
+call adjnull(        adj, add,                       modl,nt*nx, data,nt*nx)
+if( h == 0)     call erexit('h=0')
+do ib= -nx, nx {        b = dx * ib             # b = midpt separation
+    do iz= 2, nt {      z = t0 + dt * (iz-1)    # z = zero-offset time
+<P>
+if( h**2 &lt;= b**2 )                  next
+        t= sqrt(  z**2 / (1-b**2/h**2) )
+        amp= sqrt(t) * dx/h
+        if( velhalf*abs(b) * t*t &gt; h**2*z)  break
+        it = 1.5 + (t - t0) / dt
+        if( it &gt; nt )                       break
+        do ix= max0(1, 1-ib),  min0(nx, nx-ib)
+                if( adj == 0 )
+                        data(it,ix+ib) = data(it,ix+ib) + modl(iz,ix   ) * amp
+                else
+                        modl(iz,ix   ) = modl(iz,ix   ) + data(it,ix+ib) * amp
+        }
+   }
+return; end
+</PRE></FONT>
+<P>
+Figures &nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#fig:dmatt">24</A> and &nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#fig:coffs">25</A>
+were made with subroutine&nbsp;<TT>dmokirch()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node18.html#_prog:dmokirch"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>. 
+Notice the big noise reduction over Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node13.html#fig:frocca">18</A>.
+<P><CENTER>
+<A NAME="fig:dmatt">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/dmatt.gif">dmatt</A>
+<BR>
+Figure 24</STRONG> 
+	Impulse response of DMO and NMO
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/dmatt.gif" width=225 ALT = "dmatt"></TD>
+</TABLE>
+ <A HREF="../Gif/dmatt_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/dmatt_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/dmatt_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/dmatt_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/dmatt_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:coffs">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/coffs.gif">coffs</A>
+<BR>
+Figure 25</STRONG> 
+	Synthetic Cheop's pyramid
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/coffs.gif" width=225 ALT = "coffs"></TD>
+</TABLE>
+ <A HREF="../Gif/coffs_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/coffs_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/coffs_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/coffs_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/coffs_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html#SECTION00171000000000000000">
+Residual NMO</A>
+<LI><A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node20.html#SECTION00172000000000000000">
+Results of our DMO program</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html216"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node19.html">Residual NMO</A>
+<B> Up:</B> <A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node17.html">Restatement of ellipse equations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

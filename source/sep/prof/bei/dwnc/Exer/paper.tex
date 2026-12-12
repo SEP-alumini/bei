@@ -1,0 +1,165 @@
+% Marie Prucha October 00
+% James Rickett October 97
+% Christine Ecker May 95
+% Dimitri Bevc May 93
+% Mihai Popovici April 92
+\def\figdir{./Fig} 
+\vspace{1.cm}
+
+\email{marie@sep.stanford.edu}
+\title{Lab 5: Phase shift downward and upward continuation}
+\keywords{Due Friday 10 November}
+
+\author{TA: Marie Prucha}  
+\begin{center}
+{\bf Your Name: Douglas Adams}
+\end{center}
+
+\boxit{
+In this exercise you are provided with a modified version of the phase
+shift migration and modeling programs found in {\em Basic Earth
+Imaging} (BEI). The program has been arranged so that it outputs
+snapshots of a wavefield as it is upward continued and downward
+continued. This week's programming task will be to add depth variable
+velocity to the phase shift program.
+}
+
+\section{Introduction}
+
+Phase shift modeling/migration is described in Chapter~6 of {\em
+BEI}. The forward modeling process works by starting deep in the Earth
+and ``upward continuing'' the wavefield one step at a time until we
+reach the surface, adding in exploding reflectors as we go up.
+Migration works by ``downward continuing'' the wavefield that is
+recorded in the surface,  until the exploding reflector sources are
+imaged. 
+
+Wavefield upward/downward continuation is done in the frequency domain
+by mulitplying by an extrapolation operator.  For migration this
+downward extrapolation operator for a single time step, $\Delta \tau$,
+can be expressed as
+\[ C = \exp \left(-i \omega \Delta \tau \sqrt{1-\frac{v^2 k_x^2}{4
+\omega^2}} \right) \]
+The upward contination operator is simply the complex conjugate of
+$C$.
+
+Phase-shift migration is more subtle than the brute force hyperbola
+summations of Kirchhoff.  Hopefully by watching movies of 
+wavefields being upward and downward continued you will gain a better
+physical understanding of what is going on, and why the two methods
+give similar (but not identical) results.
+
+\section{Exercise}
+
+As usual, you can view the interactive version of this document by
+going to your {\tt hw5} directory and typing {\tt netscape
+paper\_html/index.html}. 
+
+Figure~\ref{fig:vconst} shows the results of applying a phase-shift
+forward modeling operator, and then a phase-shift migration operator
+to focus the model again.
+
+The RATFOR files that generate the figures in this document are
+{\tt Phase.rs}, \GPROG{phaseshift}, \GPROG{phasevofz}.   
+The programs use {\tt ft1axis()} and {\tt ft2axis()} (BEI Chapter 6)
+to perform Fourier transforms. 
+Upward/downward  continuation is then carried out by multiplying the 
+wavefield by a complex exponential.  
+After several continuation steps the wavefield is
+Fourier transformed back into time-space domain and
+a snapshot of it is saved as a frame in a movie file.  The movies can
+be seen by clicking on the {\em view} buttons for
+Figures~\ref{fig:movie.up} and~\ref{fig:movie.down}.
+
+Take a look at these two movies, and click on the corresponding {\em
+edit} buttons to pick your favorite frames to include in this paper. 
+
+\plot{vconst}{width=6.0in,height=3.5in}{Initial model (right),
+phase-shift modeling (center) and phase-shift migration of
+modeled data (right). Constant velocity.} 
+\sideplot{movie.up}{width=3in,height=2in}{Movie of wavefield being
+upward continued.}
+\sideplot{movie.down}{width=3in,height=2in}{Movie of wavefield being
+downward continued.}
+ 
+The next part of this Lab is to modify the code to simultate a
+depth-variable velocity function.  Click on the {\em edit} button to edit
+{\tt phasevofz}.  You do not need to convert the code to handle a full
+$v(z)$ function. Make a simple hack, so that the lower half of the
+model, has twice that of the top half. $v_{top} = 2000$~km/s,
+$v_{bottom} = 4000$~km/s.  
+
+\plot{vofz}{width=6.0in,height=3.5in}{Phase shift modeling
+(left) and phase shift migration (right) of a simple synthetic.
+Change {\tt phasevofz()} so that this Figure shows the result of
+migration and modeling with depth variable velocity.}
+
+A problem with frequency domain operations is that the Fourier
+Transform assumes periodic boundary conditions.  This causes artifacts
+that can contaminate the image.  For {\bf extra credit} the final task
+is to eliminate the wrap-around artifacts in
+Figure~\ref{fig:vofz}. You can do this either by editing {\tt
+phasevofz()} to include the necessary zero-padding and truncation
+steps, or you can edit the Makefile so that the input is padded (use
+{\tt Pad}).
+
+\section{Questions}
+
+\subsection{Question 1}
+Imagine that you have a seismic survey which corresponds to the
+geometry and propagation velocity of Figure~\FIG{vconst}.
+What is the maximum angle of propagation that can be observed from a
+reflection point at two way travel time depth $\tau = 0.15 s$ and horizontal
+position $x = 160 m$? How about travel time depth $\tau = 0.3 s$ and
+horizontal position $x = 320 m$? ( If this question sounds familiar, check
+Lab 4!)
+
+\subsection{Question 2}
+Why are the first couple of frames of the upward continuation movie
+blank?
+
+\subsection{Question 3}
+Look at the downward continuation movie and compare frames $0$ and $14$.
+Notice any similarity? Explain the relationship between these two frames
+and why frame $14$ looks the way it does.
+
+\subsection{Question 4}
+Mark where the imaging condition is invoked in \GPROG{phaseshift}.
+
+\subsection{Question 5}
+If you programmed $v(z)$ correctly in {\tt phasevofz()}, you should notice that
+the deepest diffractor in Figure~\FIG{vofz} looks different than the 
+shallower diffractors.  Explain how it looks different and why it looks
+different.
+
+\subsection{Question 6}
+Do you think {\tt Phase.x adj=0} and {\tt Phase.x adj=1} are true
+adjoint processes?  How would you check?
+
+\section{HAND IN}
+
+Once your figures and answers are all in place, and you have 
+checked that they are all OK, then print out the pages with pictures 
+on them and hand them in. {\tt gmake read} will compile the latex, and
+bring up a dvi file for you to read. {\tt gmake paper.ps} will make a
+postscript version that you can print with {\tt lp paper.ps}.
+
+Alternatively you can use the buttons below:
+\syscall{read}
+\syscall{paper.ps}
+\syscall{print}
+
+\newpage
+\section{PROGRAMS}
+
+The main program {\tt Phase.rs}, written in saw-ratfor, 
+handles all the in/output of
+parameters and data. It calls the modeling and migration subroutine 
+{\tt phaseshift.rt} or {\tt phasevofz.rt}.
+In order to program $v(z)$, modify {\tt phasevofz.rt}.
+You don't have to change the main program, all necessary changes can be made
+in the subroutine.
+
+\small
+\gprogblock{phaseshift}{phaseshift.rt}
+\gprogblock{phasevofz}{phasevofz.rt}

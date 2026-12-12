@@ -1,0 +1,5 @@
+  
+vwater=1920
+alpha=750
+beta=1.5
+twater=0.23

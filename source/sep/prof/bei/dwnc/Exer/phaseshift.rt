@@ -1,0 +1,69 @@
+# this is phaseshift.rt
+subroutine phaseshift(adj,add,v,dt,dx,dz,nt,nx,nz,modl,        data)
+integer	                                  nt,nx,nz 
+complex	   phase,				   modl(nz,nx), data(nt,nx)
+integer    	      adj,add,		ieach,iw,nw,ikx,iz
+real	   		       v,dt,dx,dz  
+real       signum,signt,signx,pi,rv2,fftx,fftt, w,w0,dw, kx,kx0,dkx,kz2
+temporary  complex temp(nt,nx) 
+temporary  real   rtemp(nt,nx)
+ieach=4
+call auxputch('n1','i',nt,'movie'); 	  call auxputch('n2','i',nx,'movie')
+call auxputch('n3','i',nz/ieach,'movie'); call auxputch('esize','i',4,'movie')
+pi =  4.*atan(1.);	signt =+1.;     		signx =-1.
+w0  = -pi/dt;		dw = 2.*pi/(nt*dt);		nw = nt
+kx0 = -pi/dx;		dkx= 2.*pi/(nx*dx);     	rv2=1/(v*v)
+fftx=1./nx  ;   	fftt=1./nt       
+call adjnull(adj,add,modl,2*nz*nx,data,2*nt*nx)
+if(adj == 0) {			# UPWARD CONTINUATION (modeling)
+  	call ft2axis( 0, signx, nz, nx, modl)   # FFT in x
+  	do iz  = nz, 1, -1 {
+  		do ikx = 2, nx     {  kx = kx0 + (ikx-1) * dkx
+  		do iw  = 2, nw     {  w  = w0  + (iw-1)  * dw     
+    			kz2 = w*w*rv2- kx*kx
+    			if (kz2 >0) 
+       				phase = cexp(cmplx(0., signum(w)*dz*sqrt(kz2)))
+    				else         
+       				phase = 0. 
+    		data(iw,ikx) = data(iw,ikx) * phase   +  modl(iz,ikx)
+    		}}
+    		if (mod(iz,ieach) == 1) { # take snapshot for this depth
+		do ikx=1,nx  
+        	do iw=1,nw   
+			temp(iw,ikx)=data(iw,ikx) 
+        	call ft1axis( 1, signt, nt, nx,temp)   # inverse FFT in t
+        	call ft2axis( 1, signx, nt, nx,temp)   # inverse FFT in x
+		do ikx=1,nx  
+        	do iw=1,nw   
+	  		rtemp(iw,ikx)=real(temp(iw,ikx)) 
+		call srite('movie',rtemp,4*nt*nx)  # write in a file
+	}	}
+	call ft2axis( 1, signx, nt, nx, data)          # inverse FFT in x
+	call ft1axis( 1, signt, nt, nx, data)          # inverse FFT in t
+}
+else {				# DOWNWARD CONTINUATION (migration)
+  	call ft1axis( 0, signt, nt, nx, data)   # FFT over t  
+  	call ft2axis( 0, signx, nt, nx, data)   # FFT over x
+  	do iz   = 1, nz    {
+  		do ikx  = 2, nx    {       kx = kx0 + (ikx-1) * dkx
+  		do iw   = 2, nw    {       w  = w0  + (iw-1)  * dw
+    			kz2 = w*w*rv2 -  kx*kx
+    			if (kz2 >0) { 
+       			phase = cexp(cmplx(0., -signum(w)*dz*sqrt(kz2)))
+       			data(iw,ikx) =data(iw,ikx) * phase }
+    			modl(iz,ikx)=modl(iz,ikx)+data(iw,ikx)
+    		}}
+    		if (mod(iz,ieach) == 1) { # take snapshot for this depth
+		do ikx=1,nx  
+        	do iw=1,nw  
+	  		temp(iw,ikx)=data(iw,ikx) 
+        	call ft1axis( 1, signt, nt, nx,temp)   # inverse FFT in t
+        	call ft2axis( 1, signx, nt, nx,temp)   # inverse FFT in x
+		do ikx=1,nx 
+        	do iw=1,nw   
+	  		rtemp(iw,ikx)=real(temp(iw,ikx))
+		call srite('movie',rtemp,4*nt*nx)
+	}	}
+    	call ft2axis( 1, signx, nt, nx,modl)      	# inverse FFT in x
+}
+return; end

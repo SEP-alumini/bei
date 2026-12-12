@@ -1,0 +1,112 @@
+\righthead{Computer Assignment 8}
+\lefthead{GP284} 
+
+\title{Wavefield extrapolation in the ($\omega$,x,z) -- domain}
+
+{\bf Due Dates:
+\begin{itemize}
+\item Ex. 1,2      for May 22th
+\item Ex. 3,4      for May 27th
+\item Ex. 5,6,8    for May 29th
+\end{itemize}
+ }
+
+{\bf Your Name:}
+
+\ABS{
+Here we extrapolate monochromatic waves. The exercise itself is
+described in IEI section 2.3  page 107 
+(``Variations on the Film Loop Program'').
+You are reproducing movies from which the figures in that section are taken.
+}
+
+
+\mhead{YOUR JOB:}
+
+\begin{itemize}
+\item You are given a basic monochromatic wave extrapolation program 
+{\tt Wavemovie}. Compile and run the program. Look at the movie it produces.
+What is the meaning of the different frames? Do Exercises 1 -- 8 (except 7) 
+in section 2.3 by modifying the subroutine {\tt wavemovie.rt}. If your 
+programs work correctly, you will reproduce the figures in that section.
+
+Include your modified codes and reproduced figures into this document !
+(To do that you will need first to create a postscript file, following
+the directions in {\bf COMMANDS} below. After that look inside 
+assignments.tex (right after the place where these lines are written)
+to see how to include the figure)
+ 
+% To include your postscript figure uncomment the  2 lines below (delete
+%the percent character) and replace MYFIGURE by the name of one of your
+%figure (for example, if your figure is called mywrongplot.ps just write
+%mywrongplot inside the brackets).Fill in the last bracket with a short
+%caption for the figure. To include other figures just duplicate the
+% two lines below and write a different figure name.
+
+%\activesideplot{MYFIGURE}{width=3.in}{.}
+%{  WRITE YOUR CAPTION HERE }
+
+
+
+Remember to run: {\tt cake clean}  before you logout.
+
+Figure \ref{Wavemovie} shows the last frame of a movie file, created by the
+program {\tt Wavemovie.x}. If you are on a workstation you can start up the 
+movie by clicking the middle mouse button on the box after the figure
+caption. (You have the same possibility for your own included figures. Try to 
+understand how the {\tt Cakefile} does it.)
+
+\item  Ask the TA's if you have questions.
+\end{itemize}
+
+
+\activesideplot{Wavemovie}{width=3.in}{.}
+{This one frame out of a movie. Click the middle mouse button in the box, 
+if you want to see the whole movie. To quit the movie move the mouse arrow
+inside the movie window and type q. To learn other commands move the arrow 
+inside the help region (bottom) and type h.}
+
+\newpage
+
+\mhead{PROGRAM}
+The main program {\tt Wavemovie.rs}, written in ratfor-saw, 
+handles all the in/output of
+parameters and data. It calls the subroutine {\tt wavemovie}., which does the
+actual extrapolation. 
+\shead{Listing of {\tt wavemovie.rt}}
+\listing{./wavemovie.rt}
+\mhead{COMMANDS:}
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake Wavemovie.x}
+
+\item   Run the program
+
+		{\tt Wavemovie.x - >movie1.H}
+
+\item   Create a file to view as a movie:
+
+		{\tt cake movie1.M}
+
+\item   View the result as a movie
+
+	on the rastertek:  {\tt Movie <movie1.M}
+
+	on the workstations: {\tt Animator <movie1.M}
+
+\item  Take frame number  12 out of a movie and create a vplotfile named
+myfigure1.v:
+
+	{\tt Window f3=11 n3=1 <movie1.M  |Ta2vplot out=myfigure1.v >/dev/null}
+
+\item  Create a postscript file called myfigure1.ps (from the vplotfile) to
+include in the document:
+
+	{\tt cake myfigure1.ps}
+
+\end{itemize}
+	
+
+\shead{Listing of {\tt Cakefile}}
+\listing{Cakefile}

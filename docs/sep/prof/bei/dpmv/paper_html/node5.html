@@ -1,0 +1,275 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Constant offset migration</TITLE>
+<META NAME="description" CONTENT="Constant offset migration">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">INTRODUCTION TO DIP</A>
+<B> Up:</B> <A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">PRESTACK MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html">Prestack migration ellipse</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00113000000000000000">
+Constant offset migration</A>
+</H2>
+<P>
+Considering <I>h</I> in equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html#eqn:dsryhtau">6</A>)
+to be a constant,
+enables us to write a subroutine for migrating constant-offset sections.
+Subroutine <TT>flathyp()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#_prog:flathyp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> is easily prepared
+from subroutine <TT>kirchfast()</TT> <A HREF="#_prog:kirchfast"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> by
+replacing its hyperbola equation with equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html#eqn:dsryhtau">6</A>).
+<A NAME="_prog:flathyp">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Flat topped hyperbolas and constant-offset section migration
+#
+subroutine flathyp(   adj, add, vel    , h, t0,dt,dx, modl,nt,nx, data)
+integer ix,iz,it,ib,  adj, add,                            nt,nx
+real    t, amp, z,b,            vel(nt), h, t0,dt,dx, modl(nt,nx),data(nt,nx)
+call adjnull(        adj, add,                        modl,nt*nx, data,nt*nx)
+do ib= -nx, nx {        b = dx * ib             # b = midpt separation y-y0
+    do iz= 2, nt {      z = t0 + dt * (iz-1)    # z = zero-offset time
+        t = .5 * ( sqrt( z**2 +((b-h)*2/vel(iz))**2) +
+                   sqrt( z**2 +((b+h)*2/vel(iz))**2)   )
+        it = 1.5 + (t - t0) / dt
+     if( it &gt; nt )                     break
+        amp = (z/t)/ sqrt(t)
+        do ix= max0(1, 1-ib),  min0(nx, nx-ib)
+                 if( adj == 0 )
+                        data(it,ix+ib)= data(it,ix+ib) + modl(iz,ix   ) * amp
+                 else
+                        modl(iz,ix   )= modl(iz,ix   ) + data(it,ix+ib) * amp
+        }
+    }
+return; end
+</PRE></FONT>
+<P>
+The amplitude in subroutine <TT>flathyp()</TT>
+should be improved when we have time to do so.
+Forward and backward responses to impulses
+of subroutine <TT>flathyp()</TT>
+are found in Figures&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#fig:Cos.1">4</A> and <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#fig:Cos.0">5</A>.
+<P><CENTER>
+<A NAME="fig:Cos.1">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/Cos.1.gif">Cos.1</A>
+<BR>
+Figure 4</STRONG> 
+	Migrating impulses on a constant-offset section
+	with subroutine <TT>flathyp()</TT>.
+	Notice that shallow impulses
+	(shallow compared to <I>h</I>)
+	appear ellipsoidal
+	while deep ones appear circular.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/Cos.1.gif" width=225 height=225 ALT = "Cos.1"></TD>
+</TABLE>
+ <A HREF="../Gif/Cos.1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Cos.1_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Cos.1_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Cos.1_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Cos.1_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:Cos.0">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/Cos.0.gif">Cos.0</A>
+<BR>
+Figure 5</STRONG> 
+	Forward modeling
+	from an earth impulse with subroutine <TT>flathyp()</TT>.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/Cos.0.gif" width=225 height=225 ALT = "Cos.0"></TD>
+</TABLE>
+ <A HREF="../Gif/Cos.0_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Cos.0_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Cos.0_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Cos.0_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Cos.0_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+It is not easy to show that equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html#eqn:dsryh">5</A>) can be
+cast in the standard mathematical form of an ellipse, namely, 
+a stretched circle.
+But the result is a simple one,
+and an important one for later analysis.
+Feel free to skip forward over the following verification
+of this ancient wisdom.
+To help reduce algebraic verbosity,
+define a new  <I>y</I> equal to the old one shifted by  <I>y<SUB>0</SUB></I>.
+Also make the definitions
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=4 ALIGN="CENTER" NOWRAP><A NAME="eqn:mymajor">&#160;</A><A NAME="eqn:mymajor">&#160;</A><A NAME="eqn:mymajor">&#160;</A><IMG WIDTH="250" HEIGHT="96" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img8.gif"
+ ALT="\begin{eqnarray}
+t\,v \ \ \ \ &=&\ \ \ \ 2\ A\
+\\ \alpha\ \ \ \ &=&\ \ \ \ z^2 \...
+ ...number
+\\ \alpha\ \ -\ \ \beta\ \ \ \ &=&\ \ \ \ 4\ y\ h \nonumber\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+With these definitions, (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html#eqn:dsryh">5</A>) becomes
+
+<P ALIGN="CENTER"><IMG WIDTH="176" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img9.gif"
+ ALT="\begin{displaymath}
+2\ A\ \eq \ \sqrt \alpha \ \ +\ \ \sqrt \beta \end{displaymath}"></P>
+Square to get a new equation with only one square root.
+
+<P ALIGN="CENTER"><IMG WIDTH="240" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+4\ A^2 \ \ -\ \ (\alpha\ +\ \beta) \ \eq \ 2\ \sqrt{ \alpha \beta }\end{displaymath}"></P>
+Square again to eliminate the square root.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="363" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img11.gif"
+ ALT="\begin{eqnarraystar}
+16\ A^4 \ \ -\ \ 8\ A^2 \, (\alpha\ +\ \beta) \ \ +\ \ (\al...
+ ... +\ \beta) \ \ +\ \ (\alpha\ -\ \beta)^2 \ \ \ \ &=&
+\ \ \ \ 0\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+Introduce definitions of  <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img12.gif"
+ ALT="$\alpha$"> and  <IMG WIDTH="9" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img13.gif"
+ ALT="$\beta$">.
+<P ALIGN="CENTER"><IMG WIDTH="423" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img14.gif"
+ ALT="\begin{displaymath}
+16\ A^4 \ \ -\ \ 8\ A^2 \ [\,2\,z^2 \ +\ 2\,y^2 \ +\ 2\,h^2 ] \ \ +\ \ 
+16\ y^2 \, h^2 \ \eq \ 0 \end{displaymath}"></P>
+Bring  <I>y</I> and  <I>z</I> to the right.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:torick">&#160;</A><A NAME="eqn:torick">&#160;</A><A NAME="eqn:torick">&#160;</A><IMG WIDTH="335" HEIGHT="100" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img15.gif"
+ ALT="\begin{eqnarray}
+A^4 \ \ -\ \ A^2 \, h^2 \ \ \ \ &=&\ \ \ \ \nonumber
+A^2 \, ( z...
+ ... \ \ \ \ &=&\ \ \ \ {z^2 \over 1 \ -\ {h^2 \over A^2}}\ \ +\ \ y^2\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Finally, recalling all earlier definitions and replacing <I>y</I> by <I>y</I>-<I>y<SUB>0</SUB></I>, we
+obtain the canonical form of an ellipse with semi-major axis <I>A</I> and 
+semi-minor axis <I>B</I>:
+<A NAME="eqn:canellipse">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:canellipse">&#160;</A><IMG WIDTH="204" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img16.gif"
+ ALT="\begin{displaymath}
+{(y\ -\ y_0)^2 \over A^2} \ +\ {z^2 \over B^2} \eq 1 \ \ \ ,\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+where
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="170" HEIGHT="63" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/img17.gif"
+ ALT="\begin{eqnarray}
+A &\eq& {v\ t \over 2} \\  B &\eq& \sqrt{A^2\ -\ h^2}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<P><P>
+Fixing <I>t</I>, equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html#eqn:canellipse">9</A>) is the equation for a circle with
+a stretched <I>z</I>-axis.
+The above algebra confirms that the
+``string and tack'' definition of an <B>ellipse</B>
+matches the ``stretched circle'' definition.
+An <B>ellipse</B> in earth model space corresponds
+to an impulse on a constant-offset section.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html">INTRODUCTION TO DIP</A>
+<B> Up:</B> <A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">PRESTACK MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node4.html">Prestack migration ellipse</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

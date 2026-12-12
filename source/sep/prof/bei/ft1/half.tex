@@ -1,0 +1,385 @@
+\section{THE HALF-ORDER DERIVATIVE WAVEFORM}
+
+
+First we will review the calculus of step functions
+and power functions and their Fourier transforms
+leading up to the half-order differential operator.
+With this background we can answer the question,
+what is the difference between a line
+and the sequence of short dashes that make up the line?
+Likewise, what is the difference between a plane
+and a dense array of tiny patches that make up the plane?
+Is each tiny patch the same as a point source?
+These questions will be answered from the viewpoint
+of wave propagation where it is conceptually and computationally
+convenient to make plane waves by superposing an array
+of spherical waves.
+We will find that a plane wave with an impulsive waveform
+can be made from a superposition of circles (or hyperbolas)
+or spheres (or hyperboloids of revolution)
+but that in three dimensions the hyperbolid carries
+not an impulsive waveform,
+but the time derivative $d/dt$,
+and in two dimensions the hyperbola carries the half-order derivative waveform.
+These waveforms are generally clear on synthetic data
+but on field data
+they are usually obscured by waveforms from other sources.
+
+\subsection{Fractional order operators}
+\par
+Causal integration
+is represented in the time domain
+by convolution with a step function.
+In the frequency domain this amounts to multiplication by $1/(-i\omega)$.
+(There is also delta function behavior at $\omega=0$
+which will be ignored since the principal application
+applies to the limit $\omega\rightarrow 0$.)
+Integrating twice amounts to convolution by a ramp function,
+$t\, {\rm step}(t)$, which in the Fourier domain is multiplication by
+$1/(-i\omega)^2$.
+Integrating a third time is convolution with
+$t^2\, {\rm step}(t)$ which in the Fourier domain is multiplication by
+$1/(-i\omega)^3$.
+In general
+\def\eq{\quad =\quad}
+\begin{equation}
+\EQNLABEL{iterint}
+t^{n-1}\ {\rm step}(t) \eq {\rm FT}\ \left( { 1 \over (-i\omega)^n} \right)
+\end{equation}
+Proof of the validity of equation~\EQN{iterint} for integer values of $n$
+is by repeated indefinite integration which also indicates
+the need of an $n!$ scaling factor.
+Proof of the validity of equation~\EQN{iterint} for fractional values of $n$
+would take us far afield mathematically.
+Fractional values of $n$, however,
+are exactly what we need to interpret Huygen's secondary wave sources in 2-D.
+The factorial function of $n$ in the scaling factor becomes a gamma function.
+The poles suggest that a more thorough mathematical study of convergence
+is warranted, but this is not the place for it.
+\par
+We will see that the principal artifact
+of the hyperbola-sum method of 2-D migration is the waveform
+represented by equation~\EQN{iterint} when $n=1/2$.
+For $n=1/2$, ignoring the scale factor,
+equation~\EQN{iterint} becomes
+\begin{equation}
+\EQNLABEL{halfint}
+{1\over \sqrt{t}} \ {\rm step}(t) \eq
+{\rm FT}\ \left( { 1 \over \sqrt{-i\omega}} \right)
+\end{equation}
+A waveform that should come out to be an impulse
+actually comes out to be equation~\EQN{halfint} because Kirchhoff
+migration needs a little more than summing or spreading on a hyperbola.
+To compensate for the erroneous filter response of equation~\EQN{halfint}
+we need its inverse filter.
+We need $\sqrt{-i\omega}$.
+To see what $\sqrt{-i\omega}$ is in the time domain,
+we first recall that
+\begin{equation}
+\EQNLABEL{derivative}
+{d \ \over dt} \eq
+{\rm FT}\ \left(  -i\omega \right)
+\end{equation}
+A product in the frequency domain corresponds
+to a convolution in the time domain.
+A time derivative is like convolution with a doublet $(1,-1)/\Delta t$.
+Thus, from
+equation~\EQN{halfint} and 
+equation~\EQN{derivative}
+we obtain
+\begin{equation}
+\EQNLABEL{huygens}
+{d \ \over dt} \ {1\over \sqrt{t}} \ {\rm step}(t) \eq
+{\rm FT}\ \left(  \sqrt{-i\omega} \,\right) 
+\end{equation}
+Thus, we will see the way to overcome
+the principal artifact of hyperbola summation
+is to apply the filter of equation~\EQN{huygens}.
+In chapter~\CHAP{dwnc}
+we will learn more exact methods of migration.
+There we will observe that an impulse in the earth
+creates not a hyperbola with an impulsive waveform
+but in two dimensions,
+a hyperbola with the waveform of
+equation~\EQN{huygens},
+and in three dimensions,
+a hyperbola of revolution (umbrella?)
+carrying a time-derivative waveform.
+
+
+\subsection{Hankel tail}
+\par
+The waveform in equation~\EQN{huygens} often arises in practice
+(as the 2-D Huygens wavelet).
+Because of the discontinuities on the left side of equation~\EQN{huygens},
+it is not easy to visualize.
+Thinking again of the time derivative
+as a convolution with the doublet $(1,-1)/\Delta t$,
+we imagine the 2-D Huygen's wavelet as a positive impulse followed
+by negative signal decaying as $-t^{-3/2}$.
+This decaying signal is sometimes called the ``\bx{Hankel tail}.''
+In the frequency domain
+$-i\omega= |\omega |e ^ {-i90^\circ}$
+has a 90 degree phase angle and 
+$\sqrt{-i\omega}= |\omega |^{1/2} e ^ {-i45^\circ}$
+has a \bx{45 degree phase angle}.
+
+\progdex{halfdifa}{half derivative}
+
+\par
+In practice, it is easiest to represent
+and to apply the 2-D Huygen's wavelet in the frequency domain.
+Subroutine \GPROG{halfdifa} is provided for that purpose.
+Instead of using $\sqrt{-i\omega}$ which
+has a discontinuity at the Nyquist frequency
+and a noncausal time function,
+I use the square root of a causal representation
+of a finite difference, i.e.~$\sqrt{1-Z}$,
+which is well behaved at the Nyquist frequency
+and has the advantage that the modeling operator is causal
+(vanishes when $t<t_0$).
+Fourier transform is done using subroutine \GPROG{ftu}.
+Passing an impulse function into subroutine {\tt halfdifa()}
+gives the response seen in Figure~\FIG{hankel}.
+\activesideplot{hankel}{width=2.0in}{hankel}{
+	Impulse response (delayed) of finite difference operator of half order.
+	Twice applying this filter is equivalent to once applying $(1,-1)$.
+	}
+
+
+\subsection{Huygen's secondary source}
+
+\par
+\bx{Huygen's secondary source} is the concept
+that a plane wave
+can be regarded as broken into many point sources.
+Each point makes a circular wave in $(x,z)$-space
+or equivalently a hyperbola in $(x,t)$-space.
+The hyperbolas shown in Figure~\FIG{hyplay}
+are all tangent to the horizontal line.
+Observe that the line density on the plot is great
+near the line but weaker away from it.
+We begin analysis from the assumption that
+each hyperbola carries a simple impulse function of time.
+We will add these hyperbolas together
+and discover that the sum is a plane wave,
+but the waveform is not an impulse function of time,
+but another function with a tail in the time domain and
+an $\omega^{-1/2}$ amplitude spectrum.
+From this we conclude that if the original waveform
+on the hyperbola
+had an $\omega^{1/2}$ amplitude spectrum
+(instead of being an impulse with a constant spectrum)
+then we would have an improved
+representation of the plane wave as a sum of points.
+The phase of this $\sqrt{\omega}$
+spectrum should be such that the final waveform is causal
+as it appears in Figure~\FIG{hankel},
+indicating the validity of representation
+of the numerical representation of $\sqrt{-i\omega}$
+found in subroutine \GPROG{halfdifa}.
+More theoretical details are found in IEI.
+
+\subsection{Huygen's secondary source in two dimensions}
+First we calculate the density of curves
+as a function of time.
+The density goes to infinity as the hyperbola separation
+$\Delta x $ tends to zero
+in Figure~\FIG{hyplay}.
+Then the hyperbolas sum to a plane wave
+which carries the waveform that we want to know.
+\activesideplot{hyplay}{width=2.0in}{hankel}{
+	Many hyperbolas tangent to a line.
+	}
+
+\par
+When a hyperbolic event carries a wavelet,
+the wavelet covers an area in the $(t,x)$-plane.
+Define this area as that between the two hyperbolas
+shown in Figure~\FIG{hyparea}.
+These two curves, $x_1(t)$ and $x_2(t)$ are
+\begin{eqnarray}
+t &=& v^{-1}\ \sqrt{z^2+x_1^2}		\\
+t &=& v^{-1}\ \sqrt{z^2+x_2^2} +\Delta t
+\end{eqnarray}
+
+\activesideplot{hyparea}{width=2.0in}{hankel}{
+	Detailed view of one of the many hyperbolas
+	in figure~\protect\FIG{hyplay}.
+	Two hyperbolas are separated by $\Delta t$.
+	An impulsive signal is defined as one that
+	is zero everywhere but between the two hyperbolas
+	where its amplitude is $1/\Delta t$.
+	}
+
+\par
+In the limit $\Delta t \rightarrow 0$,
+the waveform is an impulse function
+whose temporal spectrum is constant.
+In that limit, the many waveforms in Figure~\FIG{hyplay}
+superpose giving a great concentration at the apex.
+Since the many hyperbolas are identical with one another,
+the time dependence of their sum is (within a scale factor)
+the same time dependence of the shaded area of the single hyperbola
+in Figure~\FIG{hyparea}.
+
+\par
+The separation between the two curves, $\Delta x$ is
+\begin{equation}
+\Delta x \eq 
+x(t_1) - x(t_2) \eq
+   \sqrt{ t          ^2v^2-z^2}  \ -\ 
+   \sqrt{(t-\Delta t)^2v^2-z^2}
+\end{equation}
+The area in Figure~\FIG{hyparea} is a length, integrated over time.
+Between the two hyperbolas of separation $\Delta t$,
+we take a constant signal of strength $1/\Delta t$ which
+adds up to an amplitude at time $t$ of $A_{\rm hyp}(t)$.
+\begin{equation}
+A_{\rm hyp}(t) \eq
+{\Delta x \over \Delta t} \eq
+{d \over dt} \ \sqrt{t^2 v^2-z^2} 
+\eq
+{t v^2\over \sqrt{t^2 v^2-z^2} }
+\quad \quad {\rm for} ~ t>z/v
+\EQNLABEL{Shyp}
+\end{equation}
+To avoid much clutter that belongs in a mathematics book
+rather than in a seismology book,
+we concentrate our attention on the discontinuity itself.
+Mathematically, this amounts to ignoring all but the highest frequencies.
+Seismologically, we say that
+after a signal like equation~\EQN{Shyp} passes through the filters
+and gain control processes typical of data collection,
+the numerator $t$ does not warrant comment,
+but the power of $t$ at the pole itself is important.
+
+\par
+By making this high frequency approximation,
+we are setting aside some calculations
+that we should be able to do for a constant velocity medium
+but which would not apply to a medium with velocity as a function of depth.
+Divergence considerations, for example,
+suggest that the amplitude of each hyperbola should not be
+a constant, but should drop off proportional to $t^{-1/2}$.
+Another example is that of parabolas instead
+of hyperbolas, i.e.~$x(t)=\sqrt{t-t_0}$.
+(When velocity changes with depth, we no longer have hyperbolas,
+but the tops of the traveltime curve could be approximated by a parabola.)
+Then the amplitude is $A_{\rm par}(t)= 1/\sqrt{t-t_0}$.
+Notice that the divisor in equation~\EQN{Shyp} for the hyperbola
+$\sqrt{t^2 v^2-z^2}=\sqrt{tv-z}\sqrt{tv+z}$
+has the same half power discontinuity at $z=tv$ as the parabola.
+Thus the amplitude spectrum at high frequencies for either
+the parabola or the hyperbola will drop off as the inverse
+half power of frequency according to equation~\EQN{halfint}.
+To get a plane wave with the constant spectrum of an impulse
+instead of this inverse-square-root spectrum,
+we must use hyperbolas (or parabolas),
+not carrying an impulse function,
+but instead carrying a square-root spectrum
+(to cancel the {\it inverse}-square-root spectrum that arises
+from superposing the hyperbolas.)
+Equation~\EQN{huygens} gives us a causal waveform with the desired spectrum.
+Thus the decomposition of an impulsive 2-D plane
+wave into hyperbolas requires the hyperbolas to carry
+the ``half-order differential'' waveform given in equation~\EQN{huygens}.
+
+
+\subsection{Three dimensions}
+Interestingly,
+the Huygen's wavelet is different in \bx{three dimensions}
+than in two dimensions.
+In three dimensions, there is no Hankel tail.
+In three dimensions we have the definition
+$x^2+y^2=r^2$ and
+from $t^2v^2=x^2+y^2+z^2$ we find on a plane of constant $z$,
+that the equation for a circle expanding with time is
+$r=\sqrt{t^2v^2-z^2}$.
+Between time $t$ and $t+\Delta t$ is a ring with an area
+$2\pi r \Delta r$.
+Taking the signal amplitude in the ring to be $1/\Delta t$,
+analogous to equation~\EQN{Shyp} the amplitude at time $t$ is
+\begin{eqnarray}
+A(t) &=&  {\rm step}(t-z/v) \ 
+	2\pi r \ {\Delta r \over \Delta t }				\\
+A(t) &=&  {\rm step}(t-z/v)  \ 
+	2\pi \sqrt{t^2v^2-z^2}\ {d~\over dt}\ \sqrt{t^2v^2-z^2}		\\
+A(t) &=&  {\rm step}(t-z/v) \ 2\pi v^2 \ t 
+\EQNLABEL{tstep}
+\end{eqnarray}
+As before, in seismology
+we are interested in the high frequency behavior
+so the scaling $t$ in equation~\EQN{tstep}
+is not nearly so important as is the step function.
+By equation~\EQN{iterint}
+the step function causes the spectrum to decay as $\omega^{-1}$.
+Our original erroneous assumption
+that Huygen's hyperbola of revolution
+should carry a positive impulse
+leads to the contradiction
+that an impulsive plane wave
+decomposed into Huygen's sources and added together again
+does not preserve the constant spectrum
+of the original impulsive waveform.
+We can get the missing $\omega$ back into the spectrum
+by having the hyperbola of revolution carry
+a time-derivative filter instead of an impulse.
+Thus in three dimensions,
+a plane wave can be regarded, approximately,
+as the superposition of many hyperboloidal responses,
+each carrying a $d/dt$ waveform.
+
+\subsection{Amplitude versus offset on Huygen's wave}
+\sx{amplitude}
+\sx{AVO}
+The analysis above did not show that in two dimensions
+the hyperbolas should carry the scaling factor $x/t^{3/2}$
+and in three dimensions the scaling factor $x/t^2$.
+These scaling factors can be explained
+as combination of two parts.
+The first part of the scaling factor is
+a divergence correction due
+to expansion of the wavefront.
+The second part of the scaling factor is
+a cosine function $(\tau/t)$ called the obliquity function
+which is explained as the difference between a point source
+and a source like a short line or patch which has the
+ability to radiate preferentially along the direction
+of the maximum of the cosine.
+\par
+You might fear that analysis of weights and waveshapes
+would be a big chore in stratified media $v(z)$.
+Luckily it is all made easy by Fourier domain
+methods in chapters~\CHAP{ft1} and~\CHAP{dwnc}.
+
+
+\exer
+\item	If we input a one layer model $\delta(t-t_0)\,{\rm const}(x)$
+	to subroutine \GPROG{kirchslow},
+	we find an impulse function followed by a
+	${\rm step}(t-t_0)/\sqrt{t}$ waveform.
+	What data would result from
+	a 3-D version of {\tt kirchslow()}
+	on the model $\delta(t-t_0)\,{\rm const}(x,y)$?
+\item   At the bottom of a well (deep hole in the ground) is an explosion.
+	An air wave propagates up the well and when emerging at the surface
+	it becomes a spherical wave.
+	At the mouth of the well
+	$(x,y,z)=(0,0,0)$ an air wave time function $f(t)$ is observed.
+	The speed of sound in air is a constant 340 m/s.
+	\par
+	Write an equation
+	for the air wave
+	expanding spherically from the top of the well.
+	Assume wavelengths and observation distances are 
+	are large compared to the well diameter.
+	Be sure your equation carries the correct time-dependent waveform.
+\item
+	Given the signal ${\rm step}(t)/\sqrt{t}$
+	\begin{enumerate}
+	\item What is its {\it energy} spectrum?
+	\item Would you say the spectral color is red, white, or blue?
+	\end{enumerate}
+\exerend
+

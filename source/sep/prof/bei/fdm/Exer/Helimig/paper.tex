@@ -1,0 +1,213 @@
+\def\figdir{./Fig}
+\vspace{1.cm}
+
+\email{james@sep.stanford.edu}
+\title{Lab 7: 3-D finite-difference wavefield extrapolation} 
+\keywords{Due Wednesday 26 November 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf Your Name: Alf Ramsey}
+\end{center}
+
+\boxit{
+In this lab we move from 2-D into 3-D, with the aim of migrating 3-D
+seismic data using the parabolic wave-equation and implicit
+finite-difference methods in $(\omega,x,y,z)$-space.
+}
+ 
+\section{Introduction}
+
+The 15$^\circ$ one-way wave equation in three dimensions can be
+written as 
+\[ \frac{\partial}{\partial z} P =
+\frac{v}{-2i\omega}\left(\frac{\partial^2}{\partial x^2}+
+\frac{\partial^2}{\partial x^2}\right) P \]
+Converting the $z$ derivative to finite differences with an implicit
+scheme gives the equation
+\[ \frac{P_{z+1}-P_z}{\Delta z} = \frac{v}{-2i\omega} \nabla^2
+\left(\frac{P_{z+1}+P_z}{\Delta 2} \right) \]
+which can be rewritten as in terms of vectors and matrices as
+\[ \left(-i\alpha -\nabla^2 \right) {\bf p}_{z+1} = 
+\left(-i\alpha +\nabla^2 \right) {\bf p}_{z}. \]
+The right-hand-side of this equation is known. The challenge is to
+find the vector ${\bf p}_{z+1}$ by inverting the 
+matrix, $\left(-i\alpha -\nabla^2 \right)$.
+
+In two dimensions, this matrix is tridiagonal and so can be inverted
+relatively cheaply with an efficient recursive tridiagonal solver. In
+three dimensions the matrix has a blocked tridiagonal form that cannot
+be easily inverted, even for constant velocity.
+
+The helix transform \cite{Claerbout.sep.95.jon1} provides boundary
+conditions that turn the blocked 
+tridiagonal matrix in to a pentadiagonal matrix that can be efficiently
+inverted for the case where there are no lateral velocity variations.
+This lab follows closely the approach \longcite{Fomel.sep.95.sergey2}
+took to solve velocity continuation, an extension of migration
+\cite{Fomel.sep.92.159,Claerbout.sep.48.79}.
+
+The subroutine \GPROG{helimig} looks very similar to the 2D
+subroutine, {\tt kjartjac()}, in Section~10.4.6 of BEI. However,
+instead of calling a tridiagonal solver, it solves the 
+pentadiagonal matrix using Kolmogoroff cross-spectral factorization.
+In the case of constant lateral velocity, the helix converts the LHS
+into a simple convolution with a 1-D filter.  Kolmogoroff provides a
+way of decomposing the filter into a cascade of a causal and an
+anti-causal part, thus providing an $LU$ decomposition.
+
+The loop over frequency is done in the main program rather than the
+subroutine, so that only one frequency needs to be stored in memory at
+one time. 
+
+\section{Exercise}
+
+Start this exercise in the usual way by typing {\tt netscape
+paper\_html/index.html} in your {\tt hw7} directory.  
+
+Figure~\ref{fig:input3D} shows an impulse that I used as an input
+to test the 15$^\circ$ 3D migration code.  Clicking on the view button
+will bring up the data with {\tt Rickmovie}, which is a useful program
+for looking at movies. {\tt Rickmovie} can be driven by pull-down
+menus, but for further intructions click on the following button:
+\syscall{rickmovie.instructions}.  
+
+If you look at the input to the migration program you will see the
+spike has been smeared slighly into the shape of a butterfly.  This is
+because the 15$^\circ$ program only handles a limited range of dips,
+and I have applied a dip-filter to remove the energy that will be
+handled incorrectly.  
+\plot{input3D}{width=4in,height=4in}
+{3D impulse used to test helical migration code.}
+
+Figure~\ref{fig:mig3Dorig} shows the result of migrating this impulse
+\plot{mig3Dorig}{width=4in,height=4in}
+{Impulse response of 15$^\circ$ helical migration code.}
+
+Your task is to improve on the basic 15$^\circ$ 3D migration code that I
+have given you, by using what you learnt and applied last week with the
+2D {\tt wavemovie} program.  Once you have done are satisfied with the
+3D impulse response, you can try migrating a real field dataset.
+
+You will also be using the model shown in Figure~\ref{fig:input3D} to
+test your migration.
+Clicking on the {\em edit} button, will allow
+you to change the parameters of the dip-filtering to include higher
+dips, when you have edited the migration code to handle them
+correctly. Comment your code to explain what you have done, and
+briefly document your changes in this paper.
+
+Figure~\ref{fig:mig3Dimprov} shows the impulse response of your migration
+code. Click on the {\em edit} button to edit the {\tt helimig}
+subroutine, and then {\em burn} and re-{\em build} the
+Figure. 
+\plot{mig3Dimprov}{width=4in,height=4in}
+{Impulse response of your improved helical migration code.}
+
+You will find your answers to {\tt hw6} very useful.
+\longcite{Fomel.sep.95.sergey2} is a very useful reference for the
+whole lab. It provides a
+clear explanation of the 1/6 trick and how to construct an azimuthally
+isotropic $\nabla^2$ operator.  SEP 95 can be found on-line at 
+{\tt
+http://sepwww.stanford.edu/public/docs/sep95/toc\_html/index.html}.
+ 
+\begin{enumerate}
+\item Include a depth variable velocity function. The variable {\tt v}
+passed to {\tt helimig()} by the main program is actually a vector of
+length {\tt nz}. 
+\item Achieve accuracy at higher angles by including the 45$^\circ$
+terms.  
+\item Improve the accuracy of the finite-difference star at high
+wavenumbers with the $1/6$ trick.  i.e. Instead of approximating the
+second derivative operator, $-k^2$, by a digital filter, $D$, use an
+approximation of the form
+\begin{equation}
+  \label{eqn:ratio}
+  -k^2 \approx \frac{D_2(k)}{1 + \beta D_2 (k)}\;,
+\end{equation}
+where $\beta$ is an adjustable constant, somewhere between 6 and 12.
+
+\item Reduce the azimuthal anisotropy of the $\nabla^2$
+operator at high wavenumbers. This can be done by by replacing the
+conventional five point star with an alternative filter. Use a
+nine-point McClellan filter, for example, and extend the matrix
+inversion subroutine to handle the extra four diagonals.
+\begin{equation}
+\label{eqn:mc}
+F_9 = \begin{array}{|r|r|r|}
+\hline
+1/4 & 1/2 & 1/4 \\ \hline
+1/2 & -3 & 1/2 \\ \hline
+1/4 & 1/2 & 1/4  \\ \hline 
+\end{array}
+\end{equation} 
+
+\item {\bf Extra credit: application to field data}
+Figure~\ref{fig:unmigsalt} shows slices through
+an unmigrated zero-offset cube on the flanks of a salt-dome in the
+Gulf of Mexico. The main challenge is to correctly image steeply
+dipping reflection from the side of the salt.
+The original intention was to have everyone test your programs on
+this field dataset. However, to migrate a meaningful cube of real data
+took too long for a general class exercise so I chose not to include
+it. If you do decide to try it, please use {\tt santorin} and add new
+Figures showing your results to this paper. 
+\plot{unmigsalt}{width=4in,height=4in}
+{Zero-offset cube from the flanks of a salt-dome.}
+
+\section{Potential research projects}
+The helix transform has
+opened up 3D wavefield extrapolation to the potential of becoming a
+practical 3D zero-offset depth migration tool. However, there are a
+number of issues that need to be addressed before this is
+realized, and consequently there are many possible areas for further
+research with this in mind.  A few of these include:
+\begin{enumerate}
+\item Allow for lateral velocity variations in the
+thin-lens term, but not the diffraction term.  Although this is a
+relatively simple change in the subroutine, when you attempt this on
+the field data the main difficulty is handling the large data volumes
+efficiently. The 3-D velocity models are in depth. So you will need
+to modify the program to output the results in depth as well.
+\item To invert a full Toeplittz matrix using Levinson recursion takes
+approximately $N^2$ operations.  We are not dealing with a full
+matrix, and have reduced the cost of inversion to approximately
+$N^{1.5}$ operations.  Can we reduce it any further?
+\item Work out the adjoint of this migration, and code it so that it
+passes the dot-product test. Adjoints allow us to solve inverse
+problems by efficient iterative methods like conjugate gradients (see
+{\em Geophysical Exploration Mapping}, Jon Claerbout's Winter class).
+\item Sergey Fomel has applied the helix to solve the problem of
+zero-offset velocity continuation.  He suggests extensions of his work
+to deal with prestack data, and comparing finite-difference methods
+with FFT methods.
+\item Look at other, related applications of the helix. For example, 
+finite-difference common-azimuth migration, or anisotropic velocity
+continuation.
+\end{enumerate}
+\end{enumerate}
+
+\section{HAND IN}
+
+Once your figures are all in place, and you have 
+checked that they are all OK, then print out the pages with pictures 
+on them and hand them in. {\tt gmake read} will compile the latex, and
+bring up a dvi file for you to read. {\tt gmake paper.ps} will make a
+postscript version that you can print with {\tt lp paper.ps}.
+
+Alternatively you can use the buttons below:
+\syscall{read}
+\syscall{paper.ps}
+\syscall{print}
+
+\bibliographystyle{sep}
+\bibliography{SEP,MISC,EAEG,GEOTLE}
+
+\newpage
+\section{PROGRAMS}
+\gprogblock{helimig}{helimigimprov.rt}
+
+
+
+

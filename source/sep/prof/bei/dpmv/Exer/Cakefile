@@ -1,0 +1,277 @@
+#include <SEP.defs>
+#define SRCDIR	./Src
+#define	S	SRCDIR
+#define LIBS    SEPLIB SEPCLASSLIB FLIB2 SYSLIB
+
+
+
+#define PSFIGS1	near1.ps far1.ps cmp1.ps dmo-cmp1.ps dmo-mig1.ps psmig1.ps
+#define PSFIGS2	near2.ps far2.ps cmp2.ps 
+#define PSFIGS3	
+
+#define FIGURES  PSFIGS1 PSFIGS2  PSFIGS3
+
+
+default&:	figures
+		cake view
+
+
+figures&:       FIGURES
+
+view&:          FIGURES paper.dvi
+                texpr -s -v paper.dvi
+
+print&:         FIGURES paper.tex
+                texpr -s -2 paper.tex
+
+paper.dvi:      FIGURES paper.tex
+                texpr -s  -v -2 -d paper.tex
+
+
+
+
+$$$  FIGURES... $$$
+
+%.v:		%.H
+		Taplot < %.H | Ta2vplot title='%.H' out=%.v > /dev/null
+
+%.ps:		%.v
+		pstexpen %.v  %.ps
+
+
+$$$  SCREEN PLOTTING...  $$$
+
+Raster_%&:	%.H
+		Taplot < %.H | Ta2vplot | Tube
+
+Contour_%&:	%.H
+		Contour < %.H | Tube
+
+Wiggle_%&:	%.H
+		Wiggle < %.H transp=y yreverse=y | Tube
+
+Graph_%&:	%.H
+		Graph < %.H | Tube
+
+
+
+$$$   -----  MAKE DMO MODEL  -----   $$$
+
+model.H:	model.P  Model.x
+		Model.x par=model.P > junkM.H
+		Smooth <junkM.H rect1=2 rect2=3| Bandpass flo=10 fhi=30 >model.H
+		echo "label1='time (s)'" >> model.H
+		echo "label2='distance (km)'" >> model.H
+		echo "title='DMO Model'" >> model.H
+		Rm junkM.H
+
+
+
+
+$$$  -----   START CONSTANT VELOCITY EXAMPLE  -----   $$$
+
+
+$ Generate constant offset sections...
+coffs1.H:	model.H  coffs1.P Kirch2.x
+		Kirch2.x < model.H conj=0  par=coffs1.P  > coffs1.H
+
+$ Window 2 coffs to plot...
+near1.H:	coffs1.H
+		Window < coffs1.H f3=0 n3=1 > near1.H
+
+far1.H:		coffs1.H
+		Window < coffs1.H f3=20 n3=1 > far1.H
+
+
+$ Sort coffs to cmps...
+cmps1.H:	coffs1.H  Transp23.x
+		Transp23.x < coffs1.H  > cmps1.H
+
+$ Window 1 cmp to plot...
+cmp1.H:		cmps1.H
+		Window < cmps1.H f3=100 n3=1 > cmp1.H
+
+
+$ Create constant velocity trace...
+vel1.H:		Vmodel.x
+		Vmodel.x  n1=200 d1=0.008 o1=0 n2=1  v0=2 > vel1.H
+
+$ Perform NMO correction to cmps...
+nmo1.H:		cmps1.H  vel1.H Nmo.x
+		Nmo.x < cmps1.H  f_vel=vel1.H  > nmo1.H
+
+$ Sort back from cmps to coffs...
+nmo-coffs1.H:	nmo1.H  Transp23.x
+		Transp23.x < nmo1.H > nmo-coffs1.H
+
+$ Perform constant velocity DMO...
+dmo-coffs1.H:	nmo-coffs1.H  Dmo.x
+		Dmo.x < nmo-coffs1.H  vel=2  > dmo-coffs1.H
+
+$ Sort DMO'ed coffs to CMPS for stacking...
+dmo-cmps1.H:	dmo-coffs1.H  Transp23.x
+		Transp23.x < dmo-coffs1.H  > dmo-cmps1.H
+
+$ Window 1 DOM'ed cmp to plot...
+dmo-cmp1.H:	dmo-cmps1.H
+		Window < dmo-cmps1.H f3=100 n3=1 > dmo-cmp1.H
+
+$ Stack DMO'ed cmps...
+dmo-stack1.H:	dmo-cmps1.H  Stack0.x  
+		Stack0.x < dmo-cmps1.H > dmo-stack1.H
+
+$ Post-stack migrate DMO'ed stack section...
+dmo-mig1.H:	dmo-stack1.H  Kirch2.x
+		Kirch2.x < dmo-stack1.H conj=1 n3=1 h0=0 v0=2 > dmo-mig1.H
+
+$ Prestack migrate all original 24 coffs...
+psmig1.H:	coffs1.H  Kirch2.x
+		Kirch2.x < coffs1.H conj=1  par=coffs1.P  > psmig1.H
+
+$ Compare "NMO+DMO+STACK+MIG" to "PRESTACK MIG"
+compare1&:	dmo-mig1.v  psmig1.v
+		tube dmo-mig1.v  psmig1.v
+
+
+$ make some figures for the paper..
+
+figures1&:	PSFIGS1
+
+
+
+
+$$$   -----  END of CONSTANT VELOCITY EXAMPLE  -----  $$$
+
+
+
+
+
+$$$  -----   MAKE V(Z) DMO DATA  -----   $$$
+
+$ Generate v(z) constant offset sections...
+coffs2.H:	model.H  coffs2.P Kirch2.x
+		Kirch2.x < model.H conj=0  par=coffs2.P  > coffs2.H
+
+
+$ Window 2 coffs to plot...
+near2.H:	coffs2.H
+		Window < coffs2.H f3=0 n3=1 > near2.H
+
+far2.H:		coffs2.H
+		Window < coffs2.H f3=20 n3=1 > far2.H
+
+
+$ Sort v(z) coffs to cmps...
+cmps2.H:	coffs2.H  Transp23.x
+		Transp23.x < coffs2.H  > cmps2.H
+
+$ Window 1 cmp to plot...
+cmp2.H:		cmps2.H
+		Window < cmps2.H f3=100 n3=1 > cmp2.H
+
+
+
+
+
+$$$  -----   START LOGIC's V(Z) DMO PROCESSING FLOW  -----   $$$
+
+
+$ Create constant NMO velocity trace...
+
+
+$$  Fill in all the cake rules HERE!
+
+
+compare2&:	dmo-mig2.v  psmig2.v
+		tube dmo-mig2.v  psmig2.v
+
+
+$ make some figures for the paper..
+
+figures2&:	PSFIGS2
+
+
+
+$$$   -----  END of LOGIC's V(Z) DMO PROCESSING FLOW  -----  $$$
+
+
+
+
+
+$$$  -----   START MOULAH's V(Z) DMO PROCESSING FLOW  -----   $$$
+
+
+$ Create v(z) NMO velocity trace...
+
+
+$$  Fill in all the cake rules HERE!  $$
+
+
+nmo3.H:         cmps2.H  vel3.H Nmo.x
+                Nmo.x < cmps2.H  f_vel=vel3.H | Mute vmute=3 tramp=0.2 > nmo3.H
+
+
+
+compare3&:	dmo-mig3.v  psmig3.v
+		tube dmo-mig3.v  psmig3.v
+
+
+$ make some figures for the paper..
+
+figures3&:	PSFIGS3
+
+
+
+$$$   -----  END of MOULAH's V(Z) DMO PROCESSING FLOW  -----  $$$
+
+
+
+compare23&:	dmo-mig2.v dmo-mig3.v  psmig3.v
+		tube dmo-mig2.v dmo-mig3.v  psmig3.v
+
+
+
+$$$  -----  MAKE BINARY EXECUTABLES...  -----    $$$
+
+#define	EXECS	Dmo.x Kirch1.x Kirch2.x Model.x Nmo.x Stack0.x Transp23.x \
+		Vmodel.x
+
+binaries&:	EXECS
+
+
+Dmo.x:		Dmo.o  dmokirch.o
+		FC LDOPTS Dmo.o dmokirch.o LIBS  -o Dmo.x
+
+Kirch1.x:	Kirch1.o  kirch1.o
+		FC LDOPTS Kirch1.o kirch1.o LIBS  -o Kirch1.x
+
+Kirch2.x:	Kirch2.o  kirch2.o
+		FC LDOPTS Kirch2.o kirch2.o LIBS  -o Kirch2.x
+
+Model.x:	Model.o  
+		FC LDOPTS Model.o LIBS  -o Model.x
+
+Nmo.x:		Nmo.o  nmo.o
+		FC LDOPTS Nmo.o nmo.o LIBS  -o Nmo.x
+
+Stack0.x:	Stack0.o  
+		FC LDOPTS Stack0.o LIBS  -o Stack0.x
+
+Transp23.x:	Transp23.o  
+		FC LDOPTS Transp23.o LIBS  -o Transp23.x
+
+Vmodel.x:	Vmodel.o  
+		FC LDOPTS Vmodel.o LIBS  -o Vmodel.x
+
+
+
+
+
+
+clean&: 
+		-rm -f  *.x *.o *.aux *.dvi *.log core *junk* *.v *.ps
+
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE HISTORY FILE</TITLE>
+<META NAME="description" CONTENT="THE HISTORY FILE">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">MEMORY ALLOCATION</A>
+<B> Up:</B> <A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">THE DATA CUBE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00220000000000000000">
+THE HISTORY FILE</A>
+</H1>
+The 15 parameters above, and many more parameters
+defined by authors of cube-processing programs,
+are part of the ``<B>history file</B>&quot;
+(which is ASCI, so we can print it).
+A great many cube-processing programs are simple filters--i.e.,
+one cube goes in and one cube comes out--and
+that is the case I will describe in detail here.
+For other cases, such as where two go in and one comes out,
+or none go in and one comes out (synthetic data),
+or one goes in and none come out (plotting program),
+I refer you to the manual pages,
+particularly to subroutine names beginning with
+<TT>aux</TT> (as in ``auxiliary&quot;).
+<P><P>
+Let us dissect an example of a simple cube-processing program and its use.
+Suppose we have a seismogram in a data cube
+and we want only the first 500 points on it,
+i.e.,&nbsp;the first 500 points on the 1-axis.
+A utility cube filter named <TT>Window</TT> will do the job.
+Our command line looks like
+<P>	<TT>&lt; mygiven.H  Window  n1=500  &gt; myshort.H </TT>
+<P>
+On this command line,
+<TT>mygiven.H</TT>
+is the name of the history file
+of the data we are given, and 
+<TT>myshort.H</TT>
+is the history file we will create.
+The moment <TT>Window</TT>,
+or any other <TT>seplib</TT> program, begins,
+it copies
+<TT>mygiven.H</TT>
+to
+<TT>myshort.H</TT>;
+from then on, information can only be appended to
+<TT>myshort.H</TT>.
+When <TT>Window</TT> learns that we want the
+1-axis on our output cube to be 500,
+it does <TT>call putch('n1','i',500)</TT>,
+which appends <TT>n1=500</TT> to
+<TT>myshort.H</TT>.
+But before this, some other things happen.
+First, <TT>seplib</TT>'s internals will get our log-in name,
+the date, the name of the computer we are using,
+and <TT>Window</TT>'s name (which is <TT>Window</TT>),
+and append these to <TT>myshort.H</TT>.
+The internals will scan
+<TT>mygiven.H</TT>
+for <TT>in=somewhere</TT> to find the input data cube itself,
+and will then figure out where we want to keep the output cube.
+<TT>Seplib</TT> will guess that someone named professor
+wants to keep his data cube
+at some place like
+<TT>/scr/professor/_Window.H@</TT>.
+You should read the manual page for
+<TT>datapath</TT>
+to see how you can set up the default location for your datasets.
+The reason <TT>datapath</TT> exists
+is to facilitate isolating data from text,
+which is usually helpful for archiving.
+<P><P>
+When a cube-processing filter wonders what the value is
+of <TT>n1</TT>
+for the cube coming in, it makes a subroutine call like
+<TT>call hetch(&quot;n1&quot;,&quot;i&quot;,n1)</TT>.
+The value returned for <TT>n1</TT> will be the <EM>last</EM> value of <TT>n1</TT>
+found on the history file.
+<TT>Window</TT> also needs to find a different <TT>n1</TT>,
+the one we put on the command line.
+For this it will invoke something like
+<TT>call getch(&quot;n1&quot;,&quot;i&quot;,n1out)</TT>.
+Then, so the next user will know how big the output cube is, it will
+<TT>call putch(&quot;n1&quot;,&quot;i&quot;,n1out)</TT>.
+For more details, see the manual pages.
+<P><P>
+If we want to take input parameters from a file
+instead of from the command line,
+we type something like
+<TT>&lt;in.H Window par=myparfile.p &gt; out.H</TT>.
+The <TT>.p</TT> is my naming convention
+and is wholly optional, as is the <TT>.H</TT>
+notation for a history file.
+<P><P>
+<TT>Sepcube</TT> programs are self-documenting.
+When you type the name of the program
+with no input cube and no command-line arguments,
+you should see the self-documentation
+(which comes from the initial comment lines in the program).
+<P><P>
+<B>SEP</B> software supports ``pipelining.''
+For example, we can slice a plane out of a data cube,
+make a contour plot, and display the plot,
+all with the command line
+<P><TT>
+&lt;in.H Window n3=1 | Contour | Tube
+</TT>
+<P>
+where, as in UNIX pipes, the ``<TT>|</TT>''
+denotes the passage of information
+from one program to the next.
+Pipelining is a convenience for the user because it saves
+defining a location for necessary intermediate files.
+The history files do flow down UNIX pipes.
+You may not have noticed that some location had to be assigned
+to the data at the intermediate stages,
+and when you typed the pipeline above, you were spared that clutter.
+To write <TT>seplib</TT> programs that allow pipelining,
+you need to read the manual page on <TT>hclose()</TT>
+to keep the history file from intermingling with the data cube itself.
+<P><P>
+A sample history file follows:
+this was an old one, so I removed a few anachronisms manually.
+<P><SMALL>
+<PRE>
+# Texaco Subduction Trench: read from tape by Bill Harlan
+n1=1900 n2=2274
+o1=2.4 it0=600 d1=.004 d2=50.  in=/d5/alaska
+
+Window:   bill   Wed Apr 13 14:27:57 1983
+		input() :    in =&quot;/d5/alaska&quot;
+		output() : sets next in=&quot;/q2/data/Dalw&quot;
+		Input: 	float	Fortran (1900,2274,1)
+		Output:	float	Fortran (512,128,1)
+	 n1=512 n2=128 n3=1
+
+Swab:   root@mazama   Mon Feb 17 03:23:08 1986
+#	input history file /r3/q2/data/Halw
+		input() :    in =&quot;/q2/data/Dalw&quot;
+		output() : sets next in=&quot;/q2/data/Dalw_002870_Rcp&quot;
+		#ibs=8192 #obs=8192
+
+Rcp: paul Mon Feb 17 03:23:15 PST 1986
+	Copying from mazama:/r3/q2/data/Halw
+	to hanauma:/q2/data/Halw
+	in=&quot;/q2/data/Dalw&quot;
+
+Cp:   jon@hanauma   Wed Apr  3 23:18:13 1991
+		input() :    in =&quot;/q2/data/Dalw&quot;
+		output() : sets next in=&quot;/scr/jon/_junk.H@&quot;
+</PRE>
+</SMALL>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node5.html">MEMORY ALLOCATION</A>
+<B> Up:</B> <A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node3.html">THE DATA CUBE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

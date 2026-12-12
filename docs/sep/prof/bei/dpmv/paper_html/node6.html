@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTRODUCTION TO DIP</TITLE>
+<META NAME="description" CONTENT="INTRODUCTION TO DIP">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html">The response of two</A>
+<B> Up:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html">Constant offset migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+INTRODUCTION TO DIP</A>
+</H1>
+We can consider a data space to be a superposition of points
+and then analyze the point response,
+or we can consider data space
+or model space to be a superposition of planes
+and then do an analysis of planes.
+Analysis of points is often easier than planes,
+but planes, particularly local planes,
+are more like observational data and earth models.
+<P><P>
+The simplest environment for reflection data
+is a single horizontal reflection interface,
+which is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:simple">6</A>.
+<P><CENTER>
+<A NAME="fig:simple">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/simple.gif" height=187 ALT = "simple"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/simple.gif">simple</A>
+<BR>
+Figure 6</STRONG> 
+	Simplest earth model.
+<P>
+<BR>
+ <A HREF="../Gif/simple_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+As expected, the zero-offset section mimics the earth model.
+The common-midpoint gather is a hyperbola
+whose asymptotes are straight lines
+with slopes of the inverse of the velocity  <I>v<SUB>1</SUB></I>.
+The most basic data processing is called
+<EM>
+<B>common-depth-point stack</B>
+</EM>
+or <B>CDP stack</B>.
+In it, all the traces on the common-midpoint (CMP) gather
+are time shifted into alignment
+and then added together.
+The result mimics a zero-offset trace.
+The collection of all such traces is called the
+<EM>
+CDP-stacked section.
+</EM>
+In practice the CDP-stacked section is often interpreted and migrated
+as though it were a zero-offset section.
+In this chapter we will learn to avoid this popular,
+oversimplified assumption.
+<P><P>
+The next simplest environment is to have a planar reflector
+that is oriented vertically rather than horizontally.
+This might not seem typical,
+but the essential feature (that the rays run horizontally)
+really is common in practice
+(see for example Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html#fig:shell">9</A>.)
+Also, the effect of dip, while generally complicated,
+becomes particularly simple in the extreme case.
+If you wish to avoid thinking of 
+wave propagation along the air-earth interface
+you can take the reflector to be inclined a slight angle from the vertical,
+as in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:vertlay">7</A>.
+<P><CENTER>
+<A NAME="fig:vertlay">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/vertlay.gif" height=187 ALT = "vertlay"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/Gif/vertlay.gif">vertlay</A>
+<BR>
+Figure 7</STRONG> 
+	Near-vertical reflector, a gather, and a section.
+<P>
+<BR>
+ <A HREF="../Gif/vertlay_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:vertlay">7</A> shows that the travel time
+does not change as the offset changes.
+It may seem paradoxical that the travel time does not increase as
+the shot and geophone get further apart.
+The key to the paradox is that midpoint is held constant, not shotpoint.
+As offset increases,
+the shot gets further from the reflector
+while the geophone gets closer.
+Time lost on one path is gained on the other.
+<P><P>
+A planar reflector may have any dip between horizontal and vertical.
+Then the common-midpoint gather lies between
+the common-midpoint gather of Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:simple">6</A>
+and that of Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:vertlay">7</A>.
+The zero-offset section in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node6.html#fig:vertlay">7</A> is a straight line,
+which turns out to be the asymptote of a family of hyperbolas.
+The slope of the asymptote is the inverse of the velocity  <I>v<SUB>1</SUB></I>.
+<P><P>
+It is interesting to notice that at small dips,
+information about the earth velocity is essentially carried
+on the offset axis whereas at large dips,
+the velocity information is essentially on the midpoint axis.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html#SECTION00121000000000000000">
+The response of two points</A>
+<LI><A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node8.html#SECTION00122000000000000000">
+The dipping bed</A>
+<LI><A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node9.html#SECTION00123000000000000000">
+Randomly dipping layers</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node7.html">The response of two</A>
+<B> Up:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node1.html">Dip and offset together</A>
+<B> Previous:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dpmv/paper_html/node5.html">Constant offset migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

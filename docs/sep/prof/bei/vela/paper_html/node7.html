@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>COMMON-MIDPOINT STACKING</TITLE>
+<META NAME="description" CONTENT="COMMON-MIDPOINT STACKING">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">Crossing traveltime curves</A>
+<B> Up:</B> <A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">THE NORMAL MOVEOUT MAPPING</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+COMMON-MIDPOINT STACKING</A>
+</H1>
+Typically, many receivers record every shot, and there are many shots
+over the reflectors of interest.
+It is common practice to define 
+the midpoint <I>y</I> =(<I>x</I><SUB><I>s</I></SUB>+<I>x</I><SUB><I>g</I></SUB>)/2 and then to sort the
+seismic traces into ``<B>common-midpoint</B> gathers''.
+After sorting,
+each trace on a common-midpoint gather can be transformed by NMO
+into an equivalent zero-offset trace
+and the traces in the gather can all be added together.
+This is often called ``common-depth-point (<B>CDP</B>) stacking'' 
+or, more correctly, ``<B>common-midpoint stack</B>ing''.
+<P><P>
+The adjoint to this operation is to begin from
+a model that is identical to the zero-offset trace
+and spray this trace to all offsets.
+There is no ``official'' definition
+of which operator of an operator pair is the operator itself
+and which is the adjoint.
+On the one hand, I like to think of the modeling operation itself
+as <EM>the</EM> operator.
+On the other hand,
+the industry machinery keeps churning away at many processes
+that have well-known names,
+so people often think of one of them as <EM>the</EM> operator.
+Industrial data-processing operators are typically
+<B>adjoint</B>s
+to modeling operators.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html#fig:stack">2</A> illustrates the operator pair, consisting
+of spraying out a zero-offset trace (the model) to all offsets
+and the adjoint of the spraying,
+which is <B>stack</B>ing.
+The moveout and stack operations are in subroutine <TT>stack0()</TT>.
+<A NAME="_prog:stack0">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine stack0( adj, add, slow,     t0,dt, x0,dx, nt,nx, stack, gather)
+integer ix,        adj, add,                         nt,nx
+real     x,                  slow(nt), t0,dt, x0,dx,   stack(nt), gather(nt,nx)
+call adjnull(      adj, add,                           stack,nt,  gather,nt*nx)
+do ix= 1, nx {
+        x = x0 + dx * (ix-1)
+        call nmo0( adj, 1, slow, x, t0,dt, nt, stack, gather(1,ix))
+        }
+return; end
+</PRE></FONT>
+ Let <IMG WIDTH="12" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img30.gif"
+ ALT="$\bold S'$"> denote NMO, and let the stack be
+defined by invoking <TT>stack0()</TT> with the <TT>adj=1</TT> argument.
+Then <IMG WIDTH="8" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img31.gif"
+ ALT="$\bold S$"> is the modeling operation
+defined by invoking <TT>stack0()</TT> with the <TT>adj=0</TT> argument.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html#fig:stack">2</A> illustrates both.<P><CENTER>
+<A NAME="fig:stack">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/stack.gif">stack</A>
+<BR>
+Figure 2</STRONG> 
+	Top is a model trace <IMG WIDTH="13" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img23.gif"
+ ALT="$\bold m$">.	Center shows the spraying to synthetic traces, <IMG WIDTH="25" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img32.gif"
+ ALT="$\bold S' \bold m$">.	Bottom is the stack of the synthetic data, <IMG WIDTH="34" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img33.gif"
+ ALT="${\bf S S' m}$">.<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/stack.gif" width=225 ALT = "stack"></TD>
+</TABLE>
+ <A HREF="../Gif/stack_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/stack_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/stack_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/stack_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/stack_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Notice the roughness on the waveforms caused by
+different numbers of points landing in one place.
+Notice also the increase of <B>AVO</B>
+(<B>amplitude</B> versus <B>offset</B>)
+as the waveform gets compressed into a smaller space.
+Finally, notice that the stack is a little rough,
+but the energy is all in the desired time window.
+<P><P>
+We notice a contradiction of aspirations.
+On the one hand,
+an operator has smooth outputs if it
+``loops over output space''
+and finds its input where ever it may.
+On the other hand,
+it is nice to have modeling and processing
+be exact adjoints of each other.
+Unfortunately,
+we cannot have both.
+If you loop over the output space of an operator,
+then the adjoint operator has a loop over input space
+and a consequent roughness of its output.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html#SECTION00131000000000000000">
+Crossing traveltime curves</A>
+<LI><A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node9.html#SECTION00132000000000000000">
+Ideal weighting functions for stacking</A>
+<LI><A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node10.html#SECTION00133000000000000000">
+Gulf of Mexico stack and AGC</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node8.html">Crossing traveltime curves</A>
+<B> Up:</B> <A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">THE NORMAL MOVEOUT MAPPING</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,55 @@
+
+
+
+#***	Scales vscans using max value over specified time window.  ***
+
+
+	subroutine vscale(vscan1,nt,nv, dt,twind, vscan2)
+
+	integer	nt,nv
+	real	vscan1(nt,nv), vscan2(nt,nv)
+	integer	iv,it, iw, iw1,iw2,iwin, ismax
+	real	dt,twind, eps, fmax, s
+	temporary	real	vscan(nt,nv), smax(nt)
+
+	# open(6,file='vscale.log',form='formatted',status='unknown')
+	# write(6,*) 'dt = ', dt
+	# write(6,*) 'twind = ', twind
+
+	iwin= 0.5*twind/dt+1.5
+	# write(6,*) 'iwin = ', iwin
+	eps= 1.0e-12
+
+	do iv=1,nv { do it=1,nt {
+	  vscan2(it,iv)= 0.
+	  vscan(it,iv)= abs(vscan1(it,iv))
+	}}
+
+	do it=1,nt { 
+	  s= 0.
+	  do iv=1,nv {
+	    s= max(s,vscan(it,iv))
+	  }
+	  smax(it)= s
+	}
+
+
+	do it=1,nt {
+
+	  iw1= it-iwin
+	  iw2= it+iwin
+	  iw1= max(1, min(iw1,nt))
+	  iw2= max(1, min(iw2,nt))
+
+	  s= 0. 
+	  do iw=iw1,iw2 { s= max(smax(iw), s) }
+
+	  fmax= 1./(s + eps)
+
+	  do iv=1,nv { vscan2(it,iv)= fmax*vscan1(it,iv) }
+
+	}
+	
+
+	close(6)	
+	return;	end

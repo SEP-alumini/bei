@@ -1,0 +1,78 @@
+$#define USRLIBS SEPCLASSLIB
+#define LIBS SEPLIBF SEPLIB SEPCLASSLIB FLIB2 SYSLIB USRLIBS
+#include <SEP.defs>
+#define RASTER Byte pclip=100 | Ta2vplot title=" "
+#define FIGLIST check-ball spike airwave1 airwave2 dipfltrd
+
+default& : preview
+
+allps&:  [[ sub -i X X.ps FIGLIST ]]
+
+restore_piecut&:
+	cp piecut.rs.orig piecut.rs
+
+preview& :
+	cake allps
+	texpr -s -2 -v paper.tex
+
+
+print&:
+	cake allps
+	texpr -s -2 paper.tex
+
+%.ps&: %.v
+	pstexpen %.v %.ps
+
+show-%&: %.v
+	TUBE -geometry 600x380 %.v
+
+check-ball.v&:
+	cp check-ball.v.orig check-ball.v
+
+spike.v&: spike.p
+	Spike n1=64 n2=64 par=spike.p > junk.H
+	Smooth < junk.H par=spike.p > junk1.H
+	Smooth < junk1.H par=spike.p > spike.H
+	Rtoc < spike.H > junk.H
+	Ft3d < junk.H  center1=1 center2=1 sign1=1 sign2=-1 | Real > spike.F
+	< spike.H RASTER > /dev/null out=junk.v
+	< spike.F RASTER > /dev/null out=junk1.v
+	vp_SideBySideAniso junk.v junk1.v > spike.v
+
+airwave%.v&: airwave%.p airwave.x
+        airwave.x par=airwave%.p  > junk.H
+	< junk.H Real > tx.H
+	Rtoc < tx.H > junk.H
+        < junk.H Ft3d center1=1 center2=1 sign1=1 sign2=-1 | Cabs > fk.H
+        <tx.H RASTER  > junk.H out=tx.v
+        <fk.H RASTER  > junk.H out=fk.v
+        vp_SideBySideAniso tx.v fk.v > airwave%.v
+
+dipfltrd.v&: piecut.p piecut.x
+        Window < /q2/csp/Hm2 n2=64 > csg.H
+        Pad < csg.H n1out=512. > junk.H
+        Rtoc < junk.H > junk1.H
+	piecut.x < junk1.H par=piecut.p > junk2.H
+	Window < junk2.H n1=500 > junk3.H
+	Real < junk3.H > fltrd.H
+        Ft3d < junk2.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > sptrm.H
+        <csg.H   Byte | Ta2vplot title=" " > /dev/null out=tx-csg.v
+        <fltrd.H Byte | Ta2vplot title=" " > /dev/null out=fltrd.v
+        <sptrm.H Byte | Ta2vplot title=" " > /dev/null out=sptrm.v
+        vp_SideBySideAniso tx-csg.v fltrd.v sptrm.v > dipfltrd.v
+
+
+airwave.x&: airwave.o
+        FC LDOPTS airwave.o  LIBS -o airwave.x
+
+
+piecut.x&: piecut.o
+        FC LDOPTS piecut.o LIBS -o piecut.x
+
+
+clean&:
+        -/bin/rm  core  *.trace *.o *.x *.v *.ps a.out *.H *.F *.A *log *aux *dvi 
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

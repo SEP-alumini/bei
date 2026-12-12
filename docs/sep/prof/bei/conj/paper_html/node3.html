@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Adjoint derivative</TITLE>
+<META NAME="description" CONTENT="Adjoint derivative">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">Zero padding is the</A>
+<B> Up:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Adjoint derivative</A>
+</H2>
+Given a sampled signal,
+its time <B>derivative</B> can be estimated
+by convolution with the filter <IMG WIDTH="68" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img13.gif"
+ ALT="$(1,-1)/\Delta t$">,expressed as the matrix-multiply below:
+<A NAME="eqn:ruff1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:ruff1">&#160;</A><IMG WIDTH="407" HEIGHT="125"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img14.gif"
+ ALT="\begin{displaymath}
+\left[ \begin{array}
+{c}
+ y_1 \\  y_2 \\  y_3 \\  y_4 \\  y_...
+ ..._1 \\  x_2 \\  x_3 \\  x_4 \\  x_5 \\  x_6
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+Technically the output should be <TT>n-1</TT> points long,
+but I appended a zero row,
+a small loss of logical purity,
+so that the size of the output vector will match that of the input.
+This is a convenience for plotting
+and for simplifying the assembly of other operators building on this one.
+<P><P>
+The <B>filter impulse response</B> is seen in any column
+in the middle of the matrix, namely (1,-1). 
+In the transposed matrix,
+the filter-impulse response
+is time-reversed to (-1,1).
+So, mathematically,
+we can say that the adjoint of the time derivative operation
+is the negative time derivative.
+This corresponds also to the fact that
+the complex conjugate of <IMG WIDTH="26" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img15.gif"
+ ALT="$-i\omega$"> is <IMG WIDTH="14" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img16.gif"
+ ALT="$i\omega$">.We can also speak of the adjoint of the boundary conditions:
+we might say that the adjoint of ``no boundary condition''
+is a ``specified value'' boundary condition.
+<P><P>
+A complicated way to think about the adjoint of equation
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html#eqn:ruff1">3</A>) is to note that it is the negative of the derivative
+and that something must be done about the ends.
+A simpler way to think about it
+is to apply the idea that the adjoint of a sum of <I>N</I> terms
+is a collection of <I>N</I> assignments.
+This is done in subroutine <TT>igrad1()</TT>,
+which implements equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node3.html#eqn:ruff1">3</A>)
+and its adjoint.
+<A NAME="_prog:igrad1">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine igrad1( adj, add,  xx,n,  yy   )
+integer i,         adj, add,     n
+real                          xx(n), yy(n)
+call adjnull(      adj, add,  xx,n,  yy,n )
+do i= 1, n-1 {
+        if( adj == 0 )
+                yy(i) = yy(i) + xx(i+1) - xx(i)
+        else {
+                xx(i+1) = xx(i+1) + yy(i)
+                xx(i  ) = xx(i  ) - yy(i)
+                }
+        }
+return; end
+</PRE></FONT>
+<P><P>
+<P>
+Notice that the do loop in the code
+covers all the outputs for the operator itself,
+and that in the adjoint operation it gathers all the inputs.
+This is natural because in switching from operator
+to adjoint, the outputs switch to inputs.
+<P><P>
+As you look at the code,
+think about matrix elements being +1 or -1 and
+think about the forward operator
+``pulling'' a sum into <TT>yy(i)</TT>, and
+think about the adjoint operator
+``pushing'' or ``spraying'' the impulse <TT>yy(i)</TT> back into <TT>xx()</TT>.
+<P><P>
+You might notice that you can simplify the program
+by merging the ``erase output'' activity with the calculation itself.
+We will not do this optimization however because in many applications
+we do not want to include the ``erase output'' activity.
+This often happens when we build complicated operators from simpler ones.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node4.html">Zero padding is the</A>
+<B> Up:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,179 @@
+
+
+
+%%	David E. Lumley
+%%	SEP -- 4/14/93
+
+
+\noIdocMenu
+\parindent=0pt
+\def\figdir{.}
+
+
+\title{LAB 3:  Normal Moveout Velocity}
+\author{ Due: Wednesday, April 21, 1993}
+
+
+
+\mhead{NAME:  Norma L.  Moveout }
+
+
+\mhead{ASSIGNMENT}
+
+Chapter {\bf 3} of Jon's book {\em Basic Earth Imaging\/} (BEI)
+discusses the concept of {\bf normal moveout (NMO) velocity}.  
+It is closely related to the ``rms velocity'' and so-called 
+``stacking velocity''.
+The basic notion is that, in a horizontally layered earth, 
+reflection traveltimes from the flat layers approximately satisfy
+a hyperbolic moveout trajectory:
+
+$$	t^2 \; \approx \;  \tau^2 + \frac{4h^2}{V^2(\tau)} \;, $$
+
+where $t$ is the two-way hyperbolic reflection traveltime, $\tau$ is the two-way
+vertical traveltime to the reflector, $h$ is half of the source/receiver 
+offset, and $V$ is the NMO velocity.
+
+In this assignment, you are given a CMP gather to which you must apply 
+an NMO correction.  You will draw various NMO velocity curves $V(\tau)$ 
+until you find one which best flattens the hyperbolic reflection events, 
+and optimizes the stacked trace.  As a challenge, I have given you 
+an NMO-corrected gather and stacked trace which was obtained by using 
+an automatic NMO velocity estimation technique.  With a little 
+experience, a human should have no trouble beating a mere computer program!
+Your job is to find an NMO velocity which flattens the reflections and 
+enhances the stacked trace {\em as good or better\/} than the 
+automatic ``answer'' provided for you.
+
+
+\mhead{EXERCISE}
+
+You will need to be logged onto a workstation to do this exercise.
+Log onto one of the workstations in the terminal room.
+If you log onto the SUN, type {\tt ow} after login to start
+the window system (The windows will be started automatically on the Dec and
+the HP).
+Select the {\bf OAS} window (you can
+type {\tt F1} several times until you get the right window).
+After you are done with the exercise, click the middle button of the
+mouse (in the background) and select the {\tt END SESSION} option.
+In your login directory you should find a directory named
+{\tt hw3}.  Move into it with the command
+{\tt cd hw3}.
+Type the command {\tt cake} followed by a return.
+Many commands should appear and eventually you should be
+looking at a copy of this document.
+If you do not see this document on your screen, find a TA.
+To turn pages forward,
+move the pointer onto the page and hit {\tt return} or type {\tt n}.
+To turn pages backward,
+type the delete key or the backspace key or type {\tt b}.
+To exit, type {\tt q} and click the mouse on all the quit buttons.
+
+
+
+{\bf 1.}
+Begin the exercise by editing this document file and entering your name.
+Click on the following button with the middle mouse key
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex}
+and edit the {\tt tex} file. 
+In order to see the results of your editing you
+will have to quit the document and type {\tt cake} again.
+Hopefully the document will rebuild again with your changes.
+If you really mess things up and the document does not rebuild, restore
+the original exercise (including text and velocity files!) by typing 
+{\tt cake restore} at the Unix command line.  If you only want to restore
+the text file, type {\tt cp paper.tex.orig  paper.tex}.  If you only want
+to restore the original starting NMO velocity file, type {\tt cp 
+vel.dat.orig vel.dat}.  Type {\tt cake clean} to clean old figures and
+binary executables.
+
+
+
+
+{\bf 2.}
+To start the assignment, press the {\tt NMO} button here: 
+\syscall{{\bf start NMO}}{cake NMO}.
+
+An {\tt xtpanel} should pop up after some programs are compiled.  Be patient, 
+it should only take 1--2 minutes.  The xtpanel window displays a velocity
+graph with NMO velocity $V$ increasing from 1 km/s to 3 km/s along the 
+$x$-axis, and two-way traveltime $t$ along the $y$-axis.  Read the directions 
+in the xtpanel and {\bf draw} an NMO velocity curve.  To see a better plot
+of your NMO velocity curve (with labeled axes), click the {\bf Plot velocity}
+button in the xtpanel window.  (You may have to wait a few seconds).  
+To see the NMO corrected gather using your hand drawn NMO velocity curve, 
+click the {\bf Plot NMO + Stack} xtpanel button.  The panel on the left is 
+your hand-drawn NMO velocity curve.  The gather on the right is the NMO 
+corrected CMP gather.  At the far right of your CMP gather is the stacked 
+trace, obtained by simply summing together all traces within the CMP gather.
+
+Repeat the process as many times as necessary until you find an NMO velocity
+curve which flattens the reflection events and produces a good stacked trace.
+If you get tired and {\tt EXIT} the xtpanel program, your most recent NMO
+velocity curve is always saved and can be loaded into the xtpanel window
+by pressing the {\bf Load velocity} xtpanel button. 
+
+You can see the ``answer'' that the automatic velocity estimation program 
+found by clicking the {\bf Plot Answer} xtpanel button.    To exit the xtpanel
+window, click the {\bf EXIT} xtpanel button.
+
+
+{\bf 3.}
+Register your comments about this lab.  
+Edit the file by clicking the {\bf Comments} button 
+\syscall{{\bf edit Comments}}{xterm -e vi paper.tex}, and search for
+the COMMENTS section.
+Did you find the lab too easy?  Too hard?  Did you learn anything from it?
+If so, what?  What was the hardest part about flattening the events?  
+How does your final result compare in detail to our automatic answer?
+Can you suggest any future improvements or changes?  
+
+
+
+\mhead{COMMENTS}
+
+\begin{itemize}  \em
+
+	\item Here is my first point...
+
+	\item Here is my second point...
+
+
+
+
+\end{itemize}
+
+
+
+
+
+
+{\bf 4.}
+Once you have found a satisfactory NMO velocity curve, you can {\bf view}
+this document with your new figures by exiting {\tt xtex} (this document)
+and typing {\tt cake view}.  If you like it, then type {\tt cake print}.
+The paper will be printed on the 
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figures and comments to 
+complete your assignment.
+
+
+
+\vspace{0.5in}
+
+
+\activeplot{vel-nmo}{width=6in}{.}{Your NMO velocity curve (left), and 
+	your NMO-corrected CMP gather (right).  The lone far right trace 
+	is the stacked trace you will try to enhance.}
+
+\activeplot{nmo-answer}{width=6in}{.}{Your NMO-corrected CMP gather (left), 
+	and our automatic NMO-corrected CMP gather (right). The far right 
+	trace in each gather is the stacked trace.  Hopefully 
+	yours looks better!}
+
+
+
+
+
+

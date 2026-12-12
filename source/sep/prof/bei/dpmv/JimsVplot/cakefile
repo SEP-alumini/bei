@@ -1,0 +1,31 @@
+#define USRLIBS VPLOTLIB
+#include <SEP.defs>
+#define FIGLIST conflict clayer slayer ellipse1 ellipse2 ellipse3
+
+default& : tube
+
+FIGDIR/conflict.v  FIGDIR/conflict.v3: conflict.p conflict.x
+	conflict.x par=conflict.p animate=0 nh=3 out=FIGDIR/conflict.v  > junk
+	conflict.x par=conflict.p animate=1 nh=9 out=FIGDIR/conflict.v3 > junk
+
+FIGDIR/clayer.v: clayer.p laygeo.x
+	laygeo.x par=clayer.p out=FIGDIR/clayer.v > junk
+
+FIGDIR/slayer.v: slayer.p laygeo.x
+	laygeo.x par=slayer.p out=FIGDIR/slayer.v > junk
+
+FIGDIR/ellipse1.v FIGDIR/ellipse1.v3: ellipse1.p ellipse.x
+	ellipse.x par=ellipse1.p           out=FIGDIR/ellipse1.v  > junk
+	ellipse.x par=ellipse1.p animate=1 out=FIGDIR/ellipse1.v3 > junk
+
+FIGDIR/ellipse2.v: ellipse2.p ellipse.x
+	ellipse.x par=ellipse2.p out=FIGDIR/ellipse2.v > junk
+
+FIGDIR/ellipse3.v: ellipse3.p ellipse.x
+	ellipse.x par=ellipse3.p out=FIGDIR/ellipse3.v > junk
+
+clean&: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

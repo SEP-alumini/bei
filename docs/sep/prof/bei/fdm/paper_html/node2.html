@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE PARABOLIC EQUATION</TITLE>
+<META NAME="description" CONTENT="THE PARABOLIC EQUATION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Up:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+THE PARABOLIC EQUATION</A>
+</H1>
+<P>
+Here we derive the most basic migration equation
+via the dispersion relation,
+equation&nbsp;(<A HREF="#dwnc_eqn:wavedisp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+Recall this equation basically says <IMG WIDTH="123" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img2.gif"
+ ALT="$\cos\theta=\sqrt{1-\sin^2\theta}$">.<A NAME="eqn:gapdisper">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:gapdisper">&#160;</A><IMG WIDTH="189" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img3.gif"
+ ALT="\begin{displaymath}
+k_z \eq 
+{ \omega \over v} \
+\sqrt{
+ 1 \ \ -\ \ {v^2k_x^2 \over \omega^2 } \ 
+ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+The dispersion relation above is the foundation
+for downward continuing wavefields by Fourier
+methods in chapter&nbsp;<A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Recall that nature extrapolates forward in time from <I>t</I>=0
+whereas a geophysicist extrapolates information
+in depth from <I>z</I>=0.
+We get ideas for our task,
+and then we hope to show that our ideas are
+consistent with nature.
+Suppose we substitute <IMG WIDTH="66" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img4.gif"
+ ALT="$ik_z=\partial/\partial z$">into equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapdisper">1</A>), multiply by <I>P</I>,
+and interpret velocity as depth variable.
+<A NAME="eqn:gapphase">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:gapphase">&#160;</A><IMG WIDTH="252" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img5.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z } \eq 
+{ i \, \omega \over v(z)} \
+\sqrt{
+ 1 \ \ -\ \ {v(z)^2\, k_x^2 \over \omega^2 } \ 
+ }
+\ P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Since the above steps are unorthodox,
+we need to enquire about their validity.
+Suppose that equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>) were valid.
+Then we could restrict it to constant velocity
+and take a trial solution <IMG WIDTH="117" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img6.gif"
+ ALT="$P=P_0\exp(-ik_z z)$"> and we
+would immediately have equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapdisper">1</A>).
+Why do we believe the introduction of <I>v</I>(<I>z</I>) in
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>) has any validity?
+We can think about the phase shift migration method
+in chapter&nbsp;<A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+It handled <I>v</I>(<I>z</I>) by having the earth velocity
+being a staircase function of depth.
+Inside a layer we had the solution to
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>).
+To cross a layer boundary,
+we simply asserted that the wavefield at the bottom
+of one layer would be the same as the wavefield
+at the top of the next
+which is also the solution to
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>).
+(Let <IMG WIDTH="51" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img7.gif"
+ ALT="$\Delta z \rightarrow 0$">be the transition from one layer to the next.
+Then <IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img8.gif"
+ ALT="$\Delta P=0$"> since <IMG WIDTH="41" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img9.gif"
+ ALT="$\partial P/\partial z$"> is finite.)
+Although equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>) is consistent
+with chapter&nbsp;<A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+it is an approximation of limited validity.
+It assumes there is no reflection at a layer boundary.
+Reflection would change part of a downgoing wave
+to an upcoming wave and the wave that continued downward
+would have reduced amplitude because of lost energy.
+Thus, by our strong desire to downward continue wavefields
+(extrapolate in <I>z</I>)
+whereas nature extrapolates in <I>t</I>,
+we have chosen to ignore
+reflection and transmission coefficients.
+Perhaps we can recover them,
+but now we have bigger fish to fry.
+We want to be able to handle <I>v</I>(<I>x</I>,<I>z</I>),
+<P><B>lateral velocity variation</B>.
+This requires us to get rid of the square root
+in equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapphase">2</A>).
+Make a power series for it and drop higher terms.
+<A NAME="eqn:gaptaylor">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:gaptaylor">&#160;</A><IMG WIDTH="310" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z } \eq 
+{ i \, \omega \over v(z)...
+ ...{v(z)^2\,k_x^2 \over 2\, \omega^2 } \ 
+\right) \ P
+\ + \ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+The first dropped term is <IMG WIDTH="32" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img11.gif"
+ ALT="$\sin^4\theta$">where <IMG WIDTH="7" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img12.gif"
+ ALT="$\theta$"> is the dip angle of a wavefront.
+The dropped terms
+increase slowly with angle,
+but they do increase,
+and dropping them will limit the range of angles
+that we can handle with this equation.
+This is a bitter price to pay
+for the benefit of handling <I>v</I>(<I>x</I>,<I>z</I>),
+and we really will return to patch it up
+(unlike the transmission coefficient problem).
+There are many minus signs cropping up,
+so I give you another equation to straighten them out.
+<A NAME="eqn:gapdrop">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:gapdrop">&#160;</A><IMG WIDTH="248" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img13.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z } \eq 
+\left(
+{ i \, \omega \ov...
+ ... -\ \ {v(z)\,k_x^2 \over - \, i \, \omega \, 2 } \ 
+\right) \ P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+Now we are prepared to leap to our final result,
+an equation for downward continuing
+waves in the presence of depth and
+<B>lateral velocity variation</B>
+<P><I>v</I>(<I>x</I>,<I>z</I>).
+Substitute <IMG WIDTH="65" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img14.gif"
+ ALT="$\partial_{xx}=-k_x^2$">into equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapdrop">4</A>)
+and revise interpretation of <I>P</I>
+from <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img15.gif"
+ ALT="$P(\omega,k_x,z)$">to   <IMG WIDTH="57" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img16.gif"
+ ALT="$P(\omega, x,z)$">.<P><P>
+<BR>
+<BR>
+<BR>
+<P>
+<TABLE BORDER>
+<TD>
+<P><A NAME="eqn:gapprog">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:gapprog">&#160;</A><IMG WIDTH="271" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img17.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z } \eq 
+{ i \, \omega \over v(x,...
+ ...er - \, i \, \omega \, 2 } \ 
+{\partial^2 P \over \partial x^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+<P></TD>
+</TABLE>
+</P>
+<P>
+As with <I>v</I>(<I>z</I>),
+there is a loss of lateral transmission
+and reflection coefficients.
+We plan to forget this minor problem.
+It is the price of being a data handler
+instead of a modeler.
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#eqn:gapprog">5</A>)
+is the basis for our first program and examples.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Up:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

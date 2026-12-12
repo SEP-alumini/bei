@@ -1,0 +1,81 @@
+#define USRLIBS SEPCLASSLIB
+#include <SEP.defs>
+#define FIGDIR .
+#define FIGLIST migmodel answer1 velgulf Gulfmig answer2
+
+default&:	read
+
+restore_all&:
+	cp Kapp.rs.orig Kapp.rs
+	cp Vel.rs.orig Vel.rs
+	cp kirchfast.rt.orig kirchfast.rt
+	cp paper.tex.orig paper.tex
+
+FIGDIR/%.ps:	FIGDIR/%.v
+	pstexpen FIGDIR/%.v FIGDIR/%.ps
+
+#define VEL Vel.o
+Vel.x:	VEL
+	FLINK(VEL,Vel.x)
+	
+#define KAPP Kapp.o  kirchfast.o
+Kapp.x:	KAPP
+	FLINK(KAPP,Kapp.x)
+	
+point.H: 	Cakefile 
+	Spike n1=64 n2=64 n3=1 d1=0.02 d2=20.0 label1='sec' label2='meters' k1=15,16,17,31,32,33,47,48,49 k2=32,32,32,32,32,32,32,32,32 k3=1 mag=1,2,1,1,2,1,1,2,1 nsp=9 > point.H
+
+velmodel.H:	Vel.x point.H
+	Vel.x vwater=1500. alpha=0. twater=0. < point.H > velmodel.H
+
+FIGDIR/migmodel.v FIGDIR/happy.v FIGDIR/sad.v:	point.H Kapp.x velmodel.H
+	Kapp.x conj=1 < point.H vel=velmodel.H > Mig.H
+	Wiggle title="Migration impulse response" transp=y yreverse=y < Mig.H out=FIGDIR/happy.v > /dev/null
+	Kapp.x  conj=0 < point.H vel=velmodel.H > Model.H
+	Wiggle title="Diffraction modeling impulse response" transp=y yreverse=y < Model.H out=FIGDIR/sad.v > /dev/null
+	Window f3=8 n3=1 < Mig.H > Mig45.H
+	Window f3=8 n3=1 < Model.H > Model45.H
+	Wiggle pclip=98 title="Migration" transp=y yreverse=y <Mig45.H out=FIGDIR/Mig45.v > /dev/null
+	Wiggle pclip=98 title="Diffraction" transp=y yreverse=y <Model45.H out=FIGDIR/Model45.v > /dev/null
+	vp_SideBySideAniso FIGDIR/Mig45.v FIGDIR/Model45.v > FIGDIR/migmodel.v
+	rm vrms.h
+
+
+velpar&:            velpar.xtp  Vel.x
+		xtpanel -file velpar.xtp
+
+gulflowb.H:	Cakefile
+	Window f2=199 n2=400 n1=512 < Gulfnear.HH > jk.H
+	Bandpass flo=10. fhi=50. < jk.H > gulflowb.H
+	-Rm jk.H
+
+velgulf.H:	gulflowb.H Vel.x velpar.P
+	Vel.x par=velpar.P < gulflowb.H > velgulf.H
+
+FIGDIR/velgulf.v:	velgulf.H
+	Graph plotfat=6 titlefat=8 labelfat=6 labelsz=10 titlesz=14 transp=y yreverse=y label1="time (s)" label2="velocity (m/s)" title="Velocity function" < velgulf.H out=FIGDIR/velgulf.v > /dev/null
+
+FIGDIR/Gulfmig.v:	Gulfmig.H FIGDIR/Gulfmig.v3 select.P
+	Window par=select.P n3=1 < Gulfmig.H > jk.H
+	Taplot tpow=0.5 < jk.H | Ta2vplot label1="time (s)" label2="x (m)" title=" " out=FIGDIR/Gulfmig.v > /dev/null
+
+FIGDIR/Gulfmig.v3:	Gulfmig.H
+	Taplot tpow=0.5 gainpanel=every < Gulfmig.H | Ta2vplot label1="time (s)" label2="x (m)" title=" " out=FIGDIR/Gulfmig.v3 > /dev/null
+
+Gulfmig.H:	gulflowb.H Kapp.x velgulf.H
+	Kapp.x conj=1 istart=5 iend=85 iangle=10 < gulflowb.H vel=velgulf.H > Gulfmig.H
+	rm vrms.h
+
+
+Plot_velpar&: velgulf.H
+	Graph plotfat=6 titlefat=8 labelfat=6 labelsz=10 titlesz=14 transp=y yreverse=y label1="time (s)" label2="velocity (m/s)" title="Velocity function" < velgulf.H out=jk.v > /dev/null
+	tube jk.v -geometry 400x800 stretchy=y
+	-rm jk.v
+	
+clean&:	jclean texclean
+	-rm *.v3 *.v *.ps.save vrms.h
+
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,21 @@
+# Polynomial division and its adjoint.
+#      Designed for gapped filters (helical 2-D, 3-D, etc).
+#      Assumes the filter is causal with an implicit "1." at the onset.
+#
+subroutine chelidiv( adjoint, aa,na, lag,     xx,n123,  yy   )
+integer iy, ix, ia, adjoint,    na, lag(na),    n123
+complex                       aa(na),         xx(n123), yy(n123)
+temporary complex bb(na)
+do ia=1,na
+	bb(ia) = - aa(ia)
+if( adjoint == 0) {
+	do ia=1,n123
+		yy(ia) = xx(ia)
+	call chelicon( adjoint, bb, na, lag, yy,n123,yy)
+	}
+else {
+	do ia=1,n123
+		xx(ia) = yy(ia)
+	call chelicon( adjoint, bb, na, lag, xx,n123,xx)
+	}
+return; end

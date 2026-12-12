@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Frames changing with time</TITLE>
+<META NAME="description" CONTENT="Frames changing with time">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html298"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">Internals of the film-loop</A>
+<B> Up:</B> <A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html">Earth surface boundary condition</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Frames changing with time</A>
+</H2>
+<P><P>
+For a film loop to make sense to a viewer,
+the subject of the <B>movie</B> must be periodic,
+and organized so that the last frame leads naturally into the first.
+In the <B>movie</B> created by <TT>wavemovie()</TT>
+there is a parameter
+<TT>lambda</TT>
+that controls the basic repetition rate of wave pulses fired
+onto the screen from the top.
+When a wavelet travels one-quarter of the way down the frame,
+another is sent in.
+This is defined by the line
+
+<P ALIGN="CENTER"><IMG WIDTH="295" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img110.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt lambda = nz * dz / 4 } \eq {N_z \, \Delta z \over 4 }\end{displaymath}"></P>
+<P><P>
+Take any point in (<I>x</I>,<I>z</I>)-space.
+The signal there will be a superposition of sinusoids
+of various frequencies, <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img111.gif"
+ ALT="$\omega_j$">.We can choose what frequencies
+we will use in the calculation
+and what amplitudes and phases we will attach to the initial conditions
+at those frequencies.
+Here we will simply take uniformly spaced sinusoids of unit amplitude
+and no phase.
+The <TT>nw</TT>  frequencies are
+<IMG WIDTH="58" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img112.gif"
+ ALT="$\omega_j = \Delta \omega$">,<IMG WIDTH="33" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img113.gif"
+ ALT="$2\,\Delta \omega$">,...,
+<TT>nw</TT><IMG WIDTH="22" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img114.gif"
+ ALT="$\,\Delta \omega$">.The lowest frequency  <TT>dw</TT> = <IMG WIDTH="22" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img115.gif"
+ ALT="$\Delta \omega$">must be inversely proportional to the wavelength
+<TT>lambda</TT> <IMG WIDTH="23" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img116.gif"
+ ALT="$= \lambda$">
+<P ALIGN="CENTER"><IMG WIDTH="285" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img117.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt dw = v * pi2 / lambda =} \quad \quad
+{ 2 \, \pi \, v \over \lambda }\end{displaymath}"></P>
+<P><P>
+Finally, the time duration of the film loop must
+equal the period of the lowest-frequency sinusoid
+
+<P ALIGN="CENTER"><IMG WIDTH="114" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img118.gif"
+ ALT="\begin{displaymath}
+N_t \, \Delta t \ \ \ = \ \ \ { 2 \, \pi \over \Delta \omega }\end{displaymath}"></P>
+This latter equation defines the time interval on the line
+
+<P ALIGN="CENTER"><IMG WIDTH="200" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img119.gif"
+ ALT="\begin{displaymath}
+\hbox{\tt dt = pi2 / ( nt * dw )}\end{displaymath}"></P>
+If you use more frequencies,
+you might like the result better
+because the wave pulses will be shorter,
+and the number of wavelengths between the pulses will increase.
+Thus the quiet zones between the pulses will get quieter.
+The frequency components can be weighted differently--but
+this becomes a digression into simple Fourier analysis.
+<A NAME="_prog:wavemovie">&#160;</A> <FONT COLOR="#800080"><PRE>
+# from par:  integer n3:nt=12, n2:nx=48, n1:nz=96,  nw=2, nlam=4
+# from par:  real dx=2, dz=1, v=1
+#
+subroutine wavemovie( nt, nx, nz, nw, nlam, dx,dz,v, p, cd, q)
+integer it,nt,ix,nx,iz,nz,iw,nw, nlam
+real dx,dz,v, phase,pi2,z0,x0,dt,dw,lambda,w,wov,x, p(nz,nx,nt)
+complex aa,a,b,c,cshift, cd(nx),q(nx)
+lambda=nz*dz/nlam;  pi2=2.*3.141592; dw=v*pi2/lambda;  dt=pi2/(nt*dw)
+x0 = nx*dx/3; z0 = nz*dz/3
+call null( p, nz*nx*nt)
+do iw = 1,nw {                                  # superimpose nw frequencies
+        w =  iw*dw;   wov = w/v                 # frequency / velocity
+        do ix = 1,nx {                          # initial conditions for a
+                x = ix*dx-x0;                   # collapsing spherical wave
+                phase = -wov*sqrt( z0**2+x**2)
+                q(ix) = cexp( cmplx( 0.,phase))
+                }
+        aa = (0.,1.)*dz/(4.*dx**2*wov)          # tridiagonal matrix coefficients
+        a = -aa;      b = 1.+2.*aa;      c = -aa
+        do iz = 1,nz {                          # extrapolation in depth
+                do ix = 2,nx-1                  # diffraction term
+                        cd(ix) = aa*q(ix+1) + (1.-2.*aa)*q(ix) + aa*q(ix-1)
+                cd(1) = 0.;      cd(nx) = 0.
+                call ctris( nx,-a,a,b,c,-c,cd,q)
+                        # Solves complex tridiagonal equations
+                cshift = cexp( cmplx( 0.,wov*dz))
+                do ix = 1,nx                    # shifting term
+                        q(ix) = q(ix) * cshift
+                do it=1,nt {                    # evolution in time
+                        cshift = cexp( cmplx( 0.,-w*it*dt))
+                        do ix = 1,nx
+                                p(iz,ix,it) = p(iz,ix,it) + q(ix)*cshift
+                        }
+                }
+        }
+return;         end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html298"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html">Internals of the film-loop</A>
+<B> Up:</B> <A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html">Earth surface boundary condition</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

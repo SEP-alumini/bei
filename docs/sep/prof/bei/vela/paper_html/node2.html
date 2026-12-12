@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTERPOLATION AS A MATRIX</TITLE>
+<META NAME="description" CONTENT="INTERPOLATION AS A MATRIX">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html">Looping over input space</A>
+<B> Up:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+INTERPOLATION AS A MATRIX</A>
+</H1>
+Here we see how general principles of linear operators
+are exemplified by linear interpolation.
+Because the subject matter is so simple and intuitive,
+it is ideal to exemplify abstract mathematical concepts
+that apply to all linear operators.
+<P><P>
+Let an integer <I>k</I> range along a survey line,
+and let data values <I>x</I><SUB><I>k</I></SUB> be packed into a vector <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$">.(Each data point <I>x</I><SUB><I>k</I></SUB> could also be a seismogram.)
+Next we resample the data more densely,
+say from 4 to 6 points.
+For illustration, I follow a crude
+<B>nearest-neighbor interpolation</B>
+<P>
+scheme by sprinkling ones along the diagonal of a rectangular matrix
+that is
+<A NAME="eqn:interp1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:interp1">&#160;</A><IMG WIDTH="87" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img2.gif"
+ ALT="\begin{displaymath}
+\bold y \eq \bold B \, \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+where
+<A NAME="eqn:interp2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:interp2">&#160;</A><IMG WIDTH="290" HEIGHT="125"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img3.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ y_1 \\  
+ y_2 \\  y_3 \\  y_4 \\...
+ ...{array}
+{c}
+ x_1 \\  
+ x_2 \\  x_3 \\  x_4
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+The interpolated data is simply
+<IMG WIDTH="149" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img4.gif"
+ ALT="$\bold y = (x_1, x_2,x_2,x_3, x_4,x_4)$">.The matrix multiplication&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html#eqn:interp2">2</A>)
+would not be done in practice.
+Instead there would be a loop running over the space of the
+outputs <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img5.gif"
+ ALT="$\bold y$"> that picked up values from the input.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html#SECTION00111000000000000000">
+Looping over input space</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html#SECTION00112000000000000000">
+Looping over output space</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html#SECTION00113000000000000000">
+Formal inversion</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node3.html">Looping over input space</A>
+<B> Up:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

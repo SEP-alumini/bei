@@ -1,0 +1,26 @@
+# Polynomial multiplication and its adjoint.
+#      Designed for gapped filters (helical 2-D, 3-D, etc).
+#      Requires the filter be causal with an implicit "1." at the onset.
+#
+subroutine chelicon( adjoint, aa,na, lag,     xx,n123,  yy   )
+integer  iy, ix, ia, adjoint,    na, lag(na),    n123
+complex                       aa(na),         xx(n123), yy(n123)
+do ia = 1, na
+        if( lag(ia) <= 0 ) call erexit('Filter is non causal')
+if( adjoint == 0)
+        do iy = 1, n123 {
+                        yy(iy) = xx(iy)
+                do ia = 1, na {                        ix = iy - lag(ia)
+                                                   if( ix < 1 ) break
+                        yy(iy) = yy(iy) + aa(ia) * xx( ix)
+                        }
+                }
+else
+        do ix = n123, 1, -1  {
+                        xx(ix) = yy(ix)
+                do ia = 1, na {                        iy = ix + lag(ia)
+                                                   if( iy > n123 ) break
+                        xx(ix) = xx(ix) + conjg(aa(ia)) * yy( iy)
+                        }
+                }
+return; end

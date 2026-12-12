@@ -1,0 +1,57 @@
+ 
+ 
+# NMO stacking velocity transform 
+ 
+
+subroutine vmovie(cmp,nt,nx, t0,dt, x0,dx, vnmo,iv, nv, cmp2, vscan1)
+
+integer		nt,nx,nv,iv
+real		t0,dt, x0,dx, vnmo 
+real		cmp(nt,nx), cmp2(nt,nx), vscan1(nt,nv)
+integer 	it,ix,iz,it1,it2,it3,nz
+real		eps,x,z,z2,s,t,df,xmin,sx,sx2,wx,wz
+real		a1,a2,a3,amp1,amp2
+temporary	real	xx(nx),zz(nt),zz2(nt)
+temporary	real	wxx(nx)
+
+eps= 1.0e-12
+df= 1./dt
+nz= nt
+
+do ix=1,nx { do it=1,nt { cmp2(it,ix)= 0. } }
+do ix=1,nx { xx(ix)= abs( x0 + (ix-1)*dx ) }
+do it=1,nt { zz(it)= t0 + (it-1)*dt }
+do it=1,nt { zz2(it)= zz(it)*zz(it) }
+
+s= 1./vnmo
+
+xmin= min(abs(x0), abs(x0+(nx-1)*dx) )
+do ix=1,nx { wxx(ix)= 1. }
+# do ix=1,nx { wxx(ix)= sqrt( xx(ix)/(xmin+eps) ) }
+
+
+# NMO the gather at constant velocity = vnmo, and stack! ...
+
+do ix=1,nx {  
+  x= xx(ix); 	sx= s*x; 	sx2= sx*sx;	wx= wxx(ix);
+
+  do iz=1,nz {  
+    z= zz(iz)
+    z2= zz2(iz)
+    t= sqrt( z2 + sx2)
+    it2= (t-t0)*df + 1.5
+    if( it2 .lt. 2 ) goto 10 
+    if( it2 .gt. (nt-1) ) goto 10 
+    it1= it2-1;	it3= it2+1;
+    a1= cmp(it1,ix);	a2= 2*cmp(it2,ix);	a3= cmp(it3,ix);
+    wz= z/(t+dt)
+    amp1= wx*wz*0.33*( a1 + a2 + a3 )
+    cmp2(iz,ix)= amp1 + cmp2(iz,ix)
+    vscan1(iz,iv)= amp1 + vscan1(iz,iv)
+10  continue 
+  }
+}
+
+
+close(21)
+return; end

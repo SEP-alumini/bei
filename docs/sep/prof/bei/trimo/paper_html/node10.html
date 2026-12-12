@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ANTIALIASED OPERATIONS ON A CMP GATHER</TITLE>
+<META NAME="description" CONTENT="ANTIALIASED OPERATIONS ON A CMP GATHER">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html">Iterative velocity transform</A>
+<B> Up:</B> <A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<B> Previous:</B> <A NAME="tex2html113"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node9.html">Orthogonality of crossing plane</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+ANTIALIASED OPERATIONS ON A CMP GATHER</A>
+</H1>
+<P>
+A common-midpoint gather holding data with only one velocity
+should stack OK without need for antialiasing.
+It is nice when antialiasing is not required
+because then high temporal frequencies need not be filtered away
+simply to avoid aliased spatial frequencies.
+When several velocities are simultaneously present
+on a CDP gather, we will find crossing waves.
+These waves will be curved,
+but aliasing concepts drawn from plane waves are still applicable.
+We designed the antialiasing of migration by expecting hyperbola
+flanks to be orthogonal to horizontal beds or dipping beds
+of some chosen dip.
+With a CDP gather we chose not a dip, but a slowness <I>s<SUB>0</SUB></I>.
+The slope of a wave of slowness <I>s</I> on a CDP gather is <I>xs<SUP>2</SUP></I>/<I>t</I>.
+The greater the contrast in dips, the more need for antialiasing.
+The slope of a wave with slowness <I>s<SUB>0</SUB></I> is <I>xs<SUB>0</SUB></I><SUP>2</SUP>/<I>t</I>.
+The difference between this slope and that of another wave is
+<I>xs<SUP>2</SUP></I>/<I>t</I> - <I>xs<SUB>0</SUB></I><SUP>2</SUP>/<I>t</I>
+or
+(<I>s<SUP>2</SUP></I>-<I>s<SUB>0</SUB></I><SUP>2</SUP>)<I>x</I>/<I>t</I>
+which in the program is the <TT>slope</TT> for
+the purpose of antialiasing.
+The choice of <I>s<SUB>0</SUB></I> has yet to be determined according to the application.
+For illustration, I prepared a figure with three velocities,
+a very slow surface wave, a water wave, and a fast sediment wave.
+I chose <I>s<SUB>0</SUB></I> to match the water wave.
+In practice <I>s<SUB>0</SUB></I> might be the earth's slowness
+as a function of traveltime depth.
+<P><P><CENTER>
+<A NAME="fig:aacdp">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/aacdp.gif">aacdp</A>
+<BR>
+Figure 16</STRONG> 
+	The air wave and fast wave are broadened increasingly with offset,
+	but the water wave does not.
+	This broadening enables crossing events
+	to maintain their orthogonality.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/aacdp.gif" width=225 ALT = "aacdp"></TD>
+</TABLE>
+ <A HREF="../Gif/aacdp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/aacdp_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/aacdp_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/aacdp_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/aacdp_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html#SECTION00131000000000000000">
+Iterative velocity transform</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node11.html">Iterative velocity transform</A>
+<B> Up:</B> <A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<B> Previous:</B> <A NAME="tex2html113"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node9.html">Orthogonality of crossing plane</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

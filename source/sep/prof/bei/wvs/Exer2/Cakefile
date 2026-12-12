@@ -1,0 +1,184 @@
+#define SRCDIR ./
+#define S	SRCDIR
+#include <SEP.defs>
+#define LIBS	SEPLIB SEPCLASSLIB FLIB2 SYSLIB
+
+#define	CLASSDATA	/r5/jon/bei-old/classdata
+
+#define	T	title
+#define	L1	label1
+#define	L2	label2
+#define	NULL	/dev/null
+
+#define TARG1	-geometry 400x800  stretchy=y want_text=n   
+
+
+
+
+
+
+default&:	figures
+		cake view
+
+
+restore&:	vel.dat.orig  paper.tex.orig
+		cp -p vel.dat.orig vel.dat
+		cp -p paper.tex.orig  paper.tex
+		cake clean
+
+
+
+
+#define	PSFIGS	vel-nmo.ps   nmo-answer.ps
+#define	VFIGS	vel-nmo.v   nmo-answer.v
+#define FIGURES	VFIGS PSFIGS
+
+figures&:	FIGURES
+
+
+view&:		FIGURES paper.dvi
+		texpr -s -v paper.dvi
+
+print&:		FIGURES paper.tex
+		texpr -s -2 paper.tex
+		cake clean
+
+paper.dvi:	FIGURES paper.tex 
+		texpr -s -v -2 -d paper.tex
+
+
+
+
+Plot_vel&:	vel.H
+		Graph < vel.H transp=y yreverse=y min2=1 max2=3 | Tube TARG1 
+
+
+
+agc.H:		CLASSDATA/midpts.HH 
+		Window < CLASSDATA/midpts.HH n3=1 > junkC.H
+		Bandpass < junkC.H  flo=10 fhi=40 | Agc detect=1  > agc.H
+		Rm junkC.H 
+
+cmp.H:		agc.H
+		Mutter < agc.H tp=0.150 > cmp.H
+
+
+vel64.H:	veldat.HH
+		Dd < veldat.HH ein=0 esize=4 > vel64.H
+
+
+vel.H:		vel64.H  Interp1.x
+		Interp1.x < vel64.H ntrp=8 > junkI.H
+		Window < junkI.H  n1=500 > vel.H
+		Rm junkI.H
+
+
+slow.H:		vel.H
+		Gpow < vel.H gpow=-1 > slow.H
+
+
+
+
+nmo.H:		cmp2.H slow.H Interp
+		Nmo1 < cmp2.H slowfit=slow.H |Scale dscale=2.0> nmo.H
+
+vel.v:		vel.H 
+		Graph < vel.H min2=1 max2=3 transp=y yreverse=y                                   T="YOUR NMO VELOCITY" L2="velocity (km/s)" out=vel.v > NULL
+
+cmp2.v:		cmp2.H  
+		Wiggle < cmp2.H poly=y transp=y yreverse=y T="INPUT CMP GATHER"                           out=cmp.v > NULL
+
+nmo.v:		nmo.H  
+		Wiggle < nmo.H poly=y transp=y yreverse=y T="YOUR NMO"                     out=nmo.v > NULL
+
+
+
+Plot_nmo&:	vel-nmo.v
+		tube vel-nmo.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+answer2.H:	cmp.H slowfit.H Interp
+		Nmo1 < cmp.H slowfit=slowfit.H | Scale dscale=1. > junkN.H
+		Interp ni=47 <junkN.H>answer2.H
+		echo "d2=0.067">>answer2.H
+		Rm junkN.H 
+
+cmp2.H:		answer2.H slowfit.H
+ 		Nmo1 <answer2.H slowfit=slowfit.H conj=0 >cmp2.H
+		Rm slowfit.H
+		
+
+answer2.v:	answer2.H
+		Wiggle < answer2.H poly=y transp=y yreverse=y                                      T="AUTOMATIC NMO"  out=answer2.v > NULL
+
+nmo-answer.v:	nmo.v answer2.v
+		vp_SideBySideAniso  nmo.v  answer2.v > nmo-answer.v
+
+nmo-answer.ps:	nmo-answer.v
+		pstexpen  nmo-answer.v   nmo-answer.ps
+
+
+vel-nmo.v:	vel.v nmo.v
+		vp_SideBySideAniso  vel.v  nmo.v > vel-nmo.v
+
+
+Plot_answer&:	nmo-answer.v
+		tube nmo-answer.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+
+
+
+$$$ BINARIES $$$
+
+binaries&:	Interp1.x
+
+Interp1.x:	Interp1.o
+                FC LDOPTS Interp1.o  LIBS   -o  Interp1.x
+
+Interp.x:	Interp.o
+		FC LDOPTS Interp.o LIBS -o Interp.x
+
+Mutter.x:	Mutter.o mutter.o
+		FC LDOPTS Mutter.o mutter.o LOBS -o Mutter.x
+
+
+
+
+$$$ BEI !!! $$$  --------------------------------------------
+
+
+nmomut.H nmocmp.H: mutter.H              slowfit.H      cmp.H
+	<          mutter.H Nmo1 slowfit=slowfit.H > nmomut.H
+	<             cmp.H Nmo1 slowfit=slowfit.H > nmocmp.H
+
+
+slowfit.H regional.H : veltran.H
+		Zero regional.H
+		Smooth < veltran.H rect1=20 absval=1 | Slowfit > slowfit.H
+
+veltran.H: 	cmp.H veltran.p
+		Veltran <  cmp.H par=veltran.p conj=1 >  veltran.H
+
+
+$$$ BEI !!! $$$  --------------------------------------------
+
+
+
+
+%.action:	%.v
+		tube %.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+clean&:
+		rm -f *.H *.Ta *.ps *.v *.x *.o  *.aux *.log *.dvi *junk*
+
+
+#include <SEP.prog.rules>
+#include <SEP.obj.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Application to 3-D downward continuation</TITLE>
+<META NAME="description" CONTENT="Application to 3-D downward continuation">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html476"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html474"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html468"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html477"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">Separability of 3-D migration</A>
+<B> Up:</B> <A NAME="tex2html475"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">SPLITTING AND SEPARATION APPLICATIONS</A>
+<B> Previous:</B> <A NAME="tex2html469"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">SPLITTING AND SEPARATION APPLICATIONS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00171000000000000000">
+Application to 3-D downward continuation</A>
+</H2>
+<P><P>
+The operator for migration of zero-offset
+reflection seismic data in three 
+dimensions is expandable to second
+order by Taylor series expansion
+to the so-called 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> approximation
+<A NAME="eqn:four4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:four4">&#160;</A><IMG WIDTH="448" HEIGHT="52"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img195.gif"
+ ALT="\begin{displaymath}
+\sqrt{ {(-i \omega ) {}^2 \over v^2}\ \,-\,
+{ \ \partial^2 \...
+ ...-\,
+{v \over - 2 i \omega} \ {\partial^2 \ \over \partial y^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(75)</TD></TR>
+</TABLE>
+The most common case is when  <I>v</I> is slowly variable
+or independent of  <I>x</I> and  <I>y</I>.
+Then the conditions of <B>full separation</B> do apply.
+This is good news because it means that we
+can use ordinary 2-D wave-extrapolation
+programs for 3-D, doing the in-line
+data and the out-of-line data in either order.
+The bad news comes when we try for more accuracy.
+Keeping more terms in the Taylor series
+expansion soon brings in the cross
+term  <IMG WIDTH="67" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img196.gif"
+ ALT="$ \partial^4 / {\partial x}^2 {\partial y}^2 $">.Such a term allows neither <B>full separation</B> nor <B>splitting</B>. 
+Fortunately, present-day marine data-acquisition techniques
+are sufficiently crude in the out-of-line
+direction that there is little
+justification for out-of-line
+processing beyond the 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> equation. 
+Francis <B>Muir</B> had the good idea of representing
+the square root as
+<A NAME="eqn:four5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:four5">&#160;</A><IMG WIDTH="488" HEIGHT="54"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img197.gif"
+ ALT="\begin{displaymath}
+\sqrt{ {(-i \omega {)}^2 \over v^2}\ \ -\ 
+\ {\partial^2 \ov...
+ ...r - 2 i \omega} \ \ {\partial^2 \ \over \partial y^2 } \ \ \ \\ end{displaymath}"></TD>
+<TD ALIGN="CENTER">(76)</TD></TR>
+</TABLE>
+<P><P>
+There may be justification for better approximations with land data.
+Fourier transformation of at least one
+of the two space axes will solve the computational problem.
+This should be a good approach
+when the medium velocity does not vary
+laterally so rapidly as to invalidate application
+of Fourier transformation.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html476"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html474"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html468"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html477"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html">Separability of 3-D migration</A>
+<B> Up:</B> <A NAME="tex2html475"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">SPLITTING AND SEPARATION APPLICATIONS</A>
+<B> Previous:</B> <A NAME="tex2html469"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">SPLITTING AND SEPARATION APPLICATIONS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

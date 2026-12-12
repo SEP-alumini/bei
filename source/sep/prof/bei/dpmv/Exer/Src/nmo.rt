@@ -1,0 +1,57 @@
+ 
+ 
+# NMO correction with nmo velocity function  Vnmo(t)
+ 
+
+subroutine nmo(cmp,vel, nt,nx, t0,dt, x0,dx,  flat)
+
+integer		nt,nx
+real		t0,dt, x0,dx  
+real		cmp(nt,nx), vel(nt),  flat(nt,nx)
+integer 	it,ix,iz,it1,it2,it3,nz
+real		eps,x2,z2,s2,th,df,xmin,sx,sx2,wx,wz
+real		a1,a2,a3,amp,t1,slope
+real		xs,xr,xh
+temporary	real	xx2(nx),zz2(nt),ss2(nt)
+
+eps= 1.0e-12
+df= 1./dt
+nz= nt
+
+# Calc variable offsets...
+do ix=1,nx { 
+  xh= (ix-1)*dx + x0
+  xx2(ix)= xh**2 
+}
+
+do it=1,nt { zz2(it)= (t0 + (it-1)*dt)**2 }
+do it=1,nt { ss2(it)= (1./(vel(it)+eps))**2 }
+do ix=1,nx { do it=1,nt { flat(it,ix)= 0. } }
+
+
+# Loop over pseudo-depth...
+do iz=1,nz {
+  z2= zz2(iz)
+  s2= ss2(iz)
+
+  do ix=1,nx {  
+    x2= xx2(ix) 	
+    sx2= s2*x2	
+    th= sqrt( z2 + sx2)
+
+    it1= (th-t0)*df + 1
+    it2= it1 + 1
+    if( it1 .lt. 1 ) goto 10 
+    if( it2 .gt. nt ) goto 10 
+
+    t1= (it1-1)*dt + t0 
+    a1= cmp(it1,ix);	a2= cmp(it2,ix);	
+    slope= (a2 - a1)*df
+    amp= a1 + slope*(th-t1)		# linear interpolation
+    flat(iz,ix)= amp + flat(iz,ix)
+
+10  continue 
+  }
+}
+
+return; end

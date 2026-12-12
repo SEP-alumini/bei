@@ -1,0 +1,257 @@
+\def\figdir{./Fig} 
+\vspace{1.cm}
+
+\email{james@sep.stanford.edu}
+\title{
+Lab 1 : Synthetic marine data
+}
+\keywords{Due Monday 6 October 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf 
+Your Name: Chris McCandless
+}
+\end{center}
+
+\section{Introduction}
+
+This is a very simple exercise, the main purpose of which is to get
+you familiar with SEP's computer system and the interactive format of
+the homeworks.
+
+In this exercise, you will generate some synthetic marine data, and
+will modify a simple Ratfor program to generate common midpoint 
+gathers instead of common source gathers. 
+You will examine the effect of random shot amplitudes and time delays
+of the geophones. Subsequently, you will be able to apply what you
+learned in the synthetic world on real seismic sections.
+
+The material for this exercise comes from BEI Chapter~1; however, I
+also recommend reading Chapters 11 and 12 as background before you
+start. 
+
+\section{Getting started}
+
+Welcome to the first homework for GP210.  This (and those that follow)
+is an electronic document that you will have to edit and interact
+with. If you find yourself fighting with the system rather than the
+geophysics, please let me know. If anyone is unfamiliar with the UNIX
+operating system (e.g. what does {\tt ls} do?), please let me know as
+well. 
+
+You should do the assignment on one of workstations
+in the SEP terminal room ( ESMB 452 ).
+Login on one of the workstations using your assigned login name.
+Change your password using the {\tt yppasswd} command. We regularly run
+a program that tries to crack passwords, so make it difficult to
+guess (use a mix of capitals, symbols, numbers etc.)
+
+If you are on a Linux workstation, type {\tt xt} to bring up the X
+server. The other machines will start a window environment automatically.
+Wait for the workstation to open its windows then open a window on
+kana. I recommend that you do
+this lab on kana, because that is what I will be testing
+it on.  
+
+Once you have done this change to the directory 
+corresponding to this lab {\tt cd hw1} and look around.
+There should be two subdirectories, {\tt Fig} (where the figures are kept),
+and {\tt Html} (where the html version is created and stored).  There should
+also be various Ratfor source files (with the suffices .rs and .rt),
+various parameter files (.par), a latex source file ({\tt paper.tex}) and a
+{\tt Makefile}.
+
+You can bring up the interactive html version of this lab by typing
+{\tt netscape Html/index.html}, or by using the ''Open file'' from an
+existing Netscape window.  Although you will be using Netscape, the
+labs are not available through a web-server so you will need to be on
+SEP's computers to access them.
+
+Info about Makefiles can be found in the the GNU Makefile manual
+(available at http://...). They are used extensively at SEP, and this
+Makefile provides all the rules to build the figures and generate
+postscipt and html versions of this lab from the latex source.
+General SEP makefile commands include 
+\begin{tabbing}
+{\tt dummy line XXX} \= to set tab stops \kill
+{\tt gmake burn}	\> Destroys repoducible figures 	\\
+{\tt gmake build}	\> Builds them again	\\
+{\tt gmake clean}	\> Cleans intermediate files	\\
+{\tt gmake read}	\> Builds figures and brings up a dvi version of
+				the document 	\\
+{\tt gmake view}	\> Builds figures and displays them	\\
+{\tt gmake *.ps}	\> Builds a postscipt version of whatever * is	\\
+{\tt gmake *.x} 	\> Builds an executable
+\end{tabbing}
+
+\vspace{1.cm}
+ 
+\section{Common Shot Gather}
+
+Chapter {\bf 1} of Jon's book {\it Basic Earth Imaging} (BEI)
+provides a subroutine {\bf synmarine()} (page 7) which generates
+synthetic 2-D common shot gathers.  Click on the view button below to
+see a movie of common shot gathers as the boat sails along.  
+To make the movie run faster press the {\bf f} key. To slow it down,
+press the {\bf s} key.   
+
+\plot{movie}{width=3.0in}{this is the movie}
+
+Try destroying the figure (burn button) and regenerating it again
+(build button). After burning it you can check it has been deleted by
+trying to ''view'' it.
+
+\section{Common Midpoint Gather}
+
+The figure below should look the same as the one you just saw in
+the previous section.  However, it is generated with {\tt syncmp}
+instead of {\tt synmarine}. 
+
+Use your favorite text editor to edit {\tt syncmp.rt} so that it
+generates common midpoint gathers that would be recorded from the same
+earth instead of common shot gathers.  (Personally I use {\tt emacs})
+
+Once you have made the necessary changes, click on the {\bf burn}
+button below the CMP movie and then {\bf build}, and finally {\bf
+view} to check everything is okay. 
+ 
+\plot{cmpMovie}{width=3in}{cmp movie}
+If you are satisfied with the result, open the latex file{\tt
+paper.tex} with a text editor.  Change the name at the top of the
+document to correspond with you own and fill in the answers to the
+questions below.
+
+{\bf Question 1:}
+
+Describe the differences between the common-shot gather and
+common-midpoint gathers.  Which represents a real physical experiment?
+Which tells you more about a particular subsurface location?
+
+{\bf Your Answer;}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%	INSERT ANSWER HERE!!!   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{At the movies}
+
+In this section you will be required to look at various movies of more
+complicated synthetic datasets and some real field data. Take a look
+at the movies and answer the questions that follow. 
+
+\subsection{Real CMP movie}
+
+In real seismic surveys, near-surface effects such as the irregularity 
+of the soil layer can influence the geophone and shot behavior. The 
+geophones may suffer time delay and the shots may not have the same strength.
+
+In this section, you are required to work with 2-D common midpoint gathers 
+that contain random shot amplitude and random
+geophone delay time. You will have to change the maximum shot amplitude
+and the maximum time delay of the geophones, until you can see two different 
+patterns in the CMP gathers: one moving to the right and one moving to the 
+Left. Click the following button to see the movie of these 
+more realistic CMP gathers: 
+
+\plot{realisticMovie}{width=3.0in}{movie of realistic data}
+Edit the maximum shot amplitude and the maximum time delay at
+geophone. 
+
+After setting those parameters, click the {\bf view} button to
+execute the program and see the resulting common midpoint gathers movie.
+Your objective is to find a set of parameters which gives you both
+left-moving and right-moving patterns. 
+
+{\bf Question 2:}
+
+Your objective is to find a set of parameters which gives you both 
+left-moving and right-moving patterns.
+Write down your choice below.
+
+What causes the right moving pattern? What causes the left moving pattern?
+
+{\bf Your Answer:}
+
+maxamp $=$ 
+
+maxtimedelay $=$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%	INSERT ANSWER HERE!!!   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{SAGA movie}
+
+Click on the following button to see the first movie:
+\plot{SAGAMovie}{width=3.0in}{SAGA movie}
+
+{\bf Question 3:}
+
+Do you think you are looking at common shot gathers or a common
+midpoint gathers? Why?
+
+{\bf Your Answer:}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%	INSERT ANSWER HERE!!!   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Permafrost movie}
+
+The next movie will show you a cube of seismic data recorded over 
+permafrost in Alaska. 
+
+\plot{permaMovie}{width=3.0in}{permafrost movie}
+
+{\bf Question 4:}
+
+By looking at the data, you will see that one of the gathers
+fades away. Which feature that appears in all gathers seems to be related
+to this fading?
+
+{\bf Your Answer:}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%	INSERT ANSWER HERE!!!   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Kiloseis movie}
+The last movie is one more example of how events move in common shot 
+gathers. Press here to see the movie:
+
+\plot{kiloseisMovie}{width=3.0in}{kiloseis movie}
+
+{\bf Question 5:}
+
+Is this marine or land data? Give {\it several} reasons to justify
+your answer.
+
+{\bf Your Answer:}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%	INSERT ANSWER HERE!!!   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{All done??}
+Congratulations! You are done.
+At the shell prompt, type {\tt gmake paper.ps} to make a postscript
+version of this homework, and {\tt lp paper.ps} to print it in the SEP
+terminal.
+
+\section{Tips}
+
+\begin{itemize}
+	
+\item If you want hardcopy of this document,
+	type "{\bf gmake print}".
+
+\item If you really mess up, you can start over with the original code.
+      But, be careful! It will remove you modified code.
+%      \syscall{{\bf restore code}}{gmake restore} 
+
+\item If you need any help, ask your TA. TA's office and email are:
+	\begin{itemize}
+		\item james@sep, \hspace{1.0cm} Mitchell 417A
+	\end{itemize}
+\end{itemize}

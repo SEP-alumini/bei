@@ -1,0 +1,335 @@
+
+
+
+%%	David E. Lumley
+%%	SEP -- 5/93
+%%
+%%	Christine Ecker
+%%	5/95
+
+
+\noIdocMenu
+\parindent=0pt
+\def\figdir{.}
+
+\email{christin@sep.stanford.edu}
+
+\title{LAB 7:  Dip Moveout (DMO) }
+\author{ Due: Wednesday, June 7, 1995}
+
+
+
+\mhead{NAME:  John Sherwood }
+
+
+\ABS{
+In this lab, you will evaluate two DMO processing flows proposed for 
+$v(z)$ data by Jon's old pals: Professor Fussy Logic and Dr. Mucho Moulah.
+You are provided with all the algorithms necessary to complete both DMO
+processing flows.  I give you a constant velocity DMO example and Cakefile
+from which you must learn all the processing steps and commands.  Then you
+must add the necessary cake rules to complete both Logic's and Moulah's 
+proposals.  You must include all supporting figures and explanations to
+justify your conclusions regarding Logic and Moulah.  
+Some of you may find this lab very time consuming, 
+so I advise you to start as soon as possible! }
+
+
+
+\mhead{INTRODUCTION}
+
+The DMO theory you have learned in class applies to the case of constant 
+velocity.  Unfortunately, the earth is rarely constant velocity, and so
+what should we do to make practical dip-moveout corrections to $v(z)$ data?
+
+At a recent SEP Friday Beer session, a few of us were discussing precisely
+this issue.  Unfortunately, our local DMO experts were not making much sense
+(we hoped it was because they'd had too much beer).   Fortunately, 
+along came Jon's old pals: Professor Fussy Logic from The Continent
+and Dr. Mucho Moulah from The Deep South.  
+Logic attempted to order a dry sherry and a cup of tea from the bar, while
+Moulah produced a bottle of 12-year-old single malt scotch from within
+his blazer.  After they'd settled in, 
+we asked their opinion about $v(z)$ DMO, and here is what they said...
+
+\newpage
+
+\shead{Prof. Fussy Logic DMO}
+
+{\em ``We have a rigorous DMO theory for the case of constant velocity, 
+and no equal theory for $v(z)$.  Furthermore, the constant velocity theory 
+gives a DMO equation which is {\rm velocity-independent}.  Therefore, 
+in the absence of a satisfactory $v(z)$ DMO theory, we should perform 
+constant velocity NMO, followed by constant velocity DMO, stack and 
+post-stack migration.  That is the only rigorous processing flow our
+theory supports.'' \/}
+
+
+\shead{Dr. Mucho Moulah DMO}
+
+{\em ``Heck, I don't care about no rigorous theory, Logic!  DMO is just a 
+tool to compensate for the dip-dependent part of the full moveout correction.
+Me and my boys figure we should do the best we can at removing $v(z)$ 
+dependent NMO, then run constant velocity DMO, stack and post-stack 
+migration.  That is the only money-making processing flow I'd invest in.'' \/}
+
+
+\shead{Your Assignment}
+
+Make sure to run this lab on {\tt spur, taal, or robson} for best CPU speed
+performance.
+
+Your assignment is to evaluate the two proposed DMO processing flows 
+described by Logic and Moulah.  The basic difference is that Logic 
+wants to do NMO and DMO at the same fixed constant velocity value
+because that's what the theory says, 
+whereas Moulah wants to do $v(z)$ NMO followed by DMO at some ``reasonable'' 
+constant velocity because that's what he thinks will look best.
+
+I have given you a {\tt Cakefile} with all the cake rules necessary
+to perform a full constant velocity DMO processing flow on some 
+constant velocity data.  You will retrace my footsteps in Part 1 of 
+this assignment in order to learn how to do the DMO processing, 
+make cake rules, figures, etc.  
+
+Next, for Parts 2 and 3 you will need to apply what you learned in Part 1
+to add your own cake rules and evaluate the full processing flows 
+described by Logic and Moulah.  Create any figures you need and enter
+them in this document.  Also write all explanations and justifications 
+in this document (named {\tt paper.tex}).
+
+
+
+
+
+\mhead{PART 1 -- CONSTANT VELOCITY DATA }
+
+In this section, you must reproduce Figures \ref{near1} -- \ref{psmig1}
+using the cake rules I have given you in the local Cakefile, which
+is listed for your convenience at the end of this paper.  
+Remember, you can see the self-documentation for any
+compiled program simply by typing its name, e.g., ``Dmo.x'', on the command
+line.  That gives a description of the program and its input parameters.
+Also, you can see the dimensions and particulars of any data file by typing
+the ``In'' command, e.g., {\tt In model.H}.
+
+If you still don't understand Cake rules, or how to run SEPlib code, 
+find a TA or SEP person and learn as you go along.   You must learn 
+this part well to be able to complete the rest of the assignment on your own.
+
+
+0.  First, compile all the binaries needed for this lab by typing 
+{\tt cake binaries}.  
+
+1.  Find the cake rule called ``model.H'' in the Cakefile to see what it does.
+Notice that it depends on the files {\tt model.P}, which is a parameter file, 
+and {\tt Model.x}, which is the binary executable program that generates
+the DMO model, given the parameters in model.P.  Look at model.P to see 
+what parameters are required.  You can type just {\tt Model.x}, or any other
+SEPlib program name by itself, and get a self-documentation. 
+Make the DMO model by typing {\tt cake model.H}. The Cakefile automatically
+compiles Model.x and then runs the commands under the rule model.H.
+You can view the model on the screen by typing {\tt ``cake Raster\_model''}.
+Look at the cake rule called {\tt Raster\_\% } to see how the plot is made.
+
+2.  Generate the constant offset data sections using the cake rule 
+{\tt ``coffs1.H''}.  In other words, type {\tt cake coffs1.H}.  
+Look in the parameter file {\tt coffs1.P} to see that it's a constant velocity
+example at 2 km/s, and makes 24 constant offset sections.
+When it's finished, check its dimensions by typing {\tt In coffs1.H}.
+That should tell you that it has 200 time samples at 0.008 sec sampling, 
+200 x samples at 0.025 km sampling, and 24 offset sections starting at an 
+offset of 0.1 km and incrementing in 0.1 km offsets.
+Plot a movie of the 24 sections by typing {\tt cake Raster\_coffs1}, i.e., 
+the command Raster\_filename looks for a file called filename.H to plot.
+
+3.  Window off a near-offset and far-offset section for hardcopy plotting.
+Look at the rules {\tt near1.H} and {\tt far1.H} to see how this is done.
+Type {\tt Window} to see its self-doc.  Plot them both on your screen and 
+check that they look the same as Figures \ref{near1} and \ref{far1}
+in the paper handout you are reading.
+
+4.  The next lines in the Cakefile do the following:  sort the coffs 
+to CMP gathers, and Window a CMP gather for plotting.  Repeat these steps
+and check that the CMP gather of Figure \ref{cmp1} looks OK.  
+
+5.  The cake rule {\tt vel1.H} makes a single constant velocity trace at 
+2 km/s ({\tt v0=2}), and the cake rule {\tt nmo1.H} uses that velocity 
+trace to make a constant velocity NMO correction to the CMP gathers 
+cmps1.H.    Repeat these steps.
+
+6.  The next two cake rules sort the NMO-corrected data back to constant
+offsets ({\tt nmo-coffs1.H}), and then perform constant velocity DMO at
+2 km/s.  Repeat the steps to create the NMO+DMO corrected data: 
+{\tt dmo-coffs1.H}.  Sort back to CMPS from coffs and check that the 
+Windowed gather {\tt dmo-cmp1.H} matches Figure \ref{dmo-cmp1}. 
+
+7.  Next, stack the 24 DMO'ed CMP gathers ({\tt dmo-stack1.H}), and 
+do a post-stack migration on that stacked data ({\tt dmo-mig1.H}).
+The migration is done at the constant velocity of 2 km/s {\tt v0=2}.
+Make a screen plot to check that dmo-mig1.H is the same as 
+Figure \ref{dmo-mig1}.
+
+8.  Perform a full prestack migration of the original constant offset data
+coffs1.H by using the cake rule {\tt psmig1.H}.  Check visually that this 
+result matches Figure \ref{psmig1}.  
+
+9. Make a visual comparison of the two processes ``NMO+DMO+STACK+MIG''
+and ``PRESTACK MIG'' using the cake rule {\tt compare1}.
+
+10.  Generate all the vplot (*.v) and PostScript (*.ps) figures 
+for PART 1 using the cake rule {\tt figures1} and the defined variable 
+{\tt PSFIG1}, which is defined near the start of the Cakefile.
+That completes the full processing flow for constant velocity NMO+DMO, 
+followed by STACK and constant velocity zero-offset migration.
+
+
+
+
+
+\mhead{PART 2  --  LOGIC's V(Z) DMO PROCESSING FLOW}
+
+
+1. Look at the Cake rules under the section ``MAKE V(Z) DMO DATA'' 
+in order to generate the v(z) synthetic constant offset sections needed
+to test Logic's and Moulah's processing flows.  Recreate all the data
+from {\tt coffs2.H} to {\tt cmp2.H} using the cake rules.  Look at
+coffs2.P to see that the velocity profile starts at 1.5 km/s and is 
+linear with a slope of 2.0 km/s/s.
+
+2.  Find the definition of {\tt PSFIGS2} near the top of the Cakefile.  
+Note that the PostScript 
+files {\tt near2.ps, far2.ps, cmp2.ps}, are defined there.  These PS 
+figures are included in this document with the {\tt activeplot} LaTeX commands
+which appear at the end of the paper.tex file.  Presently, these 
+{\tt activeplot} commands are commented out with a ``\%'' sign.  Remove 
+the ``\%'' sign to activate the three {\tt near2, far2, cmp2}, 
+{\tt activeplot} LaTeX commands.  Now do 
+a new {\tt cake view}, and you will see the new v(z) data figures.
+That is how you create PostScript figures and include them in this document.
+
+
+3. Using what you have learned about Cake rules, plotting, and  including 
+figures in this paper.tex file, add all the necessary cake rules to the 
+Cakefile to completely test Logic's processing flow of constant velocity 
+NMO+DMO, STACK and post-stack migration.  Copy the cake rules from my
+first example and modify as necessary.  You will have to choose a 
+``reasonable'' constant velocity value at which to perform NMO and DMO.
+You need the correct v(z) for the migration parts only.  Visually check
+each intermediate result as you proceed with each step of the processing flow.
+
+4.  Type {\tt cake compare2} to compare Logic's result to the correct 
+prestack migration result.
+
+5.  Include the following figures in this report to illustrate Logic's
+results:  dmo-cmp2.H, dmo-mig2.H, and psmig2.H.  Use my example as an
+analogy to filenames.  
+You will need to add these *.ps filenames to
+the definition {\tt PSFIGS2} in the Cakefile, and uncomment the appropriate
+{\tt activeplot} lines in the LaTeX file {\tt paper.tex}.
+
+
+
+
+
+\mhead{PART 3  --  MOULAH's V(Z) DMO PROCESSING FLOW}
+
+
+
+1. Using what you have learned about Cake rules, plotting, and  including 
+figures in this paper.tex file, add all the necessary cake rules to the 
+Cakefile to completely test Moulah's processing flow of v(z) dependent 
+NMO, followed by constant velocity DMO+STACK and post-stack migration.  
+Copy the cake rules from my first example and modify as necessary.  
+Use the correct v(z) profile to do the NMO correction.
+You will have to choose a 
+``reasonable'' constant velocity value at which to perform the DMO.
+You will also need the correct v(z) for the post-stack and prestack 
+migration parts.  I have given you the {\tt nmo3.H} cake rule as a freebee,
+since you need to use an NMO mute.
+
+2.  Type {\tt cake compare3} to compare Moulah's result to the correct 
+prestack migration result.
+
+3.  Type {\tt cake compare23} to compare Logic's result (1) to 
+Moulah's result (2), and  to the correct prestack migration result (3).
+
+4.  Include the following figures in this report to illustrate Moulah's
+results:  dmo-cmp3.H, dmo-mig3.H, and psmig3.H.  Use my example as an
+analogy to filenames.
+You will need to add these *.ps filenames to
+the definition {\tt PSFIGS3} in the Cakefile, and uncomment the appropriate
+{\tt activeplot} lines in the LaTeX file {\tt paper.tex}.
+
+
+
+\mhead{PART 4 -- DISCUSSION}
+
+
+In this section, write a brief summary and discussion of Logic's and 
+Moulah's results.  Compare the figures for both processing flows, and
+explain/discuss the differences and similarities.  Finally, suggest
+which flow is better, and justify your answer with details from the plots.
+
+{\em  
+
+Here is my discussion...
+
+} 
+
+
+
+
+
+
+%\newpage
+
+
+\shead{HAND IN}
+
+Remember to enter your name on the paper.
+Make sure your complete Cakefile is listed at the end of the paper too.
+Once your figures and answers are all in place, and you have 
+done a {\tt cake view} to check that they are OK, then type {\tt cake print}.
+The paper will be printed on the 
+4th floor laserprinter in the SEP terminal room (probably where you are now).
+Hand in the new paper version with the new included figures and comments to 
+complete your assignment.  
+
+
+
+%%% FIGURES !!! %%%
+
+%%  Remove "%" sign to activate an "activeplot" line...
+
+% PART1 %
+\activeplot{near1}{width=4in,height=4in}{}{Near offset section. cvel}
+\activeplot{far1}{width=4in,height=4in}{}{Far offset section. cvel}
+\activeplot{cmp1}{width=2in,height=4in}{}{CMP gather. cvel}
+\activeplot{dmo-cmp1}{width=2in,height=4in}{}{DMO'ed CMP gather. cvel}
+\activeplot{dmo-mig1}{width=4in,height=4in}{}{Migrated DMO stack section. cvel}
+\activeplot{psmig1}{width=4in,height=4in}{}{Prestack migrated section. cvel}
+
+% PART2 %
+%\activeplot{near2}{width=4in,height=4in}{}{Near offset section. v(z)}
+%\activeplot{far2}{width=4in,height=4in}{}{Far offset section. v(z)}
+%\activeplot{cmp2}{width=2in,height=4in}{}{CMP gather. v(z)}
+%%\activeplot{dmo-cmp2}{width=2in,height=4in}{}{Put caption here!}
+%%\activeplot{dmo-mig2}{width=4in,height=4in}{}{Put caption here!}
+%%\activeplot{psmig2}{width=4in,height=4in}{}{Put caption here!}
+
+% PART3 %
+%%\activeplot{dmo-cmp3}{width=2in,height=4in}{}{Put caption here!}
+%%\activeplot{dmo-mig3}{width=4in,height=4in}{}{Put caption here!}
+%%\activeplot{psmig3}{width=4in,height=4in}{}{Put caption here!}
+
+
+\newpage
+
+\mhead{Listing of Cakefile}
+
+\listing{./Cakefile}
+
+
+
+

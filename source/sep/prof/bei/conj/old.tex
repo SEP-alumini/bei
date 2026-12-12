@@ -1,0 +1,970 @@
+%\def\SEPCLASSLIB{../../../../sepclasslib}
+\def\CAKEDIR{.}
+
+\chapter{Adjoint operators}
+\label{paper:conj}
+
+%{\em \today .  This chapter is owned by JFC.}
+
+A great many of the calculations
+we do in science and engineering
+are really matrix multiplication in disguise.
+The first goal of this chapter is to unmask the disguise
+by showing many examples.
+Second, we will illuminate
+the meaning of the \bx{adjoint} operator (matrix transpose)
+in these many examples.
+
+\par
+Geophysical modeling calculations
+generally use linear operators that predict data from models.
+Our usual task is to find the inverse of these calculations,
+i.e., to find models (or make maps) from the data.
+Logically, the adjoint is the first step
+and a part of all subsequent steps in this \bx{inversion} process.
+Surprisingly, in practice the adjoint sometimes does a better job
+than the inverse!
+This is because the adjoint operator tolerates imperfections
+in the data and does not demand that the data provide full information.
+
+\par
+Using the methods of this chapter,
+you will find that
+once you grasp the relationship between operators in general
+and their adjoints,
+you can have the adjoint just
+as soon as you have learned how to code
+the modeling operator.
+
+\par
+If you will permit me a poet's license with words,
+I will offer you the following table
+of \bx{operator}s and their \bx{adjoint}s:
+\begin{tabbing}
+indent \= operator.operator.operator.oper \=  conjugate.conjugate.conjugate \= \kill
+\>matrix multiply		\>conjugate-transpose matrix multiply \\
+\>convolution 			\>crosscorrelation	\\
+\>stretching			\>squeezing	\\
+\>zero padding			\>truncation	\\
+\>causal integration 		\>anticausal integration	\\
+\>assignment statements		\>added terms	\\
+\>add functions			\>do integrals	\\
+\>plane-wave superposition	\>slant stack	\\
+\>superposing on a curve	\>summing along a curve \\
+\>upward continuation		\>downward continuation \\
+\>diffraction modeling	 	\>imaging by migration	\\
+\>hyperbola modeling		\>CDP stacking	\\
+\>ray tracing			\>\bx{tomography}	\\
+\end{tabbing}
+
+\par
+The left column above is often called ``\bx{modeling},"
+and the adjoint operators on the right are often
+used in ``data \bx{processing}."
+\par
+When the adjoint operator is
+{\em  not}
+an adequate approximation to the inverse,
+then you apply the techniques of fitting and optimization
+%explained in chapter \LS,
+which require iterative use of the
+modeling operator and its adjoint.
+
+\par
+The adjoint operator is sometimes called
+the ``\bx{back projection}" operator
+because information propagated in one direction (earth to data) is projected
+backward (data to earth model).
+With complex-valued operators the transpose and complex conjugate
+go together and in Fourier analysis, taking the complex conjugate
+of $\exp(i\omega t)$ reverses the sense of time.
+Still assuming poetic license,
+I will say that adjoint operators
+{\em  undo}
+the time and phase shifts of modeling operators.
+The inverse operator does this too,
+but it also divides out the color.
+For example, with linear interpolation high frequencies are smoothed out,
+so inverse interpolation must restore them.
+You can imagine the possibilities for noise amplification.
+That is why adjoints are safer than inverses.
+But nature determines in each application what is the best operator to use,
+whether to stop after the adjoint,
+to go the whole way to the inverse,
+or to stop part-way.
+
+\par
+We will see that computation of the \bx{adjoint}
+is a straightforward adjunct to the computation itself,
+and the computed adjoint should be, and generally can be,
+exact (within machine precision).
+If the application's operator is computed in an approximate way,
+we will see that it is natural and best to compute the adjoint
+with adjoint approximations.
+
+%\section{FAMILIAR OPERATORS}
+%
+%\par
+%\sx{matrix multiply}
+%The operation $ y_i = \sum_j b_{ij} x_j$ is multiplication
+%of a matrix $\bold B$ times a vector $\bold x$.
+%The adjoint operation is
+%$\tilde x_j = \sum_i b_{ij} y_i$.
+%The operation adjoint to multiplying by a matrix
+%is multiplying by the transposed matrix
+%(unless the matrix has complex elements,
+%in which case we need the complex-conjugated transpose).
+%The following \bx{pseudocode} does matrix multiplication
+%$\bold y=\bold B\bold x$ and multiplication by the transpose matrix
+%$\tilde \bold x = \bold B' \bold y$:
+%
+%\vbox{\begin{tabbing}
+%indent \= atechars \= atechars \=  atechars \= \kill
+%\>if operator itself	\\
+%\>	\>then erase y	\\
+%\>if adjoint	\\
+%\>	\>then erase x	\\
+%\>do iy = 1, ny \{	\\
+%\>do ix = 1, nx \{	\\
+%\>	\>if operator itself	\\
+%\>	\>	\>y(iy) = y(iy) + b(iy,ix) $\times$ x(ix)	\\
+%\>	\>if adjoint	\\
+%\>	\>	\>x(ix) = x(ix) + b(iy,ix) $\times$ y(iy)	\\
+%\>	\}\}
+%\end{tabbing} }
+%
+%\noindent
+%Notice that the ``bottom line'' in the program is that $x$ and $y$
+%are simply interchanged.
+%The above example is a prototype of many to follow,
+%so observe carefully the similarities and differences between the operation
+%and its adjoint.
+%
+%\par
+%A formal program for matrix multiply and its adjoint
+%is found below.
+%The first step is erasing the output.
+%That may seem like too trivial a function
+%to put in a separate library routine,
+%but,
+%at last count, 15 other routines in this book use the
+%output-erasing subroutine {\tt adjnull()} below. %
+%\progdex{adjnull}{erase output}
+%The subroutine \GPROG{matmul}
+%for matrix multiply and its adjoint
+%exhibits a style that we will use repeatedly.
+%\progdex{matmul}{matrix multiply}
+
+
+\section{FAMILIAR OPERATORS}
+
+\par
+\sx{matrix multiply}
+The operation $ y_i = \sum_j b_{ij} x_j$ is multiplication
+of a matrix $\bold B$ times a vector $\bold x$.
+The adjoint operation is
+$\tilde x_j = \sum_i b_{ij} y_i$.
+The operation adjoint to multiplying by a matrix
+is multiplying by the transposed matrix
+(unless the matrix has complex elements,
+in which case we need the complex-conjugated transpose).
+The following \bx{pseudocode} does matrix multiplication
+$\bold y=\bold B\bold x$ and multiplication by the transpose
+$\tilde \bold x = \bold B' \bold y$:
+
+\vbox{\begin{tabbing}
+indent \= atechars \= atechars \=  atechars \= \kill
+\>if operator itself	\\
+\>	\>then erase y	\\
+\>if adjoint	\\
+\>	\>then erase x	\\
+\>do iy = 1, ny \{	\\
+\>do ix = 1, nx \{	\\
+\>	\>if operator itself	\\
+\>	\>	\>y(iy) = y(iy) + b(iy,ix) $\times$ x(ix)	\\
+\>	\>if adjoint	\\
+\>	\>	\>x(ix) = x(ix) + b(iy,ix) $\times$ y(iy)	\\
+\>	\}\}
+\end{tabbing} }
+
+\noindent
+Notice that the ``bottom line'' in the program is that $x$ and $y$
+are simply interchanged.
+The above example is a prototype of many to follow,
+so observe carefully the similarities and differences between the operation
+and its adjoint.
+
+\par
+A formal subroutine\footnote{
+	The programming language used in this book is Ratfor,
+	a dialect of Fortran.
+	For more details, see Appendix A.}
+for \bx{matrix multiply} and its adjoint is found below.
+The first step is a subroutine, \texttt{adjnull()},
+for optionally erasing the output.
+With the option {\tt add=1}, results accumulate like {\tt y=y+B*x}.
+\progdex{adjnull}{erase output}
+The subroutine \texttt{matmult()}
+for matrix multiply and its adjoint
+exhibits the style that we will use repeatedly.
+
+\progdex{matmult}{matrix multiply}
+
+\par
+Sometimes a matrix operator reduces to a simple row or a column.
+
+\par\noindent
+A {\bf row} \quad\ \ is a summation operation.
+\par\noindent
+A {\bf column}       is an impulse response.
+\vspace{.2in}
+\par\noindent
+If the inner loop of a matrix multiply ranges within a
+\par\noindent
+{\bf row,} \quad\ \ the operator is called {\em  sum} or {\em  pull}.
+\par\noindent
+{\bf column,}       the operator is called {\em  spray} or {\em  push}.
+
+\par
+A basic aspect of adjointness is that the
+adjoint of a row matrix operator is a column matrix operator.
+For example the row operator $[a,b]$
+\begin{equation}
+y \eq
+\left[ \ a \ b \ \right] 
+\left[
+\begin{array}{l}
+	x_1 \\
+	x_2
+\end{array}
+\right] 
+\eq
+a x_1 + b x_2
+\end{equation}
+has an adjoint that is two assignments:
+\begin{equation}
+	\left[
+	\begin{array}{l}
+		\hat x_1 \\
+		\hat x_2
+	\end{array}
+	\right]
+	\eq
+	\left[
+	\begin{array}{l}
+		a \\
+		b
+	\end{array}
+	\right]
+	\ y
+\end{equation}
+\par
+\boxit{
+The adjoint of a sum of $N$ terms
+is a collection of $N$ assignments.
+}
+
+
+\subsection{Adjoint derivative}
+Given a sam\-pled sig\-nal,
+its time \bx{derivative} can be esti\-mated
+by con\-vo\-lu\-tion with the fil\-ter $(1,-1)/\Delta t$
+expressed as the matrix multiply below:
+\begin{equation}
+\left[ \begin{array}{c}
+	y_1 \\
+	y_2 \\
+	y_3 \\
+	y_4 \\
+	y_5 \\
+	y_6
+	\end{array} \right]
+\eq
+\left[ \begin{array}{cccccc}
+	-1& 1& .& .& .& . \\
+	 .&-1& 1& .& .& . \\
+	 .& .&-1& 1& .& . \\
+	 .& .& .&-1& 1& . \\
+	 .& .& .& .&-1& 1 \\
+	 .& .& .& .& .& 0
+	\end{array} \right] \ 
+\left[ \begin{array}{c}
+	x_1 \\
+	x_2 \\
+	x_3 \\
+	x_4 \\
+	x_5 \\
+	x_6
+	\end{array} \right]
+ \label{eqn:ruff1}
+\end{equation}
+Technically the output should be {\tt n-1} points long,
+but I appended a zero row,
+a small loss of logical purity,
+so the size of the output vector will match that of the input,
+a convenience for plotting
+and for simplifying the assembly of other operators building on this one.
+\par
+The \bx{filter impulse response} is seen in any column
+in the middle of the matrix, namely $(1,-1)$. 
+In the transposed matrix the filter impulse response
+is time reversed to $(-1,1)$.
+So, mathematically,
+we can say that the adjoint of the time derivative operation
+is the negative time derivative.
+This corresponds also to the fact that
+the complex conjugate of $-i\omega$ is $i\omega$.
+We can also speak of the adjoint of the boundary conditions:
+we might say the adjoint of ``no boundary condition''
+is ``specified value'' boundary conditions.
+\par
+A complicated way to think about the adjoint of equation
+(\ref{eqn:ruff1}) is to note that it is the negative of the derivative
+and then something must be done about the ends.
+A simpler way to think about it
+is to apply the idea that the adjoint of a sum of $N$ terms
+is a collection of $N$ assignments.
+This is done in subroutine \texttt{igrad1()}
+which implements equation~(\ref{eqn:ruff1})
+and its adjoint.
+\progdex{igrad1}{first difference}
+\par
+\noindent
+Notice that the do loop in the code
+covers all the outputs for the operator itself,
+and in the adjoint operation it gathers all the inputs
+which is natural since in switching from operator
+to adjoint, the outputs switch to inputs.
+
+As you look at the code,
+think about matrix elements being $+1$ or $-1$ and
+think about the forward operator
+``pulling'' a sum into {\tt yy(i)}, and
+think about the adjoint operator
+``pushing'' or ``spraying'' the impulse {\tt yy(i)} back into {\tt xx()}.
+
+
+
+
+
+\subsection{Transient convolution}
+\sx{convolution}
+
+When the matrix has a special form, such as
+\begin{equation}
+\left[ 
+\begin{array}{c}
+  y_1 \\ 
+  y_2 \\ 
+  y_3 \\ 
+  y_4 \\ 
+  y_5 \\ 
+  y_6 \\ 
+  y_7
+  \end{array} \right] 
+\eq
+\left[ 
+\begin{array}{ccc}
+  x_1 & 0   & 0    \\
+  x_2 & x_1 & 0    \\
+  x_3 & x_2 & x_1  \\
+  x_4 & x_3 & x_2  \\
+  x_5 & x_4 & x_3  \\
+  0   & x_5 & x_4  \\
+  0   & 0   & x_5
+  \end{array} \right] 
+\; \left[ 
+\begin{array}{c}
+  b_1 \\ 
+  b_2 \\ 
+  b_3 \end{array} \right]
+\label{eqn:contran2}
+\end{equation}
+then the matrix multiplication and transpose multiplication still
+fit easily in the same computational framework.
+The operation $\bold X\bold b$ convolves $b_t$ with $x_t$,
+whereas the operation $\bold X'\bold y$
+\bx{crosscorrelate}s
+$x_t$ with $y_t$.
+
+\par
+Code for the convolution operation would 
+have tricky end effects if we worked out a row at a time.
+It is simpler to work each column separately.
+To understand the inner loop of the code,
+take {\tt ib} to be fixed.
+Then ranging over {\tt ix} carries a scaled column to the output.
+
+\vbox{\begin{tabbing}
+indent \= atechars \= atechars \=  atechars \= \kill
+\>do ib = 1, nb \{	\\
+\>do ix = 1, nx \{	\\
+\>	\>iy = ib + ix -- 1	\\
+\>	\>if operator itself  (convolution)	\\
+\>	\>	\>y(iy) = y(iy) + x(ix) $\times$ b(ib)	\\
+\>	\>if adjoint	(correlation) \\
+\>	\>	\>b(ib) = b(ib) + x(ix) $\times$ y(iy)	\\
+\>	\}\}
+\end{tabbing}}
+
+\par
+Again, notice that the ``bottom line'' in the program is that $x$ and $b$
+are simply interchanged.
+The name {\tt contran()} denotes convolution
+with ``transpose'' and with ``transient'' end effects.
+\progdex{contran}{transient convolution}
+
+\subsection{Zero padding is the transpose of truncation.}
+Surrounding a dataset by zeros
+(\bx{zero pad}ding)
+is adjoint to throwing away the extended data
+(\bx{truncation}).
+Let us see why this is so.
+Set a signal in a vector $\bold x$, and
+then make a longer vector $\bold y$
+by adding some zeros at the end of $\bold x$.
+This zero padding can be regarded as the matrix multiplication
+\begin{equation}
+\bold y\eq
+ \left[ 
+  \begin{array}{c}
+   \bold I \\ 
+   \bold 0
+  \end{array}
+ \right] 
+ \ 
+ \bold x
+\end{equation}
+The matrix is simply an identity matrix $\bold I$
+above a zero matrix $\bold 0$.
+To find the transpose to zero padding, we now transpose the matrix
+and do another matrix multiply:
+\begin{equation}
+\tilde {\bold x} \eq
+ \left[ 
+  \begin{array}{cc}
+   \bold I & \bold 0
+  \end{array}
+ \right] 
+\ 
+\bold y
+\end{equation}
+So the transpose operation to zero padding data
+is simply {\em  truncating} the data back to its original length.
+
+\subsection{Product of operators}
+
+We will look into details of Fourier transformation elsewhere.
+Here we use it as an example of any operator containing complex numbers.
+For now, we can think of Fourier transform as a square matrix $\bold F$.
+We denote the complex-conjugate transpose (or \bx{adjoint}) matrix
+with a prime,
+i.e.,~$\bold F'$.
+The adjoint arises naturally whenever we consider energy.
+The statement that Fourier transforms conserve energy is 
+$\bold y'\bold y=\bold x'\bold x$ where $\bold y= \bold F \bold x$.
+Substituting gives $\bold F'\, \bold F = \bold I$ which shows that
+the inverse matrix to Fourier transform
+happens to be the complex conjugate of the transpose of $\bold F$.
+
+\par
+With Fourier transforms,
+\bx{zero pad}ding and \bx{truncation} are particularly prevalent.
+Most programs transform a dataset of length of $2^n$,
+whereas dataset lengths are often of length $m \times 100$.
+The practical approach is therefore to pad given data with zeros.
+Padding followed by Fourier transformation $\bold F$
+can be expressed in matrix algebra as
+\begin{equation}
+{\rm Program} \eq
+\bold F \ 
+ \left[ 
+  \begin{array}{c}
+   \bold I \\ 
+   \bold 0
+  \end{array}
+ \right] 
+\end{equation}
+According to matrix algebra, the transpose of a product,
+say $\bold A \bold B = \bold C$,
+is the product $\bold C' = \bold B' \bold A'$ in reverse order.
+So the adjoint program is given by
+\begin{equation}
+{\rm Program'} \eq
+ \left[ 
+  \begin{array}{cc}
+   \bold I & \bold 0
+  \end{array}
+ \right] 
+\
+\bold F'
+\end{equation}
+Thus the adjoint program
+{\em  truncates} the data {\em  after} the inverse Fourier transform.
+%Likewise,
+%if a program pads real data values to complex values
+%(with zero imaginary parts),
+%then the adjoint program truncates the complex values back to reals.
+%Hence, we see that the mathematical adjoint
+%suggests a program which does some of the friendly things
+%we might want a program to do anyway
+%and these friendly things have a theoretical basis
+%in the adjoint operator.
+
+%A program that applies this simple concept is {\tt ftconj()}.%
+%\progdex{ftconj}{FT and conjugate}
+
+%\subsection{Adjoint derivative}
+%Given a sampled signal,
+%its time \bx{derivative} can be estimated
+%by convolution with the filter $(1,-1)/\Delta t$.
+%This example arises so frequently that I display the matrix multiply below:
+%\begin{equation}
+%\left[ \begin{array}{c}
+%	y_1 \\
+%	y_2 \\
+%	y_3 \\
+%	y_4 \\
+%	y_5
+%	\end{array} \right]
+%\eq
+%\left[ \begin{array}{cccccc}
+%	-1& 1& .& .& .& . \\
+%	 .&-1& 1& .& .& . \\
+%	 .& .&-1& 1& .& . \\
+%	 .& .& .&-1& 1& . \\
+%	 .& .& .& .&-1& 1
+%	\end{array} \right] \ 
+%\left[ \begin{array}{c}
+%	x_1 \\
+%	x_2 \\
+%	x_3 \\
+%	x_4 \\
+%	x_5 \\
+%	x_6
+%	\end{array} \right]
+% \EQNLABEL{ruff1}
+%\end{equation}
+%\par
+%The filter impulse response is seen in any column
+%in the middle of the matrix, namely $(1,-1)$. 
+%In the transposed matrix the filter impulse response
+%is time reversed to $(-1,1)$.
+%So, mathematically,
+%we can say that the adjoint of the time derivative operation
+%is the negative time derivative.
+%This corresponds also to the fact that
+%the complex conjugate of $-i\omega$ is $i\omega$.
+%We can also speak of the adjoint of the boundary conditions:
+%we might say the adjoint of ``no boundary condition''
+%is ``specified value'' boundary conditions.
+%\par
+%Subroutine {\tt ruffen1()} implements equation~\EQN{ruff1}
+%and its adjoint.
+%\progdex{ruffen1}{first difference}
+%
+%\par
+%In subroutine \GPROG{ruffen1} the adjoint code looks different from
+%what we have previously seen.
+%Where the forward operator has extra terms,
+%the adjoint has extra assignments.
+%To understand why this is so,
+%look back to the matrix multiply subroutine \GPROG{matmult}.
+%Suppose one of the {\tt do} loops ranges only over {\it two} terms
+%instead of being a loop to $N$ terms.
+%Then revise the code to write the two terms explicitly
+%instead of using a {\tt do} loop.
+%Immediately you see that
+%{\it the adjoint to extra terms
+%is extra assignment statements.}
+%
+
+\subsection{Nearest-neighbor and linear interpolation}
+\sx{nearest neighbor interpolation}
+In handling physical processes we often have
+physical coordinates that do not land exactly on our computer mesh.
+We have, for example,
+a signal $s(t)$ which is a function of time $t$
+and we represent it by {\tt s(it)}
+corresponding to $s(t_i)$ for $1\le i \le n_s$
+where $t_i = t_0+ (i-1)\Delta t$.
+We sometimes need to handle time as
+an integer counting variable $i$
+and we sometimes need to handle it as
+a floating point variable $t$.
+Conversion from the counting variable to the floating-point variable
+is exact and is often seen in a computer idiom such
+as\begin{verbatim}
+        do it= 1, nt {   t = t0 + (it-1) * dt
+\end{verbatim}
+The reverse conversion from the floating-point variable
+to the counting variable is inexact.
+The easiest thing is to place it at the nearest neighbor.
+This is done by solving for {\tt it}, then adding one half,
+and then rounding down to the nearest integer.
+The familiar computer idiom is:\begin{verbatim}
+        it =  .5 + 1 + (t - t0) / dt
+        it = 1.5 +     (t - t0) / dt
+\end{verbatim}
+
+\par
+\bxbx{Linear interpolation}{linear interpolation}
+is a linear operator
+(two different meanings of the word ``linear'').
+We need both the forward operator and its adjoint.
+The choice of which is forward and which is adjoint is arbitrary.
+Here I choose the ``forward'' problem
+to be when you have a value that you need to put somewhere
+in a continuum represented by a vector.
+We must distribute your value between the two nearest points in the vector
+in proportion to their nearness to the desired location.
+In the adjoint operation,
+we should find a value somewhere
+in the continuum represented by the vector
+and we pick up part of the value from each of the two nearest points,
+in proportion to their nearness.
+In \bx{linear interpolation}
+a weight is applied to the value for each of the two points,
+and each weight is proportional
+to the nearness of the point to the desired location.
+Also, the two weights must sum to unity.
+These ideas are implemented in subroutine \texttt{spot1()} \vpageref{/prog:spot1}.
+\progdex{spot1}{linear interp}
+
+\subsection{Causal integration}
+\sx{causal integration}
+Causal integration is defined as
+\begin{equation}
+y(t) \eq \int_{-\infty}^t \ x(t)\ dt
+\end{equation}
+Sampling the time axis gives a matrix equation which
+we should call causal summation, but we often call it causal integration.
+\begin{equation}
+  \left[
+	\begin{array}{c}
+		y_0 \\
+		y_1 \\
+		y_2 \\
+		y_3 \\
+		y_4 \\
+		y_5 \\
+		y_6 \\
+		y_7 \\
+		y_8 \\
+		y_9 \\
+	\end{array}
+  \right]
+ \quad = \quad
+  \left[
+	\begin{array}{ccccccccccc}
+	1 &0 &0 &0 &0 &0 &0 &0 &0 &0 \\
+	1 &1 &0 &0 &0 &0 &0 &0 &0 &0 \\
+	1 &1 &1 &0 &0 &0 &0 &0 &0 &0 \\
+	1 &1 &1 &1 &0 &0 &0 &0 &0 &0 \\
+	1 &1 &1 &1 &1 &0 &0 &0 &0 &0 \\
+	1 &1 &1 &1 &1 &1 &0 &0 &0 &0 \\
+	1 &1 &1 &1 &1 &1 &1 &0 &0 &0 \\
+	1 &1 &1 &1 &1 &1 &1 &1 &0 &0 \\
+	1 &1 &1 &1 &1 &1 &1 &1 &1 &0 \\
+	1 &1 &1 &1 &1 &1 &1 &1 &1 &1 
+	\end{array}
+  \right]
+  \ \ 
+  \left[
+	\begin{array}{c}
+		x_0 \\
+		x_1 \\
+		x_2 \\
+		x_3 \\
+		x_4 \\
+		x_5 \\
+		x_6 \\
+		x_7 \\
+		x_8 \\
+		x_9 \\
+	\end{array}
+  \right]
+\label{eqn:mytri}
+\end{equation}
+%Having 1/2 instead of 1 on the diagonal clutters our code a little
+%but it is a worthwhile improvement. 
+%With 1/2, the summation equivalent of
+%$\int_{-\infty}^t + \int_t^{\infty} = \int_{-\infty}^\infty$
+%remains exactly true.
+%Simplifying the 1/2 to a 1 is also accurate if
+%we agree to having the integral evaluated half way between two mesh points.
+%For most applications, however, it is more convenient to have
+%the integral represented on the same mesh as the function itself,
+%so we need the 1/2.
+(In some applications the 1 on the diagonal is replaced by 1/2.)
+Causal integration is
+the simplest prototype of a recursive operator.
+\sx{recursion, integration}
+The coding is trickier than operators we considered earlier.
+Notice when you compute $y_5$ that it is the sum of 6 terms,
+but that this sum is more quickly computed as $y_5 = y_4 + x_5$.
+Thus equation~(\ref{eqn:mytri}) is more efficiently thought of as
+the recursion
+\begin{equation}
+y_t \quad = \quad y_{t-1} + x_t
+\quad
+\quad
+\quad {\rm for\ increasing\ } t
+\label{eqn:myrecur}
+\end{equation}
+(which may also be regarded as a numerical representation
+of the \bx{differential equation} $dy/dt=x$.)
+\par
+When it comes time to think about the adjoint, however,
+it is easier to think of equation~(\ref{eqn:mytri}) than of~(\ref{eqn:myrecur}).
+Let the matrix of equation~(\ref{eqn:mytri}) be called $\bold C$.
+Transposing to get $\bold C '$ and applying it to $\bold y$
+gives us something back in the space of $\bold x$,
+namely $\tilde{\bold x} = \bold C' \bold y$.
+From it we see that the adjoint calculation,
+if done recursively,
+needs to be done backwards like
+\begin{equation}
+\tilde x_{t-1} \quad = \quad \tilde x_{t} + y_{t-1}
+\quad
+\quad
+\quad {\rm for\ decreasing\ } t
+\label{eqn:backrecur}
+\end{equation}
+We can sum up by saying that the adjoint of causal integration
+is anticausal integration.
+\par
+A subroutine to do these jobs is \texttt{causint()} \vpageref{/prog:causint}.
+The code for anticausal integration is not obvious
+from the code for integration and the adjoint coding tricks we
+learned earlier.
+To understand the adjoint, you need to inspect
+the detailed form of the expression $\tilde{\bold x} = \bold C' \bold y$
+and take care to get the ends correct.
+\progdex{causint}{causal integral}
+\par
+%\activesideplot{causint}{width=3.00in,height=3.2in}{ER}{
+\activesideplot{causint}{width=3.00in}{ER}{
+	{\tt in1} is an input pulse.
+	{\tt C in1} is its causal integral.
+	{\tt C' in1} is the anticausal integral of the pulse.
+	{\tt in2} is a separated doublet.
+	Its causal integration is a box and its anticausal integration
+	is the negative.
+	{\tt CC in2} is the double causal integral of {\tt in2}.
+	How can an equilateral triangle be built?
+	}
+
+\par
+Later we will consider equations
+to march wavefields up towards the earth's surface,
+a layer at a time, an operator for each layer.
+Then the adjoint will start from the earth's surface
+and march down, a layer at a time, into the earth.
+\begin{exer}
+\item
+Modify the calculation in Figure~\ref{fig:causint} to make
+a triangle waveform on the bottom row.
+%\item
+%Notice that the triangle waveform is not time aligned
+%with the input {\tt in2}.
+%Force time alignment with the operator 
+%${\bold C' \bold C}$ or
+%${\bold C  \bold C'}$.
+%\item
+%Modify \GPROG{causint} by changing the diagonal to contain
+%1/2 instead of 1.
+%Notice how time alignment changes in Figure~\FIG{causint}.
+\end{exer}
+
+\section{ADJOINT DEFINED: DOT-PRODUCT TEST}
+\par
+There is a huge gap between the
+conception of an idea and putting it into practice.
+During development, things fail far more often than not.
+Often, when something fails,
+many tests are needed to track down the cause of failure.
+Maybe the cause cannot even be found.
+More insidiously,
+failure may be below the threshold of detection
+and poor performance may be suffered for years.
+I find the \bx{dot-product test} to be an extremely valuable checkpoint.
+
+\par
+Conceptually, the idea of matrix transposition is simply ${a}_{ij}'=a_{ji}$.
+In practice, however, we often encounter matrices far too large
+to fit in the memory of any computer.
+Sometimes it is also not obvious how to formulate the process at hand
+as a matrix multiplication.
+(Examples are differential equations and fast Fourier transforms.)
+What we find in practice is that an application and its adjoint 
+amounts to two subroutines. The first subroutine
+amounts to the matrix multiplication $ \bold A \bold x$.
+The adjoint subroutine computes $\bold A' \bold y$,
+where $\bold A'$ is the conjugate-transpose matrix.
+In a later chapter we will be solving huge sets of simultaneous equations.
+Then both subroutines are required.
+We are doomed from the start if the practitioner
+provides an inconsistent pair of subroutines.
+The dot product test is a simple test for verifying that the two 
+subroutines are adjoint to each other.
+
+\par
+The associative property of linear algebra says that
+we do not need parentheses in a vector-matrix-vector product
+like $\bold y' \bold A \bold x $ because we get the same
+result no matter where we put the parentheses.
+They serve only to determine the
+sequence of computation.
+Thus,
+\begin{eqnarray}
+\bold y' ( \bold A \bold x ) &=& ( \bold y' \bold A )  \bold x   \\
+\bold y' ( \bold A \bold x ) &=& ( \bold A' \bold y )' \bold x 
+\label{eqn:bilin2}
+\end{eqnarray}
+(In general, the matrix is not square.)
+For the dot-product test,
+load the vectors $\bold x$ and $\bold y$ with random numbers.
+Compute the vector $\tilde \bold y = \bold A\bold x$
+using your program for $\bold A$,
+and compute
+$\tilde \bold x = \bold A'\bold y$
+using your program for $\bold A'$.
+Inserting these into equation~(\ref{eqn:bilin2})
+gives you two scalars that should be equal.
+\begin{equation}
+\bold y' ( \bold A \bold x ) \eq
+\bold y' \tilde \bold y \eq \tilde \bold x ' \bold x
+\eq ( \bold A' \bold y )' \bold x
+\label{eqn:bilin}
+\end{equation}
+The left and right sides of this equation will be computationally equal
+only if the program doing $\bold A'$ is indeed adjoint
+to the program doing $\bold A$
+(unless the random numbers do something miraculous).
+
+\par
+I tested (\ref{eqn:bilin}) on many operators
+and was surprised and delighted to find
+that it is often satisfied to an accuracy near the computing precision.
+I do not doubt that larger rounding errors could occur,
+but so far,
+every time I encountered a relative discrepancy of $10^{-5}$ or more,
+I was later able to uncover a conceptual or programming error.
+%Naturally,
+%when I do dot-product tests, I scale the implied matrix to a
+%small dimension in order
+%to speed things along, and to be sure that
+%boundaries are not overwhelmed by the much larger interior.
+
+\par
+Do not be alarmed if the operator you have defined has \bx{truncation} errors.
+Such errors in the definition of the original operator
+should be identically matched by
+truncation errors in the adjoint operator.
+\sx{adjoint truncation errors}
+If your code passes the \bx{dot-product test},
+then you really have coded the adjoint operator.
+In that case, you can take advantage of the standard methods of mathematics
+to obtain inverse operators.
+
+\par
+We can speak of a continuous function $f(t)$ or a discrete one $f_t$.
+For continuous functions we use integration,
+and for discrete ones we use summation.
+In formal mathematics the dot-product test 
+{\em  defines} the adjoint operator,
+except that the summation in the dot product
+may need to be changed to an integral.
+The input or the output or both can be given
+either on a continuum or in a discrete domain.
+So the dot-product test
+$\bold y' \tilde \bold y = \tilde \bold x ' \bold x$
+could have an integration on one side of the equal sign
+and a summation on the other.
+Linear-operator theory is rich with concepts,
+but I will not develop it here.
+I assume that you studied it before you came to read this book,
+and that it is my job to show you how to use it.
+
+\subsection{What is an adjoint operator?}
+In mathematics the word ``\bx{adjoint}'' has three meanings.
+One of them, the so-called Hilbert adjoint,
+is the one generally found in Physics and Engineering
+and it is the one used in this book.
+\sx{adjoint operator}
+\sx{operator, adjoint}
+In Linear Algebra is a different matrix,
+called the \bx{adjugate} matrix.
+It is a matrix whose elements
+are signed cofactors (minor determinants).
+For invertible matrices,
+this matrix is the determinant times the inverse matrix.
+It is computable without ever using division,
+so potentially the adjugate can be useful in applications
+where an inverse matrix cannot.
+Unfortunately, the adjugate matrix is sometimes called the adjoint matrix
+particularly in the older literature.
+Because of the confusion of multiple meanings of the word adjoint,
+in the first printing of FGDP I avoided the use of the word,
+substituting the definition, ``conjugate transpose''.
+Unfortunately this was often abbreviated to ``conjugate''
+which caused even more confusion.
+
+\begin{exer}
+\item
+Suppose a linear operator $\bold A$ has
+its input in the discrete domain and
+its output in the continuum.
+How does the operator resemble a matrix?
+Describe the operator $\bold A'$ which has
+its output in the discrete domain and
+its input in the continuum.
+To which do you apply the words
+``scales and adds some functions,''
+and to which do you apply the words
+``does a bunch of integrals''?
+What are the integrands?
+
+\end{exer}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

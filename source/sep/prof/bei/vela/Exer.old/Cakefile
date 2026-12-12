@@ -1,0 +1,278 @@
+#define SRCDIR ./Src
+#define S	SRCDIR
+#include <SEP.defs>
+#define LIBS	SEPLIB SEPCLASSLIB FLIB2 SYSLIB
+
+#define	CLASSDATA	/r5/jon/classdata
+
+#define	BINARIES	 Interp1.x  Vnmo.x  Vmovie.x Vscale.x
+
+#define	T	title
+#define	L1	label1
+#define	L2	label2
+#define	NULL	/dev/null
+
+#define TARG1	-geometry 400x800  stretchy=y want_text=n   
+
+
+
+
+default&:	figures
+		cake view
+
+
+restore&:	paper.tex.orig  q1.v.orig q1.save.P.orig q2.save.P.orig \
+		  vel.dat.orig answer1.v.orig answer2.v.orig \
+		  q1.v.orig q2.v.orig vel-nmo.v.orig nmo-answer2.v.orig
+		cake clean
+		cp paper.tex.orig  paper.tex
+		cp q1.save.P.orig q1.save.P
+		cp q1.v.orig  q1.v
+		cp q2.save.P.orig q2.save.P
+		cp q2.v.orig  q2.v
+		cp vel.dat.orig vel.dat.save
+		cp answer1.v.orig  answer1.v
+		cp answer2.v.orig  answer2.v
+		cp vel-nmo.v.orig vel-nmo.v
+		cp nmo-answer2.v.orig nmo-answer2.v
+
+
+
+
+
+#define	PSFIGS	answer1.ps  q1.ps  q2.ps  nmo-answer2.ps  vel-nmo.ps
+#define	VFIGS	answer1.v   q1.v   q2.v   nmo-answer2.v   vel-nmo.v
+#define FIGURES	VFIGS PSFIGS
+
+figures&:	FIGURES
+
+
+view&:		FIGURES paper.dvi
+		texpr -s -v paper.dvi
+
+print&:		FIGURES paper.tex
+		texpr -s -2 paper.tex
+		cake clean
+
+paper.dvi:	FIGURES paper.tex 
+		texpr -s  -v -2 -d paper.tex
+
+
+
+$$ PostScript $$...
+
+%.ps:		%.v
+		pstexpen %.v %.ps
+
+
+
+$$ PREPROCESSING $$...
+
+raw.H:		CLASSDATA/midpts.HH 
+		Window < CLASSDATA/midpts.HH n3=1 | Tpow tpow=-1.0 > junkW.H
+		Bandpass < junkW.H  flo=10 fhi=40 | Mute vmute=2.0 > raw.H
+		echo "label1='time (s)'" >> raw.H
+		echo "label2='offset (km)'" >> raw.H
+		echo "title=' '" >> raw.H
+		Rm junkW.H
+
+
+
+$$ ANSWER 1 $$...
+
+answer1.v:	answer1.v.orig
+		cp answer1.v.orig answer1.v
+
+
+
+$$ QUESTION1 $$...
+
+q1&:		q1.xtp  BINARIES
+		xtpanel -file q1.xtp
+
+frame&:		
+		( /bin/csh -f frame.sh )
+
+cmp.H:		raw.H m.P
+		Agc < raw.H detect=1 | Mute par=m.P    > cmp.H
+
+vmovie1.H:	cmp.H  q1.P  Vmovie.x
+		Vmovie.x < cmp.H  par=q1.P f_nmo=cmovie1.H > vmovie1.H
+
+vmovie1.B:	vmovie1.H  
+		Taplot < vmovie1.H  gainpanel=all > vmovie1.B
+		Taplot < cmovie1.H  gainpanel=all > cmovie1.B
+
+Vmovie1.B:	vmovie1.B 
+		Merge axis=2  cmovie1.B  vmovie1.B > Vmovie1.B
+
+
+Plot_q1&:	Vmovie1.B
+		Ta2vplot < Vmovie1.B T="`Get < q1.P v0 dv nv`" wantaxis2=n |Tube
+
+q1.v:		q1.save.P 
+		cp q1.save.P q1.P; cake Vmovie1.B
+		Window < Vmovie1.B f3=`Get < q1.save.P parform=n frame` n3=1                      > Vjunk.B
+		Ta2vplot < Vjunk.B wantaxis2=n T="`Get < q1.save.P v0 dv nv`"                          out=q1.v > NULL
+		Rm Vjunk.B
+
+
+
+
+$$  QUESTION 2 $$...
+
+q2&:		q2.xtp  BINARIES
+		xtpanel -file q2.xtp
+
+cmp2.H:		raw.H q2.P
+		Agc < raw.H detect=1 | Mute par=q2.P  > cmp2.H
+
+
+vmovie2.H:	cmp2.H  q2.P  Vmovie.x
+		Vmovie.x < cmp2.H  par=q2.P f_nmo=cmovie2.H > vmovie2.H
+
+vmovie2.B:	vmovie2.H  
+		Taplot < vmovie2.H  gainpanel=all > vmovie2.B
+		Taplot < cmovie2.H  gainpanel=all > cmovie2.B
+
+Vmovie2.B:	vmovie2.B 
+		Merge axis=2  cmovie2.B  vmovie2.B > Vmovie2.B
+
+
+Plot_q2&:	Vmovie2.B
+		Ta2vplot < Vmovie2.B T="`Get < q2.P vmute tramp tpow xpow`"                       wantaxis2=n  | Tube
+
+q2.v:		q2.save.P 
+		cp q2.save.P q2.P; cake Vmovie2.B
+		Window < Vmovie2.B f3=`Get < q2.P parform=n frame` n3=1                           > Vjunk.B
+		Ta2vplot < Vjunk.B wantaxis2=n T="`Get < q2.P vmute tramp tpow                     xpow`"  out=q2.v > NULL
+		Rm Vjunk.B
+
+
+
+
+
+
+
+$$ QUESTION 3 $$...
+
+q3&:		q3.xtp  BINARIES
+		xtpanel -file q3.xtp
+
+
+vel64.H:	veldat.HH
+		Dd < veldat.HH ein=0 esize=4 > vel64.H
+
+
+vel.H:		vel64.H  Interp1.x
+		Interp1.x < vel64.H ntrp=8 > junkI.H
+		Window < junkI.H  n1=500 > vel.H
+		Rm junkI.H
+
+
+slow.H:		vel.H
+		Gpow < vel.H gpow=-1 > slow.H
+
+
+
+
+NMO_cmp2.H:	cmp2.H slow.H
+		Nmo1 < cmp2.H slowfit=slow.H | Scale dscale=1. > junkN.H
+		Stack1 < cmp2.H slowfit=slow.H | Scale dscale=4.0  > junkS.H
+		Scale < junkS.H dscale=0. > zero.H
+		Merge axis=2 space=n junkN.H zero.H zero.H junkS.H zero.H zero.H                  > NMO_cmp2.H
+		Rm junkN.H junkS.H zero.H
+
+vel.v:		vel.H 
+		Graph < vel.H min2=1.3 max2=2.5 transp=y yreverse=y                               plotfat=5 fastplot=20 out=vel.v > NULL
+
+
+vscan.v:	vmovie2.B
+                Window < vmovie2.B f3=`Get <q2.P parform=n frame` n3=1 >Vjunk.B
+                Ta2vplot < Vjunk.B T="Velocity scan and manual pick"                              L2="velocity (km/s)" min2=1.3 max2=2.5 out=vscan.v > NULL
+		Rm Vjunk.B
+
+vvscan.v:	vel.v vscan.v
+		vp_Overlay vscan.v vel.v > vvscan.v
+
+
+Plot_vel&:      vvscan.v
+                tube vvscan.v -geometry 400x800 stretchy=y want_text=n  
+
+
+cmp2.v:		cmp2.H  
+		Wiggle < cmp2.H poly=y transp=y yreverse=y T="INPUT CMP GATHER"                           out=cmp2.v > NULL
+
+nmo.v:		NMO_cmp2.H  
+		Wiggle < NMO_cmp2.H poly=y transp=y yreverse=y T="YOUR NMO + STACK"                     out=nmo.v > NULL
+
+
+vel-nmo.v:	vvscan.v  nmo.v
+		vp_SideBySideAniso vvscan.v nmo.v > vel-nmo.v
+
+vel-nmo.ps:	vel-nmo.v
+		pstexpen  vel-nmo.v  vel-nmo.ps
+
+
+Plot_nmo&:	vel-nmo.v
+		tube vel-nmo.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+answer2.v:	answer2.v.orig
+		cp -p answer2.v.orig answer2.v
+
+
+nmo-answer2.v:	nmo.v answer2.v
+		vp_SideBySideAniso  nmo.v  answer2.v > nmo-answer2.v
+
+nmo-answer2.ps:	nmo-answer2.v
+		pstexpen  nmo-answer2.v   nmo-answer2.ps
+
+
+
+Plot_answer2&:	nmo-answer2.v
+		tube nmo-answer2.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+
+
+$$$ BINARIES $$$
+
+binaries&:	BINARIES
+
+Interp1.x:	Interp1.o
+                FC LDOPTS Interp1.o  LIBS   -o  Interp1.x
+
+Vnmo.x:		Vnmo.o vnmo.o
+                FC LDOPTS Vnmo.o vnmo.o  LIBS   -o  Vnmo.x
+
+Vmovie.x:	Vmovie.o vmovie.o
+                FC LDOPTS Vmovie.o vmovie.o  LIBS   -o  Vmovie.x
+
+Vscale.x:	Vscale.o vscale.o
+                FC LDOPTS Vscale.o vscale.o  LIBS   -o  Vscale.x
+
+
+
+
+
+$$$  IDOC RULE  $$$
+
+%.action:	%.v
+		tube %.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+clean&:
+		-rm -f *.H *.B  *.ps *.v *.x *.o  *.aux *.log *.dvi *junk*
+
+
+
+
+#include <SEP.prog.rules>
+#include <SEP.obj.rules>
+$#include <SEP.idoc.rules>

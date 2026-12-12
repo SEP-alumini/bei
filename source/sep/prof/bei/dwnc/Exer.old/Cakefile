@@ -1,0 +1,80 @@
+#define USRLIBS SEPCLASSLIB
+#define BINDIR .
+#include <SEP.defs>
+#define FIGDIR .
+#define FIGLIST modimg vofz
+
+default&:	read
+
+read& view&: 	FIGDIR/modimg.ps FIGDIR/vofz.ps
+	texpr -v -s -2 paper.tex
+
+print&:		FIGDIR/modimg.ps FIGDIR/vofz.ps
+	texpr -s -2 paper.tex
+
+FIGDIR/%.ps:	FIGDIR/%.v
+	pstexpen FIGDIR/%.v FIGDIR/%.ps color=y
+	
+#define WIGARGU transp=y yreverse=y poly=y label2='X (m)' label1='Time (s)'
+#define WIGARGD transp=y yreverse=y poly=y label2='X (m)' label1='Depth (m)' 
+#define TARGU label2='X (m)' label1='Time (s)' title='Upward continuation'
+#define TARGD label2='X (m)' label1='Depth (m)' title='Downward continuation'
+#define TVA gainpanel=all pclip=99
+
+#define PHASE Phase.o phaseshift.o
+Phase.x:  PHASE 
+          FLINK(PHASE,Phase.x)
+
+#define PHASEVZ Phase.o phasevofz.o
+Phasevofz.x:  PHASEVZ 
+          FLINK(PHASEVZ,Phasevofz.x)
+
+Spike.H:
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=10 d2=10 >Spike.H
+
+Model.H up.H:	Phase.x
+	Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=10 d2=10 >Spike.H
+	<Spike.H Phase.x nt=64 dt=0.01 conj=0 add=0 v=2000. movie=up.H >Model.H
+
+
+up.v3 Model.v:		Model.H up.H
+	Wiggle WIGARGU title='Model'<Model.H out=Model.v>/dev/null
+	Taplot TVA < up.H | Ta2vplot TARGU out=up.v3 >/dev/null
+
+Image.H down.H:	Model.H Phase.x
+	<Model.H Phase.x nz=64 dz=10 conj=1 add=0 v=2000. movie=down.H >Image.H
+
+down.v3 Image.v:		Image.H down.H
+	Wiggle WIGARGD title='Image' <Image.H out=Image.v >/dev/null
+	Taplot TVA < down.H | Ta2vplot TARGD out=down.v3 >/dev/null
+
+FIGDIR/modimg.v:	Image.v Model.v
+	vp_SideBySideAniso Model.v Image.v > FIGDIR/modimg.v
+
+Model2.H up2.H:		Phasevofz.x
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=10 d2=10 > Spike.H
+       <Spike.H  Phasevofz.x nt=64 dt=0.01 conj=0 v=2000. movie=up2.H  >Model2.H
+
+Image2.H down2.H:	 Phasevofz.x Model2.H
+       <Model2.H Phasevofz.x nz=64 dz=10   conj=1 v=2000. movie=down2.H>Image2.H
+
+FIGDIR/vofz.v Image2.v Model2.v up2.v3 down2.v3: Image2.H Model2.H up2.H down2.H
+	Wiggle WIGARGD title='Image v(z)'<Image2.H out=Image2.v>/dev/null
+	Taplot TVA <down2.H | Ta2vplot TARGD out=down2.v3>/dev/null
+	Wiggle WIGARGU title='Model v(z)'<Model2.H out=Model2.v>/dev/null
+	Taplot TVA <  up2.H | Ta2vplot TARGU out=up2.v3  >/dev/null
+	vp_SideBySideAniso Model2.v Image2.v > FIGDIR/vofz.v
+
+movie%&:	%.v3
+	tube %.v3
+
+view%&:	%.v
+	tube %.v
+
+clean&:	
+	-RM_CMD *.dvi *.aux *.bbl TEX*
+	-RM_CMD *.x *.o a.out core j* *.f *.V *.ps *.v *.trace *.v3
+	-Rm *.H
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

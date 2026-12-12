@@ -1,0 +1,9 @@
+This directory contains stuff needed for true amplitude stack.
+The idea is to stack a bunch of ones to find the proper weighting
+function after the mute is applied.
+
+It seems to work, but I decided that tru amplitude stacking
+was best omitted from the elementary part of the book.
+
+Especially since the Gulf of Mexico data is not waw data
+but has already been gained in some way unknown to me.  -Jon

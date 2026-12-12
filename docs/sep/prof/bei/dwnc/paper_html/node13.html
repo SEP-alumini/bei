@@ -1,0 +1,339 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Adjointness and ordinary differential equations</TITLE>
+<META NAME="description" CONTENT="Adjointness and ordinary differential equations">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">Vertical exaggeration example</A>
+<B> Up:</B> <A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node12.html">Damped square root</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Adjointness and ordinary differential equations</A>
+</H2>
+<P>
+It is straightforward to adapt the simple programs
+<TT>phasemig()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node10.html#_prog:phasemig"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> and
+<TT>phasemod()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node10.html#_prog:phasemod"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+to depth variable velocity.
+As you might suspect, the two processes are adjoint to each other,
+and for reasons given at the end of chapter&nbsp;<A HREF="#conj_paper:conj"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+it is desirable to code them to be so.
+With differential equations and their boundary conditions,
+the concept of adjoint is more subtle than previous examples.
+Thus, I postponed till here the development of adjoint code
+for phase-shift migration.
+This coding is a little strenuous,
+but it affords a review of many basic concepts,
+so we do so here. (Feel free to skip this section.)
+It is nice to have a high quality code for this fundamental operation.
+<P><P>
+Many situations in physics are expressed by the differential equation
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="157" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img71.gif"
+ ALT="\begin{displaymath}
+{du \over dz} \ - \ i \alpha \, u \quad =\quad s(z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+In the migration application,
+<I>u</I>(<I>z</I>) is the up-coming wave,
+<IMG WIDTH="124" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img72.gif"
+ ALT="$\alpha=-\sqrt{\omega^2 /v^2 - k_x^2}$">,<I>s</I>(<I>z</I>) is the exploding-reflector source.
+We take the medium to be layered
+(<I>v</I> constant in layers)
+so that <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img73.gif"
+ ALT="$\alpha$"> is constant in a layer,
+and we put the sources at the layer boundaries.
+Thus within a layer we have <IMG WIDTH="111" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img74.gif"
+ ALT="$du / dz - i \alpha \, u = 0$">which has the solution 
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="204" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img75.gif"
+ ALT="\begin{displaymath}
+u(z_k+\Delta z ) \quad =\quad u(z_k)\ e^{i \alpha \Delta z}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+For convenience, we use the ``<B>delay operator</B>''
+in the <I>k</I>-th layer
+<IMG WIDTH="75" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img76.gif"
+ ALT="$Z_k= e^{-i \alpha \Delta z}$">so the delay of upward propagation is expressed by
+<IMG WIDTH="136" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img77.gif"
+ ALT="$ u(z_k) = Z_k \, u(z_k+\Delta z )$">.(Since <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img73.gif"
+ ALT="$\alpha$"> is negative for upcoming waves,
+<IMG WIDTH="75" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img76.gif"
+ ALT="$Z_k= e^{-i \alpha \Delta z}$">has a positive exponent which represents delay.)
+Besides crossing layers, we must cross layer boundaries
+where the (reflection) sources add to the upcoming wave.
+Thus we have
+<A NAME="eqn:modeling">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:modeling">&#160;</A><IMG WIDTH="182" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img78.gif"
+ ALT="\begin{displaymath}
+u_{k-1} \quad =\quad Z_{k-1} u_k + s_{k-1}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Recursive use of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:modeling">20</A>) across a medium
+of three layers is expressed in matrix form as
+<A NAME="eqn:matrecur">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:matrecur">&#160;</A><IMG WIDTH="514" HEIGHT="82"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+\bold M \, \bold u \quad =\quad
+\left[
+ \begin{array}
+{cccc}...
+ ...\  s_1 \\  s_2 \\  s_3
+ \end{array} \right]
+\quad =\quad\bold s\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<P>
+A recursive solution begins at the bottom
+with <I>u<SUB>3</SUB></I>=<I>s<SUB>3</SUB></I> and propagates upward.
+<P><P>
+The adjoint (complex conjugate) of the delay operator <I>Z</I>
+is the time advance operator <IMG WIDTH="10" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img80.gif"
+ ALT="$\bar Z$">.The adjoint of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:matrecur">21</A>)
+is given by
+<P><A NAME="eqn:toomuch">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:toomuch">&#160;</A><IMG WIDTH="519" HEIGHT="82"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+\bold M' \, \tilde {\bold s} \quad =\quad
+\left[
+ \begin{arr...
+ ...u_1 \\  u_2 \\  u_3
+ \end{array} \right] \ 
+\quad =\quad\bold u\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+where <IMG WIDTH="22" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img82.gif"
+ ALT="$\tilde s(z)$"> (summed over frequency) is the migrated image.
+The adjointness of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:matrecur">21</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:toomuch">22</A>)
+seems obvious,
+but it is not the elementary form we are familiar with
+because the matrix multiplies the <EM>output</EM>
+(instead of multiplying the usual <EM>input</EM>).
+To prove the adjointness, notice that
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:matrecur">21</A>) 
+is equivalent to <IMG WIDTH="64" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img83.gif"
+ ALT="$\bold u = {\bold M}^{-1}\bold s$"> whose
+adjoint, by definition,
+is <IMG WIDTH="78" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img84.gif"
+ ALT="$\tilde{\bold s} = ({\bold M}^{-1})' \bold u$">which 
+is <IMG WIDTH="78" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img85.gif"
+ ALT="$\tilde{\bold s} = {(\bold M')}^{-1} \bold u$">(because of the basic mathematical fact
+that the adjoint of an inverse is the inverse of the adjoint)
+which gives <IMG WIDTH="53" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img86.gif"
+ ALT="$\bold M' \tilde\bold s = \bold u$">which is equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:toomuch">22</A>).
+<P><P>
+We observe the wavefield only on the surface <I>z</I>=0,
+so the adjointness of
+equations&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:matrecur">21</A>)
+and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:toomuch">22</A>)
+is academic because it relates the wavefield at all depths
+with the source at all depths.
+We need to truncate <IMG WIDTH="9" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img87.gif"
+ ALT="$\bold u$"> to its first coefficient <I>u<SUB>0</SUB></I>
+since the upcoming wave is known only at the surface.
+This truncation changes the adjoint in a curious way.
+We rewrite equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:matrecur">21</A>)
+using a truncation operator <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img88.gif"
+ ALT="$\bold T$"> that is
+the row matrix <IMG WIDTH="96" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img89.gif"
+ ALT="$\bold T = [1,0,0,\cdots ]$"> getting
+<IMG WIDTH="117" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img90.gif"
+ ALT="$\bold u_0 = \bold T\bold u = \bold T \bold M^{-1} \bold s$">.Its adjoint is
+<IMG WIDTH="190" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img91.gif"
+ ALT="$\hat {\bold s} = (\bold M^{-1})' \bold T' \bold u_0'
+ = (\bold M')^{-1} \bold T' \bold u_0' $">or
+<IMG WIDTH="72" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img92.gif"
+ ALT="$\bold M' \hat {\bold s} = \bold T'\bold u_0$">which looks like
+<A NAME="eqn:conjrecur">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:conjrecur">&#160;</A><IMG WIDTH="444" HEIGHT="82"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img93.gif"
+ ALT="\begin{displaymath}
+\bold M' \, \tilde {\bold s} \quad =\quad
+\left[
+ \begin{arr...
+ ...begin{array}
+{c}
+ u_0 \\  0 \\  0 \\  0
+ \end{array} \right] \\ end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+The operator <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#eqn:conjrecur">23</A> is a recursion
+<P>
+beginning from <IMG WIDTH="45" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img94.gif"
+ ALT="$\tilde s_0 = u_0$">and continuing downward with
+<A NAME="eqn:imaging">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:imaging">&#160;</A><IMG WIDTH="135" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img95.gif"
+ ALT="\begin{displaymath}
+\tilde s_k \quad =\quad\bar Z_{k-1} \ \tilde s_{k-1}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+<P><P>
+A final feature of the migration application
+is that the image is formed from <IMG WIDTH="6" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/img96.gif"
+ ALT="$\tilde \bold s$">by summing over all frequencies.
+Although I believe the mathematics above
+and the code in subroutine <TT>gazadj()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node13.html#_prog:gazadj"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+I ran the dot product test to be sure!
+<A NAME="_prog:gazadj">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Phase shift modeling and migration.   (Warning: destroys its input!)
+#
+subroutine gazadj( adj, dt,dx, v,nt,nx, modl,         data )
+integer            adj,          nt,nx,                  iw, ikx, iz,nz
+complex eiktau, cup,                    modl(nt,nx),  data(nt,nx)
+real                      dt,dx, v(nt),              pi, w,w0,dw, kx,kx0,dkx,qi
+call adjnull(     adj,  0,              modl,nt*nx*2, data,nt*nx*2 )
+pi = 4.*atan(1.);       w0  = -pi/dt;   dw = 2.*pi/(nt*dt);    qi=.5/(nt*dt)
+nz = nt;                kx0 = -pi/dx;   dkx= 2.*pi/(nx*dx)
+if( adj == 0)   call ft2axis( 0, -1., nz, nx, modl)
+else    {       call ft2axis( 0, -1., nt, nx, data)
+                call ft1axis( 0,  1., nt, nx, data)
+                }
+do ikx  = 2, nx     {       kx = kx0 + (ikx-1) * dkx
+do iw   = 2, 1+nt/2 {       w  = w0  + (iw -1) * dw
+        if( adj== 0) { data(iw,ikx) = modl(nz,ikx)
+                do iz = nz-1, 1, -1 
+                        data(iw,ikx) = data(iw,ikx) * eiktau(dt,w,v(iz)*kx,qi) +
+                                       modl(iz,ikx)
+                }
+        else {          cup          = data(iw,ikx)
+                do iz = 1, nz {
+                        modl(iz,ikx) = modl(iz,ikx)  +  cup
+                        cup          = cup *  conjg(  eiktau(dt,w,v(iz)*kx,qi))
+                        }
+                }
+        }}
+if( adj == 0)  {  call ft1axis( 1,  1., nt, nx, data)
+                  call ft2axis( 1, -1., nt, nx, data) }
+else            { call ft2axis( 1, -1., nz, nx, modl) }
+return; end
+</PRE></FONT>
+<P>
+Finally, a few small details about the code.
+The loop on spatial frequency <TT>ikx</TT>
+begins at <TT>ikx=2</TT>.
+The reason for the 2, instead of a 1,
+is to omit the Nyquist frequency.
+If the Nyquist frequency were to be included,
+it should be divided into one half at positive Nyquist and one half
+at negative Nyquist, which would clutter the code
+without adding practical value.
+Another small detail is that the loop
+on temporal frequency <TT>iw</TT>
+begins at <TT>iw=1+nt/2</TT>
+which effectly omits negative frequencies.
+This is purely an economy measure.
+Including the negative frequencies would assure that the
+final image be real, no imaginary part.
+Omitting negative frequencies simply gives an imaginary part
+that can be thrown away,
+and gives the same real image, scaled by a half.
+The factor of two speed up makes these tiny compromises well worthwhile.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node14.html">Vertical exaggeration example</A>
+<B> Up:</B> <A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node9.html">PHASE-SHIFT MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/dwnc/paper_html/node12.html">Damped square root</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

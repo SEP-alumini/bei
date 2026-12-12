@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Explicit heat-flow equation</TITLE>
+<META NAME="description" CONTENT="Explicit heat-flow equation">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html224"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">The leapfrog method</A>
+<B> Up:</B> <A NAME="tex2html225"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html">First derivatives, implicit method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Explicit heat-flow equation</A>
+</H2>
+<P><P>
+The <B>heat-flow equation</B>&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html#eqn:heatfloweqn">6</A>)
+is a prototype for migration. Let us recopy
+the heatflow equation letting <I>q</I> denote the temperature.
+<A NAME="eqn:two5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two5">&#160;</A><IMG WIDTH="128" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img70.gif"
+ ALT="\begin{displaymath}
+{ \partial q \over \partial t } \eq
+{ \sigma \over C }\ { \partial^{2\,} q \over \partial x^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+Implementing (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two5">23</A>)
+in a computer requires some difference approximations
+for the partial differentials.
+As before we use a subscript notation 
+that allows (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#eqn:two6a">20</A>) to be compacted into
+<A NAME="eqn:two6b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two6b">&#160;</A><IMG WIDTH="140" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img71.gif"
+ ALT="\begin{displaymath}
+{ \partial q \over \partial t } \ \ \ \approx \ \ \ { q_{{t+1}}\ -\ q_t 
+\over \Delta t }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+where <IMG WIDTH="40" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img63.gif"
+ ALT="$t+\Delta t$"> is denoted by  <I>t</I>+1.
+The second-derivative formula may be obtained by doing the first
+derivative twice.
+This leads to  <IMG WIDTH="107" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img72.gif"
+ ALT="$ q_{{t+2}} - 2\,q_{{t+1}} + q_t $">.The formula is usually treated more symmetrically by shifting
+it to  <IMG WIDTH="107" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img73.gif"
+ ALT="$ q_{{t+1}} - 2\,q_t + q_{{t-1}} $">.These two versions
+are equivalent as <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $"> tends to zero, but the more symmetrical
+arrangement will be more accurate when <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $"> is not zero.
+Using superscripts to describe <I>x</I>-dependence gives a finite-difference
+approximation to the second space derivative:
+<A NAME="eqn:two7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two7">&#160;</A><IMG WIDTH="224" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img74.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 q \over \partial x^2 } \ \ \ \approx \ \ \ { q^{{x+1}} 
+\ -\ 2\, q^x \ +\ q^{ x-1 } \over \Delta x^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+Inserting the last two equations into the <B>heat-flow equation</B>
+(and using = to denote <IMG WIDTH="11" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img75.gif"
+ ALT="$ \approx $">) gives
+<P><P>
+<BR>
+<DIV ALIGN="CENTER"><A NAME="eqn:2-1">&#160;</A><A NAME="1401">&#160;</A>
+<TABLE>
+<CAPTION><STRONG>Table 1:</STRONG>
+Differencing star and table
+for one-dimensional <B>heat-flow equation</B>.</CAPTION>
+<TR><TD>
+<DIV ALIGN="CENTER">
+<IMG WIDTH="312" HEIGHT="116" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img76.gif"
+ ALT="\begin{tabular}
+{c\vert\vert c\vert c\vert c\vert c\vert c\vert c\vert c\vert c\...
+ ...\multicolumn{6}{c}{} & & \\ {\em t} & &\multicolumn{6}{c}{} & & \\ \end{tabular}">
+<BR>
+</DIV></TD></TR>
+</TABLE>
+</DIV>
+<BR>
+<P><P>
+<A NAME="eqn:two8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two8">&#160;</A><IMG WIDTH="322" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img77.gif"
+ ALT="\begin{displaymath}
+{ q_{{t+1}}^x \ \ -\ \ q_t^x \over \Delta t } \eq
+{ \sigma \...
+ ..._t^{{x+1}}\ \ -\ 2\,q_t^x \ +\ q_t^{{x-1}} 
+ \over \Delta x^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+(Of course it is not justified to use
+= to denote <IMG WIDTH="11" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img75.gif"
+ ALT="$ \approx $">,but the study of errors must be deferred until the concepts
+have been laid out.
+Errors are studied in IEI chapter 4.
+Letting <IMG WIDTH="117" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img78.gif"
+ ALT="$\alpha = \sigma \, \Delta t / ( C\, \Delta x^2 )$">,equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two8">26</A>) becomes
+<A NAME="eqn:two9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two9">&#160;</A><IMG WIDTH="337" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+q_{{t+1}}^x\ -\ q_t^x \ -\ \alpha \, ( q_t^{{x+1}}\ -\ 2\,q_t^x
+\ +\ q_t^{{x-1}} \, ) \eq 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two9">27</A>) can be <EM>explicitly</EM> solved for
+<I>q</I> for any <I>x</I> at the particular time <I>t</I>+1
+given <I>q</I> at all <I>x</I> for the particular time <I>t</I>
+and hence the name <EM><B>explicit method</B></EM>.
+<P><P>
+Equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two9">27</A>) can be interpreted geometrically
+as a computational
+star in the (<I>x</I>,<I>t</I>)-plane, as depicted in Table&nbsp;<A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.1.
+By moving the star around in the data table
+you will note that it
+can be positioned so that only one number at a time (the 1)
+lies over an unknown element in the data table.
+This enables the computation of subsequent rows
+beginning from the top.
+By doing this you are solving
+the partial-differential equation by the
+finite-difference method.
+There are many possible arrangements
+of initial and side conditions,
+such as zero-value side conditions.
+Next is a computer program for the job and its result.
+<P><P>
+<P><P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html224"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">The leapfrog method</A>
+<B> Up:</B> <A NAME="tex2html225"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html">First derivatives, implicit method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

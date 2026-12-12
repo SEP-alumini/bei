@@ -1,0 +1,334 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE ACOUSTIC WAVE EQUATION</TITLE>
+<META NAME="description" CONTENT="THE ACOUSTIC WAVE EQUATION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html502"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html500"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html496"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node39.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html503"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html">Reflections and the high-frequency</A>
+<B> Up:</B> <A NAME="tex2html501"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html497"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node39.html">Separability in shot-geophone space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00180000000000000000">
+THE ACOUSTIC WAVE EQUATION</A>
+</H1>
+<P><P>
+The acoustic wave equation describes sound waves in a liquid or gas.
+Another more complicated set of equations describes elastic waves in solids.
+Begin with the acoustic case.
+Define          
+
+<PRE><TT>
+<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img202.gif"
+ ALT="$\rho$">  =  mass per unit volume of the fluid             
+<I>u</I>  		 = 		 velocity flow of fluid in the <I>x</I>-direction                   
+<I>w</I>  		 =  		 velocity flow of fluid in the <I>z</I>-direction      
+<I>P</I>  		 =  		 pressure in the fluid
+</TT></PRE>
+
+<P>
+Newton's law of momentum conservation says that a small volume within a
+gas will accelerate if there is an applied force.
+The force arises from pressure differences at opposite sides of
+the small volume.
+Newton's law says
+
+<P ALIGN="CENTER"><IMG WIDTH="393" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img203.gif"
+ ALT="\begin{displaymath}
+\ \rm{mass} \ \times \ \rm{acceleration}\ \ =\ \ 
+ \rm{force}\ \ =\ \ -\ \rm{pressure\ gradient}\end{displaymath}"></P>
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic3a">&#160;</A><A NAME="eqn:acoustic3a">&#160;</A><A NAME="eqn:acoustic3a">&#160;</A><IMG WIDTH="155" HEIGHT="79" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img204.gif"
+ ALT="\begin{eqnarray}
+\rho\ {\partial u \over \partial t } \ \ \ &=&\ \ \ 
+ - \ { \pa...
+ ...t } \ \ \ &=&\ \ \ 
+ -\ { \partial P \over \partial z } 
+\nonumber\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(84)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+<P><P>
+The second physical process is energy storage by compression and volume change.
+If the velocity vector  <I>u</I> at  <IMG WIDTH="54" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img205.gif"
+ ALT="$ x \ +\ \Delta x $">exceeds that at  <I>x</I>,  then
+the flow is said to be diverging.
+In other words, the
+small volume between  <I>x</I> and  <IMG WIDTH="54" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img205.gif"
+ ALT="$ x \ +\ \Delta x $"> is expanding.
+This expansion must lead to a pressure drop.
+The amount of the pressure drop is in proportion to a property of the fluid
+called its 
+<EM>incompressibility</EM>  
+<I>K</I>.
+In one dimension the equation is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="463" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img206.gif"
+ ALT="\begin{displaymath}
+\ \rm{pressure\ drop} \ \ =\ \ \ \rm{(incompressibility)} \ \times \ 
+ \ \rm{(divergence\ of\ velocity)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(85)</TD></TR>
+</TABLE>
+<A NAME="eqn:acoustic4a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic4a">&#160;</A><IMG WIDTH="131" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img207.gif"
+ ALT="\begin{displaymath}
+-\ {\partial P \over \partial t } \ \ \ = \ \ \ 
+ K \ { \partial u \over \partial x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(86)</TD></TR>
+</TABLE>
+In two dimensions it is
+<A NAME="eqn:acoustic4b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic4b">&#160;</A><IMG WIDTH="217" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img208.gif"
+ ALT="\begin{displaymath}
+-\ { \partial P \over \partial t } \eq
+K \ \left( { \partial...
+ ...ver \partial x } \ +\ 
+{ \partial w \over \partial z }
+ \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(87)</TD></TR>
+</TABLE>
+To arrive at the one-dimensional wave equation from
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic3a"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic4a"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+first divide (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic3a"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) by <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img202.gif"
+ ALT="$\rho$"> and
+take its  <I>x</I>-derivative:
+<A NAME="eqn:acoustic5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic5">&#160;</A><IMG WIDTH="190" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img209.gif"
+ ALT="\begin{displaymath}
+{\partial\ \over \partial x }\ {\partial \ \over \partial t ...
+ ...\partial x }
+\ {1 \over \rho }\ { \partial P \over \partial x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(88)</TD></TR>
+</TABLE>
+Second, take the time-derivatives of (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic4a"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic4b"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+In the  solid-earth sciences we are fortunate
+that the material in question does not change during our experiments.
+This means that  <I>K</I> is a constant function of time:
+<A NAME="eqn:acoustic6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic6">&#160;</A><IMG WIDTH="184" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img210.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq
+-\ K\ { \partial \ \over \partial t } \ { \partial \ 
+\over \partial x } \ u\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(89)</TD></TR>
+</TABLE>
+Inserting (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic5"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) into (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic6"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+the one-dimensional scalar wave equation appears.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="177" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img211.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq K \ 
+{ \partial \ \o...
+ ...} \ 
+{1 \over \rho }\ { \partial P \over \partial x }
+\nonumber\end{displaymath}"></TD>
+<TD ALIGN="CENTER">&nbsp;&nbsp;</TD></TR>
+</TABLE>
+In two space dimensions, the exact, acoustic scalar wave equation is
+<A NAME="eqn:acoustic7b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic7b">&#160;</A><IMG WIDTH="309" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img212.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq
+K \ \left( { \partia...
+ ...\ {1 \over \rho }\ 
+{ \partial \ \over \partial z } \ \right) P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(90)</TD></TR>
+</TABLE>
+You will often see the scalar wave equation in a simplified form,
+in which it is assumed that  <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img202.gif"
+ ALT="$\rho$"> is
+not a function of  <I>x</I> and  <I>z</I>.
+Two reasons are often given for this approximation.
+First, observations are practically unable to determine density,
+so density may as well be taken as constant.
+Second, we will soon see that
+Fourier methods of solution do not work for space variable coefficients.
+Before examining the validity of the smooth-density approximation,
+its consequences will be examined.
+It immediately reduces (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic7b"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) to the usual form
+of the scalar wave equation:
+<A NAME="eqn:acoustic8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic8">&#160;</A><IMG WIDTH="236" HEIGHT="95"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img213.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert c\vert} \hline
+\\  $ \displaystyle {\...
+ ...ver\partial z^2}
+\right)\ P $\space \\  \\  \hline\end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(91)</TD></TR>
+</TABLE>
+<P><P>
+To see that this equation is a restatement of
+the geometrical concepts of previous sections,
+insert the trial solution
+<A NAME="eqn:acoustic9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic9">&#160;</A><IMG WIDTH="260" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img214.gif"
+ ALT="\begin{displaymath}
+P \eq \exp ( -\,i \omega t \ +\ i\,k_x x \ +\ i\,k_z z )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(92)</TD></TR>
+</TABLE>
+What is obtained is the
+<EM>
+dispersion relation of the two-dimensional scalar wave equation:
+</EM>
+<A NAME="eqn:acoustic10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:acoustic10">&#160;</A><IMG WIDTH="148" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img215.gif"
+ ALT="\begin{displaymath}
+{ \omega^2 \over K / \rho } \eq k_x^2 \ +\ k_z^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(93)</TD></TR>
+</TABLE>
+In chapter&nbsp;<A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> equation&nbsp;(<A HREF="#dwnc_eqn:wavedisp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+we found an equation like (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic10"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+by considering only the geometrical behavior of waves.
+In equation&nbsp;(<A HREF="#dwnc_eqn:wavedisp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+the wave velocity squared is found
+where <IMG WIDTH="26" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img216.gif"
+ ALT="$ K / \rho $"> stands in equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic10"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+Thus physics and geometry are reconciled by the association
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="87" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img217.gif"
+ ALT="\begin{displaymath}
+v^2 \eq {K \over \rho }
+\nonumber\end{displaymath}"></TD>
+<TD ALIGN="CENTER">&nbsp;&nbsp;</TD></TR>
+</TABLE>
+<P><P>
+Last, let us see why Fourier methods fail when the velocity is
+space variable.
+Assume that  <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img38.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>,  and  <I>k</I><SUB><I>z</I></SUB> are constant functions
+of space.
+Substitute (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic9"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) into (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic8"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+and you get the contradiction that
+<IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img38.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>,  and  <I>k</I><SUB><I>z</I></SUB> must be space variable
+if the velocity is space variable.
+Try again assuming space variability,
+and the resulting equation is still a differential equation,
+not an algebraic equation like (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#eqn:acoustic10"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html504"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html#SECTION00181000000000000000">
+Reflections and the high-frequency limit</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html502"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html500"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html496"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node39.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html503"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html">Reflections and the high-frequency</A>
+<B> Up:</B> <A NAME="tex2html501"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html497"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node39.html">Separability in shot-geophone space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

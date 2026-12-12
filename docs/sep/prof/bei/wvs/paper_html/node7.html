@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Muting</TITLE>
+<META NAME="description" CONTENT="Muting">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node8.html">DIPPING WAVES</A>
+<B> Up:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node4.html">HORIZONTALLY MOVING WAVES</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node6.html">LMO by nearest-neighbor interpolation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00123000000000000000">
+Muting</A>
+</H2>
+Surface waves are a mathematician's delight
+because they exhibit many complex phenomena.
+Since these waves are often extremely strong,
+and since the information they contain about the earth
+refers only to the shallowest layers,
+typically,
+considerable effort is applied to array design in field recording
+to suppress these waves.
+Nevertheless, in many areas of the earth,
+these pesky waves may totally dominate the data.
+<P><P>
+A simple method to suppress <B>ground roll</B> in data processing
+is to multiply a strip of data by a near-zero weight (the mute).
+To reduce truncation artifacts,
+the mute should taper smoothly to zero (or some small value).
+Because of the extreme variability from place to place
+on the earth's surface,
+there are many different philosophies
+about designing mutes.
+Some mute programs use a data dependent weighting function
+(such as automatic gain control).
+Subroutine <TT>mutter()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node7.html#_prog:mutter"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+however, operates on a simpler idea: 
+the user supplies trajectories defining the mute zone.
+<A NAME="_prog:mutter">&#160;</A> <FONT COLOR="#800080"><PRE>
+#  Data is weighted by sine squared inside a mute zone.
+#  The weight is zero when      t &lt;       x * slope0
+#  The weight is one  when      t &gt;  tp + x * slopep
+#  Suggested defaults: slopep = slope0= 1./1.45 sec/km;  tp=.150 sec
+#
+subroutine mutter( tp, slope0,slopep, dt,dx, t0,x0, data,nt,nx)
+integer it,ix,                                           nt,nx
+real t,x, wt,      tp, slope0,slopep, dt,dx, t0,x0, data(nt,nx)
+do ix=1,nx {    x= x0+(ix-1)*dx;        x = abs( x)
+do it=1,nt {    t= t0+(it-1)*dt;
+        if     ( t &lt;      x * slope0)   wt = 0
+        else if( t &gt; tp + x * slopep)   wt = 1.
+        else                            wt = sin(
+                0.5 * 3.14159265 * (t-x*slope0)/(tp+x*(slopep-slope0))) ** 2
+        data(it,ix) = data(it,ix) * wt
+        }}
+return; end
+</PRE></FONT>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node7.html#fig:mutter">6</A> shows an example of use
+of the routine <TT>mutter()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node7.html#_prog:mutter"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> on the shallow water data
+shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node5.html#fig:wglmo">5</A>.
+<P><CENTER>
+<A NAME="fig:mutter">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/wvs/Gif/mutter.gif" width=450 height=202 ALT = "mutter"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/wvs/Gif/mutter.gif">mutter</A>
+<BR>
+Figure 6</STRONG> 
+        Jim's first gather before and after muting.
+<P>
+<BR>
+ <A HREF="../Gif/mutter_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/mutter_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/mutter_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/mutter_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/mutter_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node8.html">DIPPING WAVES</A>
+<B> Up:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node4.html">HORIZONTALLY MOVING WAVES</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/wvs/paper_html/node6.html">LMO by nearest-neighbor interpolation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

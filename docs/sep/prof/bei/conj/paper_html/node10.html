@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ADJOINTS AND INVERSES</TITLE>
+<META NAME="description" CONTENT="ADJOINTS AND INVERSES">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html">Dot product test</A>
+<B> Up:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">Causal integration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+ADJOINTS AND INVERSES</A>
+</H1>
+<P>
+Consider a model <IMG WIDTH="13" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img42.gif"
+ ALT="$\bold m$"> and an operator <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img22.gif"
+ ALT="$\bold F$"> which creates some
+theoretical data <IMG WIDTH="32" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img43.gif"
+ ALT="$\bold d_{\rm theor}$">.
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="115" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img44.gif"
+ ALT="\begin{displaymath}
+\bold d_{\rm theor} \eq \bold F \bold m\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+The general task of geophysicists is to begin from
+observed data <IMG WIDTH="24" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img45.gif"
+ ALT="$\bold d_{\rm obs}$"> and
+find an estimated model <IMG WIDTH="25" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img46.gif"
+ ALT="$\bold m_{\rm est}$">that satisfies the simultaneous equations
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="121" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img47.gif"
+ ALT="\begin{displaymath}
+\bold d_{\rm obs} \eq \bold F \bold m_{\rm est}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+This is the topic of a large discipline variously called
+``inversion'' or ``estimation''.
+Basically, it defines a residual
+<IMG WIDTH="100" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img48.gif"
+ ALT="$\bold r = \bold d_{\rm obs}-\bold d_{\rm theor}$">and then minimizes its length <IMG WIDTH="22" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img49.gif"
+ ALT="$\bold r \cdot \bold r$">.Finding <IMG WIDTH="25" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img46.gif"
+ ALT="$\bold m_{\rm est}$"> this way is called
+the <B>least squares</B> method.
+The basic result (not proven here) is that
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="144" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img50.gif"
+ ALT="\begin{displaymath}
+\bold m_{\rm est} = (\bold F'\bold F)^{-1}\bold F'\bold d_{\rm obs}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+In many cases including all seismic imaging cases,
+the matrix
+<IMG WIDTH="23" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img51.gif"
+ ALT="$\bold F'\bold F$">is far too large to be invertible.
+People generally proceed by a rough guess at an approximation
+for <IMG WIDTH="47" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img52.gif"
+ ALT="$(\bold F'\bold F)^{-1}$">.The usual first approximation is
+the optimistic one that <IMG WIDTH="72" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img53.gif"
+ ALT="$(\bold F'\bold F)^{-1}=\bold I$">.To this happy approximation, the inverse <IMG WIDTH="24" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img54.gif"
+ ALT="$\bold F^{-1}$">is the adjoint <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img23.gif"
+ ALT="$\bold F'$">.<P><P>
+In this book we'll see examples where
+<IMG WIDTH="48" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img55.gif"
+ ALT="$\bold F'\bold F\approx \bold I$">is a good approximation and other examples where it isn't.
+We can tell how good the approximation is.
+We take some hypothetical data and convert it to a model,
+and use that model to make some reconstructed data
+<IMG WIDTH="107" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img56.gif"
+ ALT="$\bold d_{\rm recon} = \bold F \bold F' \bold d_{\rm hypo}$">.Likewise we could go from a hypothetical model to some data and then
+to a reconstructed model
+<IMG WIDTH="117" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img57.gif"
+ ALT="$\bold m_{\rm recon} = \bold F' \bold F \bold m_{\rm hypo}$">.Luckily, it often happens that the reconstructed differs from
+the hypothetical in some trivial way,
+like by a scaling factor, or by a scaling factor
+that is a function of physical location or time,
+or a scaling factor that is a function of frequency.
+It isn't always simply a matter of a scaling factor,
+but it often is, and when it is, we often simply
+redefine the operator to include the scaling factor.
+Observe that there are two places for scaling functions (or filters),
+one in model space, the other in data space.
+<P><P>
+We could do better than the adjoint
+by iterative modeling methods (conjugate gradients)
+that are also described elsewhere.
+These methods generally demand that the adjoint be computed correctly.
+As a result, we'll be a little careful about adjoints in
+this book to compute them correctly
+even though this book does not require them to be exactly correct.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html#SECTION00121000000000000000">
+Dot product test</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html">Dot product test</A>
+<B> Up:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">Causal integration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,7 @@
+Joel:
+
+I copied Synmarine.rs.old to synmarine.rs after having moved
+Synmarine.rs.old from Synmarine.rs
+
+The reason is that the figure name needs to be the same as the
+executable name for the current make rules (august 30, 1995).

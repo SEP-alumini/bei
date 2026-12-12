@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INVERTIBLE SLOW FT PROGRAM</TITLE>
+<META NAME="description" CONTENT="INVERTIBLE SLOW FT PROGRAM">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html">The simple FT code</A>
+<B> Up:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node5.html">Laying out a mesh</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+INVERTIBLE SLOW FT PROGRAM</A>
+</H1>
+<P><P>
+Typically, signals are real valued.
+But the programs in this chapter are for complex-valued signals.
+In order to use these programs,
+copy the real-valued signal into a complex array,
+where the signal goes into the real part of the complex numbers;
+the imaginary parts are then automatically set to zero.
+<P><P>
+There is no universally correct choice
+of <B>scale factor</B> in Fourier transform:
+choice of scale is a matter of convenience.
+Equations&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node3.html#eqn:3-3">8</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node3.html#eqn:3-5">9</A>) mimic the <I>Z</I>-transform,
+so their scaling factors are
+convenient for the convolution theorem--that
+a product in the frequency domain is a convolution in the time domain.
+Obviously, the scaling factors of
+equations&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node3.html#eqn:3-3">8</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node3.html#eqn:3-5">9</A>)
+will need to be interchanged for the
+complementary theorem 
+that a convolution in the frequency domain
+is a product in the time domain.
+I like to use a scale factor that keeps the sums of squares
+the same in the time domain as in the frequency domain.
+Since I almost never need the scale factor,
+it simplifies life to omit it from the subroutine argument list.
+When a scaling program is desired,
+we can use a simple one like <TT>scale()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node6.html#_prog:scale"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Complex-valued data can be scaled with <TT>scale()</TT>
+merely by doubling the value of <TT>n</TT>.
+<P><A NAME="_prog:scale">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine scale( factor, n, data)
+integer i,                n
+real factor, data(n)
+do i= 1, n
+        data(i) = factor * data(i)
+return; end
+</PRE></FONT>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html#SECTION00121000000000000000">
+The simple FT code</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node7.html">The simple FT code</A>
+<B> Up:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node5.html">Laying out a mesh</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

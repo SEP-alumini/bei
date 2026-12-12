@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Amplitude pitfall</TITLE>
+<META NAME="description" CONTENT="Amplitude pitfall">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<B> Up:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<B> Previous:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00101000000000000000">
+Amplitude pitfall</A>
+</H2>
+In geophysics we often discuss signal amplitude versus offset distance.
+It sounds easy, but there are some serious pitfalls.
+Such pitfalls are one reason why mathematicians
+often use nonintuitive weasel words.
+The best way for you to appreciate the pitfall
+is for me to push you into the pit.
+<P><P>
+Suppose we are writing a seismogram modeling program
+and we wish to model an impulsive plane wave of unit amplitude.
+Say the signal seen at <I>x</I> is 
+<IMG WIDTH="116" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img3.gif"
+ ALT="$(\cdots,0, 0,1,0,0, \cdots )$">.At <IMG WIDTH="46" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img4.gif"
+ ALT="$x+\Delta x$"> the plane wave is shifted in time
+so that the impulse lies half way between two points,
+say it is
+<IMG WIDTH="131" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img5.gif"
+ ALT="$(\cdots,0, 0,a,a,0,0, \cdots )$">.The question is, ``what should be the value of <I>a</I>?''
+There are three contradictory points of view:
+<DL COMPACT>
+<DT>1.
+<DD>The amplitude <I>a</I> should be 1 so that the peak amplitude
+is constant with <I>x</I>.
+<DT>2.
+<DD>The amplitude <I>a</I> should be <IMG WIDTH="36" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img6.gif"
+ ALT="$1/\sqrt{2}$"> so
+	that both seismic signals have the same energy.
+<DT>3.
+<DD>The amplitude <I>a</I> should be 1/2 so
+	that both seismic signals have the same area.
+</DL>
+Make your choice before reading further.
+<P><P>
+What is important
+in the signal
+is not the high frequencies
+especially those near the Nyquist.
+We cannot model the continuous universe with sampled data
+at frequencies above the Nyquist frequency
+nor can we do it well or easily
+at frequencies approaching the Nyquist.
+For example, at half the Nyquist frequency,
+a derivative is quite different from a finite difference.
+What we must try to handle correctly is the low frequencies
+(the adequately sampled signals).
+The above three points of view are contradictory at low frequencies.
+Examine only the zero frequency of each.  Sum over time.
+Only by choosing equal areas <I>a</I>=1/2 do the two signals have equal strength.
+The appropriate definition of amplitude on
+a sampled representation of the continuum is the <EM>area per unit time.</EM>
+Think of each signal value as representing the integral of
+the continuous amplitude from
+<IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img7.gif"
+ ALT="$t-\Delta t/2$"> to
+<IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img8.gif"
+ ALT="$t+\Delta t/2$">.Amplitude defined in this way cannot be confounded by
+functions oscillating between the sampled values.
+<P><P>
+Consider the task of abandoning data:
+We must reduce data sampled at a two millisecond rate to data
+sampled at a four millisecond rate.
+A method with aliasing is to
+abandon alternate points.
+A method with reasonably effective antialiasing
+is to convolve with the rectangle (1,1)
+(add two neighboring values)
+and then abandon alternate values.
+Without the antialiasing,
+you could lose the impulse on the
+<IMG WIDTH="116" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img3.gif"
+ ALT="$(\cdots,0, 0,1,0,0, \cdots )$"> signal.
+A method with no aliasing is to multiply in the frequency domain
+by a rectangle function between <IMG WIDTH="11" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img9.gif"
+ ALT="$\pm$"> Nyquist/2
+(equivalent to convolving with a sinc function)
+and then abandoning alternate data points.
+This method perfectly preserves all frequencies up to the
+new Nyquist frequency (which is half the original).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<B> Up:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<B> Previous:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html">Antialiased hyperbolas</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

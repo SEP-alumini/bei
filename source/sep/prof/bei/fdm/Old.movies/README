@@ -1,0 +1,8 @@
+# wavemovie.rs is now included in the book.
+Wavemovie.rs is now the main that calls  wavemovie.rt, residing in ~prof/Lib
+; it is included from there into the text. (Martin 5-1-91)
+
+Mark is working in ./movie with the another version that makes the figures.
+				    ^^^^^^^^^^^^^^^
+When he finishes, the two should be merged.
+Notice that this one makes a movie and mark's makes a frame.

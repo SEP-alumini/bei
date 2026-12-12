@@ -1,0 +1,7 @@
+
+
+	vmute=1.4
+	tramp=0.25
+	tpow=-0.5
+	xpow=0.5
+

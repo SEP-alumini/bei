@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Earth surface boundary condition</TITLE>
+<META NAME="description" CONTENT="Earth surface boundary condition">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">Frames changing with time</A>
+<B> Up:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Earth surface boundary condition</A>
+</H2>
+The program that created Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html#fig:Mfocus1590">2</A> begins with
+an initial condition along the top boundary,
+and then this initial wavefield is extrapolated downward.
+So, the first question is: what is the mathematical function of <I>x</I>
+that describes a collapsing spherical (actually cylindrical) wave?
+An expanding spherical wave has an equation <IMG WIDTH="115" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img105.gif"
+ ALT="$\exp[-i\omega (t - r/v)]$">,where the radial distance is
+<IMG WIDTH="167" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img106.gif"
+ ALT="$r=\sqrt{(x-x_0)^2+(z-z_0)^2}$"> from the source.
+For a collapsing spherical wave we need <IMG WIDTH="115" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img107.gif"
+ ALT="$\exp[-i\omega (t + r/v)]$">.Parenthetically, I'll add that 
+the theoretical solutions are not really these,
+but something more like these divided by <IMG WIDTH="21" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img108.gif"
+ ALT="$\sqrt{r}$">;actually they should be a <B>Hankel function</B>s,
+but the picture is hardly different
+when the exact initial condition is used.
+If you have been following this analysis,
+you should have little difficulty changing
+the initial conditions in the program
+to create the downgoing plane wave
+shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html#fig:Mdipplane90">3</A>.
+<P><CENTER>
+<A NAME="fig:Mdipplane90">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mdipplane90.gif">Mdipplane90</A>
+<BR>
+Figure 3</STRONG> 
+        Specify program changes that give an initial plane
+        wave propagating downward at an angle of 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> to the
+        right of vertical.
+        (Movie)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mdipplane90.gif" width=225 ALT = "Mdipplane90"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/Mdipplane90/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/Mdipplane90_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Mdipplane90_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Mdipplane90_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Mdipplane90_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Mdipplane90_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Notice the weakened waves in the zone of theoretical shadow
+that appear to arise from a point source on the top corner of the plot.
+You have probably learned in physics classes of ``standing waves''.
+This is what you will see near the reflecting side boundary
+if you recompute the plot with a single frequency <TT>nw=1</TT>.
+Then the plot will acquire a ``checkerboard'' appearance
+near the reflecting boundary.
+Even this figure with <TT>nw=4</TT> shows the tendency.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html">Frames changing with time</A>
+<B> Up:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">WAVEMOVIE PROGRAM</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The xxz derivative</TITLE>
+<META NAME="description" CONTENT="The xxz derivative">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html390"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html388"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">END OF CHAPTER FOR</A>
+<B> Up:</B> <A NAME="tex2html389"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">HIGHER ANGLE ACCURACY</A>
+<B> Previous:</B> <A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">Dispersion relations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00154000000000000000">
+The xxz derivative</A>
+</H2>
+<P><P>
+The 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> diffraction equation differs from the 15<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> equation
+by the inclusion of a  <IMG WIDTH="59" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img167.gif"
+ ALT="$ \partial^3 / \partial x^2 \partial z $"> -derivative.
+Luckily this derivative fits on the six-point differencing star
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1"><TD ALIGN="LEFT" NOWRAP><TABLE CELLPADDING=3 BORDER="1">
+</TABLE></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>-1</TD>
+<TD ALIGN="LEFT" NOWRAP>2</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>1</TD>
+<TD ALIGN="LEFT" NOWRAP>-2</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+So other than modifying the six coefficients on the star,
+it adds nothing to the computational cost.
+Using this extra term allows in programs like
+subroutine <TT>wavemovie()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html#_prog:wavemovie"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> yields wider angles.
+<P><P>
+<P><CENTER>
+<A NAME="fig:Mfortyfive90">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mfortyfive90.gif">Mfortyfive90</A>
+<BR>
+Figure 10</STRONG> 
+        Figure <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html#fig:Mfocus1590">2</A> including the
+        45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> term, <IMG WIDTH="23" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img169.gif"
+ ALT="$ \partial_{xxz} $">, for
+        the collapsing spherical wave.
+        What changes must be made to subroutine
+        <TT>wavemovie()</TT> to get this result?
+        Mark an  <I>X</I> at the theoretical focus location.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mfortyfive90.gif" width=225 ALT = "Mfortyfive90"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/Mfortyfive90/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/Mfortyfive90_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Mfortyfive90_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Mfortyfive90_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Mfortyfive90_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Mfortyfive90_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:Mhi45b90">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mhi45b90.gif">Mhi45b90</A>
+<BR>
+Figure 11</STRONG> 
+        The accuracy of the <I>x</I>-derivative may be improved by
+        a technique that is analyzed in IEI p 262-265.
+        Briefly, instead of
+        representing  <IMG WIDTH="43" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img170.gif"
+ ALT="$k_x^2 \,\Delta x^2$"> by the <B>tridiagonal</B>
+        matrix  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img171.gif"
+ ALT="${\bf T}$"> with  (-1,2,-1) on the main diagonal,
+        you use  <IMG WIDTH="73" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img172.gif"
+ ALT="$ {\bf T} / ( {\bf I} - {\bf T} / 6 )$">.        Modify the extrapolation analysis by multiplying through
+        by the denominator.
+        Make the necessary changes to the 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> collapsing wave program.
+        Left without 1/6 trick; right, with 1/6 trick.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/fdm/Gif/Mhi45b90.gif" width=225 ALT = "Mhi45b90"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/Mhi45b90/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/Mhi45b90_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/Mhi45b90_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/Mhi45b90_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/Mhi45b90_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/Mhi45b90_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+Theory predicts that in two dimensions,
+waves going through a focus
+suffer a 90<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> phase shift.
+You should be able to notice that a symmetrical waveform
+is incident on the focus, but an antisymmetrical waveform emerges.
+This is easily seen in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node29.html#fig:Mhi45b90">11</A>.
+<P><P>
+In migrations, waves go just <EM>to</EM> a focus, not <EM>through</EM> it.
+So the migration impulse response in two dimensions
+carries a 45<IMG WIDTH="5" HEIGHT="5" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img109.gif"
+ ALT="$^\circ$"> phase shift.
+Even though real life is three dimensional,
+the two-dimensional response is appropriate
+for migrating seismic lines where focusing
+is presumed to arise from cylindrical, not spherical, reflectors.
+<P>
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html390"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html388"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">END OF CHAPTER FOR</A>
+<B> Up:</B> <A NAME="tex2html389"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html">HIGHER ANGLE ACCURACY</A>
+<B> Previous:</B> <A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html">Dispersion relations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

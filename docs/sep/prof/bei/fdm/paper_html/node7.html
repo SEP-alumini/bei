@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Splitting the parabolic equation</TITLE>
+<META NAME="description" CONTENT="Splitting the parabolic equation">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">Validity of the splitting</A>
+<B> Up:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">Full separation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Splitting the parabolic equation</A>
+</H2>
+In discussing and solving the <B>parabolic wave equation</B>
+it is convenient to rearrange it
+to recognize the role of
+an averaged stratified medium of velocity of <IMG WIDTH="22" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img33.gif"
+ ALT="$\bar v(z)$">and departures from it.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:four3">&#160;</A><A NAME="eqn:four3">&#160;</A><A NAME="eqn:four3">&#160;</A><IMG WIDTH="514" HEIGHT="90" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img34.gif"
+ ALT="\begin{eqnarray}
+{\partial P \over \partial z }
+& = &
+ i\,\omega\ \left( {1 \ove...
+ ...hin\ lens}
+ \quad\quad\quad \ 
+ +\quad {\rm diffraction}
+\nonumber\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+The shift term in (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html#eqn:four3">9</A>) commutes
+with the thin-<B>lens term</B>, that is, <I>ABP</I>=<I>BAP</I>.
+the shift term also commutes with the diffraction term because  <I>ACP</I>=<I>CAP</I>.
+But the thin-lens term
+and the diffraction term do not commute with one another
+because <IMG WIDTH="113" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img35.gif"
+ ALT="$(BC-CB)P\ne 0$">, because
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="581" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img36.gif"
+ ALT="\begin{displaymath}
+0\quad\ne\quad
+(BC-CB)P \eq v(x,z)\
+ \left[
+ \left( -2 {d^2\...
+ ...x,z)\over dx} {\partial\over\partial x}
+ \right] \ P \quad\quad\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+<P><P>
+Mathematicians look at the problem this way:
+Consider any fixed wave propagation angle
+so <IMG WIDTH="39" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img37.gif"
+ ALT="$vk_x/\omega$"> is a constant.
+Now let frequency <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img38.gif"
+ ALT="$\omega$"> (and hence <I>k</I><SUB><I>x</I></SUB>) tend together to infinity.
+The terms in <I>BCP</I> and <I>CBP</I> grow in proportion to the second power
+of frequency,
+whereas those in (<I>BC</I>-<I>CB</I>)<I>P</I> grow as lower powers.
+There is however, a catch.
+The material properties have a ``wavelength'' too.
+We can think of (<I>dv</I>/<I>dx</I>)/<I>v</I> as a spatial wavenumber
+for the material just as <I>k</I><SUB><I>x</I></SUB> is a spatial wavenumber for the wave.
+If the material contains a step function change in its properties,
+that is an infinite spatial frequency (<I>dv</I>/<I>dx</I>)/<I>v</I> for the material.
+Then the (<I>BC</I>-<I>CB</I>)<I>P</I> terms dominate near the place where
+one material changes to another.
+If we drop the (<I>BC</I>-<I>CB</I>)<I>P</I> terms,
+we'll get the transmission coefficient incorrect,
+although everything would be quite fine everywhere else
+except at the boundary.
+<P><P>
+A question is,
+to what degree do the terms commute?
+The problem is just that of
+focusing a slide projector.
+Adjusting the focus knob amounts to
+repositioning the thin-lens term
+in comparison to the free-space diffraction term.
+There is a small range of knob positions over
+which no one can notice any difference,
+and a larger range over which
+the people in the back row are not disturbed by misfocus.
+Much geophysical data processing amounts to downward extrapolation of data.
+The
+<B>lateral velocity variation</B>
+<P>
+occurring in the <B>lens term</B>
+is known only to a limited accuracy
+and we often wish to determine  <I>v</I>(<I>x</I>)
+by the extrapolation procedure.
+<P><P>
+In practice it seems best to
+forget the  (<I>BC</I>-<I>CB</I>)<I>P</I> terms because we hardly ever know
+the material properties very well anyway.
+Then we split,
+doing the shift and the thin-lens part analytically
+while doing the diffraction part by a numerical method.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">Validity of the splitting</A>
+<B> Up:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">Full separation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

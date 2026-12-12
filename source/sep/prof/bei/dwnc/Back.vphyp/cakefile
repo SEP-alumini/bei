@@ -1,0 +1,15 @@
+#define USRLIBS VPLOTLIB BEILIB
+#include <SEP.defs>
+#define FIGLIST junk
+
+default&: tube
+
+FIGDIR/junk.v: dc.x
+	dc.x
+	mv junk.v  FIGDIR/junk.v
+
+clean&: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

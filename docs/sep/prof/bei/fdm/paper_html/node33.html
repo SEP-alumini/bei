@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Splitting again</TITLE>
+<META NAME="description" CONTENT="Splitting again">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html435"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html433"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html427"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html436"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">Time domain</A>
+<B> Up:</B> <A NAME="tex2html434"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">END OF CHAPTER FOR</A>
+<B> Previous:</B> <A NAME="tex2html428"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html">Lateral velocity variation again</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00163000000000000000">
+Splitting again</A>
+</H2>
+The customary numerical solution to the  <I>x</I>-domain forms of the equations
+in Tables <A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.4 and <A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.5 is arrived at by <B>splitting</B>.
+That is, you march forward a small  <IMG WIDTH="18" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img166.gif"
+ ALT="$\Delta z$">-step alternately
+with the two extrapolators
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:one12a">&#160;</A><A NAME="eqn:one12b">&#160;</A><A NAME="eqn:one12a">&#160;</A><A NAME="eqn:one12b">&#160;</A><A NAME="eqn:one12b">&#160;</A><A NAME="eqn:one12a">&#160;</A><IMG WIDTH="209" HEIGHT="80" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img184.gif"
+ ALT="\begin{eqnarray}
+{ \partial Q \over \partial z } \ \ \ &=&\ \ \ \ \rm{lens\ term...
+ ...rtial Q \over \partial z } \ \ \ &=&\ \ \ \ \rm{diffraction\ term}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(71)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(72)</TD></TR>
+</TABLE>
+The first equation, called the 
+<EM>
+<B>lens equation</B>,
+</EM>
+is solved analytically: 
+<A NAME="eqn:one13">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:one13">&#160;</A><IMG WIDTH="407" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img185.gif"
+ ALT="\begin{displaymath}
+Q ( z_2 ) \eq Q ( z_1 ) \ \exp \,
+\left\{ \ i \omega \ \int_...
+ ...r v(x,z)} \ -\ 
+{1 \over \bar v ( z ) } \ \right) dz \ \right\}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(73)</TD></TR>
+</TABLE>
+<P><P>
+Migration that includes the <B>lens equation</B>
+is called <EM>depth </EM> migration.
+Migration that omits this term is called 
+<EM>time </EM> migration.
+<P><P>
+Observe that the diffraction parts
+of Tables&nbsp;<A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.4 and <A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.5 are the same.
+Let us use them and equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node33.html#eqn:one12b"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) to
+define a table of diffraction equations.
+Substitute  <IMG WIDTH="29" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img186.gif"
+ ALT="$ \partial / \partial x $"> for  <I>i k</I><SUB><I>x</I></SUB> and
+clear  <IMG WIDTH="29" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img186.gif"
+ ALT="$ \partial / \partial x $"> from the denominators to
+get Table&nbsp;<A HREF="#fdm_paper:fdm"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.6.
+<BR>
+<DIV ALIGN="CENTER">
+<A NAME="1129">&#160;</A>
+<TABLE CELLPADDING=3 BORDER="1" ALIGN="CENTER">
+<CAPTION><STRONG>Table:</STRONG>
+Diffraction equations for laterally variable media.</CAPTION>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP><IMG WIDTH="13" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img177.gif"
+ ALT="$5^\circ$"></TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="53" HEIGHT="36" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img178.gif"
+ ALT="$\displaystyle {\strut\partial Q\over
+ \partial z} \eq $">zero</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP><IMG WIDTH="20" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img148.gif"
+ ALT="$15^\circ$"></TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="148" HEIGHT="38" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img187.gif"
+ ALT="$ \displaystyle {\strut\partial Q\over
+ \partial z} \eq 
+ \displaystyle {v(x, z)\over - 2i\omega}
+ {\strut\partial^2 Q\over\partial x^2}$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP><IMG WIDTH="21" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img151.gif"
+ ALT="$45^\circ$"></TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="296" HEIGHT="57" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img188.gif"
+ ALT="$\left[ 1 - \left( \displaystyle 
+ {\strut v(x, z)\over - 2i\omega}\right) ^2
+\d...
+ ...\displaystyle {v(x, z)\over - 2i\omega} 
+ {\strut\partial^2 Q\over\partial x^2}$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="RIGHT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<BR>
+You may wonder where the two velocities <I>v</I>(<I>x</I>,<I>z</I>) and <IMG WIDTH="22" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img33.gif"
+ ALT="$\bar v(z)$"> came from.
+The first arises in the wave equation,
+and it must be <I>x</I>-variable if the model is <I>x</I>-variable.
+The second arises in a mathematical transformation,
+namely, equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node31.html#eqn:one11a"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+so it is purely a matter of definition.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html435"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html433"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html427"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html436"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html">Time domain</A>
+<B> Up:</B> <A NAME="tex2html434"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html">END OF CHAPTER FOR</A>
+<B> Previous:</B> <A NAME="tex2html428"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html">Lateral velocity variation again</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

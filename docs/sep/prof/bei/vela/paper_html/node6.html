@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE NORMAL MOVEOUT MAPPING</TITLE>
+<META NAME="description" CONTENT="THE NORMAL MOVEOUT MAPPING">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">COMMON-MIDPOINT STACKING</A>
+<B> Up:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html">Formal inversion</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+THE NORMAL MOVEOUT MAPPING</A>
+</H1>
+Recall the traveltime equation&nbsp;(<A HREF="#wvs_eqn:hyper"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="138" HEIGHT="62" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img17.gif"
+ ALT="\begin{eqnarray}
+v^2 \, t^2
+&=&
+z^2 \ +\ x^2
+\\ t^2
+&=&
+\tau^2 \ +\ { x^2 \over v^2 } \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+where <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$"> is traveltime depth.
+This equation gives either time from a surface source
+to a receiver at depth <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">,or it gives time to a surface receiver
+from an image source at depth <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">.<P><P>
+A seismic <B>trace</B> is a signal <I>d</I>(<I>t</I>)
+recorded at some constant <I>x</I>.
+We can convert the trace
+to a ``vertical propagation'' signal
+<IMG WIDTH="74" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img19.gif"
+ ALT="$m(\tau)=d(t)$">by stretching <I>t</I> to <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">.This process is called
+``<B>normal moveout</B> correction'' (NMO).
+Typically we have many traces at different <I>x</I> distances
+each of which theoretically produces the same
+hypothetical zero-offset trace.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html#fig:stretch">1</A> shows a marine shot profile
+before and after NMO correction at the water velocity.
+You can notice that the wave packet reflected from the ocean bottom
+is approximately a constant width on the raw data.
+After NMO, however,
+this waveform broadens considerably--a phenomenon known
+as ``NMO stretch.&quot;
+<P><P><CENTER>
+<A NAME="fig:stretch">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/stretch.gif">stretch</A>
+<BR>
+Figure 1</STRONG> 
+	Marine data moved out with water velocity.
+	Input on the left, output on the right.
+	Press button for <B>movie</B> sweeping through
+	velocity (actually through slowness squared).
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/vela/Gif/stretch.gif" width=225 ALT = "stretch"></TD>
+</TABLE>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/stretch/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/stretch_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/stretch_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/stretch_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/stretch_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/stretch_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+The  NMO  transformation <IMG WIDTH="11" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img20.gif"
+ ALT="${\bf N}$"> is representable as a square matrix.
+The matrix  <IMG WIDTH="11" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img20.gif"
+ ALT="${\bf N}$"> is a <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img21.gif"
+ ALT="$(\tau,t)$">-plane containing all zeros
+except an interpolation operator centered along the hyperbola.
+The dots in the matrix below are zeros.
+The input signal <I>d</I><SUB><I>t</I></SUB> is put into the vector <IMG WIDTH="8" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img22.gif"
+ ALT="$\bold d$">.The output vector <IMG WIDTH="13" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img23.gif"
+ ALT="$\bold m$">--i.e.,&nbsp;the NMO'ed signal--is simply
+(<I>d<SUB>6</SUB></I>,<I>d<SUB>6</SUB></I>,<I>d<SUB>6</SUB></I>, <I>d<SUB>7</SUB></I>,<I>d<SUB>7</SUB></I>, <I>d<SUB>8</SUB></I>,<I>d<SUB>8</SUB></I>, <I>d<SUB>9</SUB></I>, <I>d<SUB>10</SUB></I>, 0).
+In real life examples such as Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html#fig:stretch">1</A>
+the subscript goes up to about one thousand instead of
+merely to ten.
+<P><A NAME="eqn:NMOarray">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:NMOarray">&#160;</A><IMG WIDTH="580" HEIGHT="216"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img24.gif"
+ ALT="\begin{displaymath}
+{\bf m\eq Nd} \eq
+ \left[ 
+ \begin{array}
+{c}
+ m_1 \\  
+ m_2...
+ ...\  d_6 \\  d_7 \\  d_8 \\  d_9 \\  d_{10}
+ \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+<P>
+You can think of the matrix as having a horizontal <I>t</I>-axis and
+a vertical <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">-axis.
+The 1's in the matrix are arranged on the hyperbola
+<IMG WIDTH="100" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img25.gif"
+ ALT="$t^2=\tau^2+x_0^2/v^2$">.The transpose matrix defining some <IMG WIDTH="8" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img26.gif"
+ ALT="${\bf \tilde d}$">from <IMG WIDTH="13" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img23.gif"
+ ALT="$\bold m$"> gives synthetic data <IMG WIDTH="8" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img26.gif"
+ ALT="${\bf \tilde d}$"> from the zero-offset
+(or stack) model <IMG WIDTH="13" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img23.gif"
+ ALT="$\bold m$">, namely,
+<P><A NAME="eqn:NMOTarray">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:NMOTarray">&#160;</A><IMG WIDTH="600" HEIGHT="216"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img27.gif"
+ ALT="\begin{displaymath}
+{\bf \tilde d \eq N' m } \eq
+ \left[ 
+ \begin{array}
+{c}
+ \t...
+ ...\\  m_6 \\  m_7 \\  m_8 \\  m_9 \\  m_{10}
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<P>
+A program for <B>nearest-neighbor normal moveout</B> as defined by
+<P>
+equations&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html#eqn:NMOarray">10</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html#eqn:NMOTarray">11</A>)
+is <TT>nmo0()</TT>.
+Because of the limited alphabet of programming languages,
+I used the keystroke <TT>z</TT> to denote <IMG WIDTH="7" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img18.gif"
+ ALT="$\tau$">.<A NAME="_prog:nmo0">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine nmo0( adj, add, slow,    x, t0, dt, n,zz,  tt )
+integer  it, iz, adj, add,                        n
+real  xs, t , z,           slow(n), x, t0, dt, zz(n), tt(n)
+call adjnull(    adj, add,                     zz,n,  tt,n)
+do iz= 1, n {   z = t0 + dt*(iz-1)              # Travel-time depth
+                xs= x * slow(iz)
+                t = sqrt ( z * z + xs * xs)
+                it= 1 + .5 + (t - t0) / dt      # Round to nearest neighbor.
+                if( it &lt;= n )
+                        if( adj == 0 )
+                                tt(it) = tt(it) + zz(iz)
+                        else
+                                zz(iz) = zz(iz) + tt(it)
+        }
+return; end
+</PRE></FONT>
+<P>
+A program is a ``pull'' program if the loop creating the output
+covers each location in the output and gathers the input from wherever
+it may be.
+A program is a ``push'' program if it takes each input and
+pushes it to wherever it belongs.
+Thus this NMO program is a ``pull'' program
+for doing the model building (data processing),
+and it is a ``push'' program for the data building.
+You could write a program that worked the other way around,
+namely, a loop over <I>t</I> with <I>z</I> found
+by calculation <IMG WIDTH="105" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img28.gif"
+ ALT="$z=\sqrt{t^2/v^2-x^2}$">.What is annoying is that if you want a push program going
+both ways, those two ways cannot be adjoint to one another.
+<P><P>
+Normal moveout is a linear operation.
+This means that data can be decomposed into any two parts,
+early and late,
+high frequency and low,
+smooth and rough,
+steep and shallow dip, etc.;
+and whether the two parts
+are NMO'ed either separately or together, the result is the same.
+The reason normal moveout is a linear operation
+is that we have shown it is effectively a matrix multiply operation
+and that operation fulfills <IMG WIDTH="156" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img29.gif"
+ ALT="${\bf N(d_1+d_2) = Nd_1+Nd_2}$">.<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node7.html">COMMON-MIDPOINT STACKING</A>
+<B> Up:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node1.html">Moveout, velocity, and stacking</A>
+<B> Previous:</B> <A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html">Formal inversion</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

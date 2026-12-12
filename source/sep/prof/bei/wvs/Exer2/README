@@ -1,0 +1,10 @@
+This exercise combines seplib with AVS. Therefore, it is necessary that
+you build some data files before you copy the homework 
+into the student directories. 
+AVS will need a file called cmp2.H in the directory ~prof/bei/wvs/Exer2
+If this file does not exist, this exercise will not work!!!!!
+All necessary files will be build by the Cakefile. 
+It is also necessary to window nmo.H into Classlib/cmp.H. Make sure, that
+cmp.H@ is readable by all students. 
+cp then only the ClassLib directory into the homeworkdirectories.
+

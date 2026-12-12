@@ -1,0 +1,170 @@
+#define SRCDIR ./
+#define S	SRCDIR
+#include <SEP.defs>
+#define LIBS	SEPLIB SEPCLASSLIB FLIB2 SYSLIB
+
+#define	CLASSDATA	/r5/jon/bei-old/classdata
+
+#define	T	title
+#define	L1	label1
+#define	L2	label2
+#define	NULL	/dev/null
+
+#define TARG1	-geometry 400x800  stretchy=y want_text=n   
+
+
+
+
+default&:	figures
+		cake view
+
+
+restore&:	vel.dat.orig  paper.tex.orig
+		cp -p vel.dat.orig vel.dat
+		cp -p paper.tex.orig  paper.tex
+		cake clean
+
+
+NMO&:		NMO.XT
+		xtpanel -file NMO.XT
+
+
+
+#define	PSFIGS	vel-nmo.ps   nmo-answer.ps
+#define	VFIGS	vel-nmo.v   nmo-answer.v
+#define FIGURES	VFIGS PSFIGS
+
+figures&:	FIGURES
+
+
+view&:		FIGURES paper.dvi
+		texpr -s -v paper.dvi
+
+print&:		FIGURES paper.tex
+		texpr -s -2 paper.tex
+		cake clean
+
+paper.dvi:	FIGURES paper.tex 
+		texpr -s -v -2 -d paper.tex
+
+
+
+
+Plot_vel&:	vel.H
+		Graph < vel.H transp=y yreverse=y min2=1 max2=3 | Tube TARG1 
+
+
+
+agc.H:		CLASSDATA/midpts.HH 
+		Window < CLASSDATA/midpts.HH n3=1 > junkC.H
+		Bandpass < junkC.H  flo=10 fhi=40 | Agc detect=1  > agc.H
+		Rm junkC.H 
+
+cmp.H:		agc.H Mutter.x
+		Mutter.x < agc.H tp=0.150 > cmp.H
+		echo "label1='time (s)'" >> cmp.H
+		echo "label2='offset (km)'" >> cmp.H
+
+
+vel64.H:	veldat.HH
+		Dd < veldat.HH ein=0 esize=4 > vel64.H
+
+
+vel.H:		vel64.H  Interp1.x
+		Interp1.x < vel64.H ntrp=8 > junkI.H
+		Window < junkI.H  n1=500 > vel.H
+		Rm junkI.H
+
+
+slow.H:		vel.H
+		Gpow < vel.H gpow=-1 > slow.H
+
+
+
+
+NMO_cmp.H:	cmp.H slow.H Nmo1.x Stack1.x
+		Nmo1.x < cmp.H slowfit=slow.H | Scale dscale=1. > junkN.H
+		Stack1.x < cmp.H slowfit=slow.H | Scale dscale=4.0  > junkS.H
+		Scale < junkS.H dscale=0. > zero.H
+		Merge axis=2 space=n junkN.H zero.H zero.H junkS.H zero.H zero.H                  > NMO_cmp.H
+		Rm junkN.H junkS.H zero.H
+
+vel.v:		vel.H 
+		Graph < vel.H min2=1 max2=3 transp=y yreverse=y                                   T="YOUR NMO VELOCITY" L2="velocity (km/s)" out=vel.v > NULL
+
+cmp.v:		cmp.H  
+		Wiggle < cmp.H poly=y transp=y yreverse=y T="INPUT CMP GATHER"                           out=cmp.v > NULL
+
+nmo.v:		NMO_cmp.H  
+		Wiggle < NMO_cmp.H poly=y transp=y yreverse=y T="YOUR NMO + STACK"                     out=nmo.v > NULL
+
+
+vel-nmo.v:	vel.v  nmo.v
+		vp_SideBySideAniso vel.v nmo.v > vel-nmo.v
+
+vel-nmo.ps:	vel-nmo.v
+		pstexpen  vel-nmo.v  vel-nmo.ps
+
+
+Plot_nmo&:	vel-nmo.v
+		tube vel-nmo.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+answer.v:	answer.v.save
+		cp -p answer.v.save answer.v
+
+
+nmo-answer.v:	nmo.v answer.v
+		vp_SideBySideAniso  nmo.v  answer.v > nmo-answer.v
+
+nmo-answer.ps:	nmo-answer.v
+		pstexpen  nmo-answer.v   nmo-answer.ps
+
+
+
+Plot_answer&:	nmo-answer.v
+		tube nmo-answer.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+
+
+
+$$$ BINARIES $$$
+
+binaries&:	Interp1.x
+
+Interp1.x:	Interp1.o
+                FC LDOPTS Interp1.o  LIBS   -o  Interp1.x
+
+Mutter.x:	Mutter.o mutter.o
+		FC LDOPTS Mutter.o mutter.o LIBS -o Mutter.x
+
+Nmo1.x:		Nmo1.o nmo1.o
+		FC LDOPTS Nmo1.o nmo1.o LIBS -o Nmo1.x
+
+Stack1.x:	Stack1.o nmo1.o
+		FC LDOPTS Stack1.o nmo1.o LIBS -o Stack1.x
+
+
+
+
+$$$  IDOC RULE  $$$
+
+%.action:	%.v
+		tube %.v  -geometry 800x800 stretchy=y want_text=n
+
+
+
+
+clean&:
+		rm -f *.H *.Ta *.ps *.v *.x *.o  *.aux *.log *.dvi *junk*
+
+
+
+
+#include <SEP.prog.rules>
+#include <SEP.obj.rules>
+#include <SEP.idoc.rules>

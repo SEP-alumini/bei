@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE DATA CUBE</TITLE>
+<META NAME="description" CONTENT="THE DATA CUBE">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">THE HISTORY FILE</A>
+<B> Up:</B> <A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00210000000000000000">
+THE DATA CUBE</A>
+</H1>
+<P>
+The data cube itself is like a Fortran three-dimensional matrix.
+Its location in the computer file system is denoted by
+<TT>in=PATHNAME</TT>,
+where
+<TT>in=</TT> is the literal occurrence of those three characters,
+and
+<TT>PATHNAME</TT>
+is a directory tree location like
+<TT>/data/western73.F</TT>.
+Like the Fortran cube, the data cube can be real, complex,
+double precision, or byte,
+and these cases are distinguished by the element size in bytes.
+Thus the history file contains one of
+<TT>esize=4</TT>,
+<TT>esize=8</TT>, or 
+<TT>esize=1</TT>, respectively.
+Embedded blanks around the ``<TT>=</TT>'' are always forbidden.
+The cube values are binary information;
+they cannot be printed or edited
+(without the intervention of something like a Fortran ``format'').
+To read and write cubes, see the manual pages for such routines
+as <TT>reed, sreed, rite, srite, snap</TT>.
+<P><P>
+A cube has three axes.
+The number of points on the 1-axis is <TT>n1</TT>.
+A Fortran declaration of a cube could be
+<TT>real mydata(n1,n2,n3)</TT>.
+For a plane, <TT>n3=1</TT>, and for a line, <TT>n2=1</TT>.
+In addition, many programs take ``1'' as the default
+for an undefined value of
+<TT>n2</TT> or <TT>n3</TT>.
+The physical location of the single data value
+<TT>mydata(1,1,1)</TT>,
+like a mathematical origin
+(<I>o<SUB>1</SUB></I>,<I>o<SUB>2</SUB></I>,<I>o<SUB>3</SUB></I>),
+is denoted by the three real variables
+<TT>o1</TT>,
+<TT>o2</TT>, and
+<TT>o3</TT>.
+The data-cube values are presumed to be uniformly spaced
+along these axes like the mathematical increments
+<IMG WIDTH="76" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/img2.gif"
+ ALT="$(\Delta_1,\Delta_2,\Delta_3)$">,which may be negative
+and are denoted by the three real variables
+<TT>d1</TT>,
+<TT>d2</TT>, and
+<TT>d3</TT>.
+<P>
+Each axis has a label, and naturally these labels are called
+<TT>label1</TT>,
+<TT>label2</TT>, and
+<TT>label3</TT>.
+Examples of labels are
+<TT>kilometers</TT>,
+<TT>sec</TT>,
+<TT>Hz</TT>, and
+<TT>&quot;offset, km&quot;</TT>.
+Most often, <TT>label1=&quot;time, sec&quot;</TT>.
+Altogether that is <IMG WIDTH="56" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/img3.gif"
+ ALT="$2+3\times 4$"> parameters,
+and there is an optional title parameter
+that is interpreted by most of the plot programs.
+An example is <TT>title=&quot;Yilmaz and Cumro Canada profile 25&quot;</TT>.
+We reserve the names <TT>n4,o4,d4, and label4</TT>
+(a few programs support them already),
+and please do not use <TT>n5</TT> etc.
+for anything but a five-dimensional cubic lattice.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">THE HISTORY FILE</A>
+<B> Up:</B> <A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,68 @@
+#  3D zero-offset migration in the (omega,x,y,z)-domain
+subroutine helimig(cp, p,nz,dz, omega, nx,dx,ny,dy,v)
+
+integer nz,nx,ny		# arguments
+real p(nx,ny,nz)
+real dz, dw, w0, dx, dy, v
+complex cp(nx,ny)
+
+integer iz,it,ix,iy		# local variables
+real alpha, omega
+complex aa, a, b, c, d, e, cshift
+temporary complex cd(nx,ny)
+
+alpha = v*v*dz/(4*dx*dx)
+aa = - alpha /( (0.,-1.)*omega )
+a = -aa; b = -aa; c = 1.+4.*aa; d = -aa; e = -aa
+
+do iz= 1, nz {
+	call zero(nx*ny*2,cd)
+	do ix= 2, nx-1
+	do iy= 2, ny-1
+		cd(ix,iy) = aa*cp(ix+1,iy) + aa*cp(ix,iy+1) +                                              aa*cp(ix-1,iy) + aa*cp(ix,iy-1) +                                      (1.-4.*aa)*cp(ix,iy)
+
+	call tpentsolve( nx,ny, a, b, c, d, e, cd, cp)
+
+	cshift = cexp( cmplx( 0.,-omega*dz))
+	do ix= 1, nx
+	do iy= 1, ny
+		cp(ix,iy) = cp(ix,iy) * cshift
+        do ix= 1, nx
+        do iy= 1, ny
+                p(ix,iy,iz) = p(ix,iy,iz)+cp(ix,iy)  # p(t=0) = Sum P(omega)
+}
+return;	end
+
+subroutine tpentsolve( nx,ny, a, b, c, d, e, cd, cp)
+
+integer nx,ny,i,nw,pad2
+real dw,pi,w
+complex cd(nx*ny), cp(nx*ny)
+complex a,b,c,d,e,Z,Z1,Znx,scale1,scale2
+complex cm(nx*ny),cx1(nx),cx2(nx)
+integer lag(nx)
+
+pi=4*atan(1.); nw=pad2(2*nx+1); dw=(2*pi)/nw
+do i=1, nw { w = -dw*(i-1)			# Fourier (Z) Transform
+	Z   = cexp(cmplx(0,   w))
+	Znx = cexp(cmplx(0,nx*w))
+        cp(i) = a*conjg(Znx) +b*conjg(Z) +c +d*Z +e*Znx
+	}
+
+call crosskolmog(nw, cp,cm)	# Kolmogoroff cross-spectral factorization
+
+scale1=cp(1); scale2=cm(1)			# Prepare for helidiv
+do i=1, nx { lag(i)=i
+	cx1(i) = cp(i+1)/scale1
+	cx2(i) = cm(i+1)/scale2 
+	}
+
+call chelidiv(0,cx1,nx,lag,cd,nx*ny,cm)		# Causal inverse filtering
+call chelidiv(1,cx2,nx,lag,cp,nx*ny,cm)		# Anti-causal inverse filtering
+
+scale1=scale1*conjg(scale2)			# Rescale
+do i=1,nx*ny
+	cp(i)=cp(i)/scale1
+
+return; end
+

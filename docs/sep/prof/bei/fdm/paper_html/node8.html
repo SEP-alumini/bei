@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Validity of the splitting and full-separation concepts</TITLE>
+<META NAME="description" CONTENT="Validity of the splitting and full-separation concepts">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Up:</B> <A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html163"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html">Splitting the parabolic equation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Validity of the splitting and full-separation concepts</A>
+</H2>
+<P><P>
+Feel free to skip forward over this subsection
+which is merely a mathematical proof.
+<P><P>
+When Fourier transformation is possible,
+extrapolation operators are 
+complex numbers like  <I>e</I><SUP><I>i</I> <I>k</I><SUB><I>z</I></SUB> <I>z</I></SUP>.
+With complex numbers  <I>a</I> and  <I>b</I> there
+is never any question that  <IMG WIDTH="60" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img39.gif"
+ ALT="$ab\ =\ ba$">.Then both <B>splitting</B> and <B>full separation</B> are always valid.
+<P><P>
+Suppose Fourier transformation has not been done,
+or could not be done because of some spatial
+variation of material properties.
+Then extrapolation operators are built up
+by combinations of
+differential operators or their finite-difference representations.
+Let  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> and  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> denote two such operators.
+For example,  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> could be a matrix containing
+the second  <I>x</I> differencing operator.
+Seen as matrices,
+the <B>boundary condition</B>s of a
+differential operator are incorporated in the corners of the matrix.
+The bottom line is whether  <IMG WIDTH="62" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img40.gif"
+ ALT="${\bf A}{\bf B}= {\bf B}{\bf A}$">,so the question clearly involves the <B>boundary</B>
+conditions as well as the differential operators.
+<P><P>
+Extrapolation downward a short distance can be done
+with the operator  <IMG WIDTH="62" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img41.gif"
+ ALT="$( {\bf I}+ {\bf A}\, \Delta z )$">.Let  <IMG WIDTH="8" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img42.gif"
+ ALT="$ {\bf p}$"> denote a vector where components of
+the vector designate the wavefield at various locations on the <I>x</I>-axis.
+Numerical analysis gives us a matrix operator, say  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$">,  which
+enables us to project forward, say,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="178" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+{\bf p} (z + \, \Delta z) \eq {\bf A}_1 \ {\bf p} (z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+The subscript on  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> denotes the fact that
+the operator may change with  <I>z</I>.
+To get a step further the operator is applied again, say,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="220" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img44.gif"
+ ALT="\begin{displaymath}
+{\bf p} (z + 2 \, \Delta z) \eq {\bf A}_2 \ [ {\bf A}_1 \ {\bf p} (z)]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+From an operational point of view the matrix  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> is never squared,
+but from an analytical point of view,
+it really is squared.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="228" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img45.gif"
+ ALT="\begin{displaymath}
+{\bf A}_2 \ [ {\bf A}_1 \ {\bf p} (z)] \eq ( {\bf A}_2 \ {\bf A}_1 ) \ {\bf p} (z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+<P><P>
+To march some distance down the <I>z</I>-axis we
+apply the operator many times.
+Take an interval  <I>z<SUB>1</SUB></I>-<I>z<SUB>0</SUB></I>,  to be
+divided into  <I>N</I> subintervals.
+Since there are  <I>N</I> intervals,
+an error proportional to  1/<I>N</I> in each subinterval would accumulate to an 
+unacceptable level by the time  <I>z<SUB>1</SUB></I> was reached.
+On the other hand, an error
+proportional to  1 / <I>N<SUP>2</SUP></I> could
+only accumulate to a total error
+proportional to  1/<I>N</I>.
+Such an error would disappear as the
+number of subintervals increased.
+<P><P>
+To prove the validity of <B>splitting</B>, we
+take  <IMG WIDTH="110" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img46.gif"
+ ALT="$\Delta z=( z_1 - z_0 ) / N$">.Observe that the operator  <IMG WIDTH="88" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img47.gif"
+ ALT="${\bf I}+ ( {\bf A}+ {\bf B}) \Delta z$"> differs from the
+operator  <IMG WIDTH="125" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img48.gif"
+ ALT="$( {\bf I}+ {\bf A}\, \Delta z)( {\bf I}+ {\bf B}\, \Delta z)$"> by
+something in proportion to  <IMG WIDTH="24" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img49.gif"
+ ALT="$\Delta z^2$"> or  1/<I>N<SUP>2</SUP></I>.
+So in the limit of a very large number of
+subintervals, the error disappears.
+<P><P>
+It is much easier to establish the validity of the full-separation concept.
+<P>
+Commutativity is whether or not  <IMG WIDTH="69" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img50.gif"
+ ALT="${\bf A}\, {\bf B}\, = \, {\bf B}\, {\bf A}$">.Commutativity is always true for scalars.
+With finite differencing the question is whether the two matrices commute.
+Taking  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> and  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> to be differential operators,
+commutativity is defined with the help of
+the family of all possible wavefields  <I>P</I>.
+Then  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> and  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> are commutative if
+<IMG WIDTH="95" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img51.gif"
+ ALT="$ {\bf A}\, {\bf B}\, P \, = \, {\bf B}\, {\bf A}\, P$">.<P><P>
+The operator representing  <IMG WIDTH="41" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img9.gif"
+ ALT="$\partial P/\partial z$"> will
+be taken to be  <IMG WIDTH="37" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img52.gif"
+ ALT="${\bf A}+ {\bf B}$">.The simplest numerical
+integration scheme using the <B>splitting</B> method is
+<A NAME="eqn:four13">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:four13">&#160;</A><IMG WIDTH="352" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img53.gif"
+ ALT="\begin{displaymath}
+P( z_0\ +\ \Delta z)\eq ( {\bf I}\ +\ {\bf A}\, \Delta z )\ ( {\bf I}\ +\ {\bf B}\, \Delta z )
+\ P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Applying (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html#eqn:four13">14</A>) in many stages gives a
+product of many operators.
+The operators  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> and  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> are subscripted with  <I>j</I> to 
+denote the possibility that they change with  <I>z</I>.
+<A NAME="eqn:four14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:four14">&#160;</A><IMG WIDTH="350" HEIGHT="54"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img54.gif"
+ ALT="\begin{displaymath}
+P ( z_1 ) \eq \prod_{j=1}^N\ 
+[ ( {\bf I}\ +\ {\bf A}_j \, \Delta z )
+( {\bf I}\ +\ {\bf B}_j \, \Delta z ) ]
+\ P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+As soon as  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> and  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> are assumed
+to be commutative, the factors in (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html#eqn:four14">15</A>)
+may be rearranged at will.
+For example,
+the  <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img18.gif"
+ ALT="${\bf A}$"> operator could be
+applied in its entirety before the  <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img19.gif"
+ ALT="${\bf B}$"> operator
+is applied:
+<A NAME="eqn:four15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:four15">&#160;</A><IMG WIDTH="418" HEIGHT="61"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+P ( z_1 ) \eq \left[ \prod_{j=1}^N\ ( {\bf I}\ +\ {\bf B}_j ...
+ ...{j=1}^N\ ( {\bf I}\ +\ {\bf A}_j \, \Delta z) \right]
+P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Thus the
+<B>full-separation</B> concept is
+seen to depend on the commutativity of
+operators.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Up:</B> <A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html163"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html">Splitting the parabolic equation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

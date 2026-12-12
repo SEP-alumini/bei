@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MEMORY ALLOCATION</TITLE>
+<META NAME="description" CONTENT="MEMORY ALLOCATION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html">Memory allocation in subroutines</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">THE HISTORY FILE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00230000000000000000">
+MEMORY ALLOCATION</A>
+</H1>
+Everything below is for Fortran 77.
+This approach still works,
+but has been superceded by a backward compatible
+Fortran 90 preprocessor
+by Bob Clapp which is called Ratfor90.
+<P><TT>Sepcube</TT> programs can be written in Fortran, Ratfor, or C.
+A serious problem with <B>Fortran</B>-77 (and hence Ratfor)
+is that memory cannot be allocated
+for arrays whose size is determined at run time.
+We have worked around this limitation by using
+two home-grown preprocessors,
+one called <TT><B>saw</B></TT> (Stanford Auto Writer)
+for main programs, and 
+one called <TT><B>sat</B></TT> (Stanford Auto Temporaries)
+for subroutines.
+Both preprocessors transform either Fortran or Ratfor.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html#SECTION00231000000000000000">
+Memory allocation in subroutines with sat</A>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node7.html#SECTION00232000000000000000">
+The main program environment with saw</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node6.html">Memory allocation in subroutines</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Previous:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/rat/paper_html/node4.html">THE HISTORY FILE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

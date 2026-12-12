@@ -1,0 +1,185 @@
+\def\figdir{./Fig} 
+\vspace{1.cm}
+
+\email{james@sep.stanford.edu}
+\title{Lab 6: Finite-difference wavefield extrapolation in the
+($\omega$,x,z)-domain} 
+\keywords{Due Monday 17 November 6pm}
+
+\author{TA: James Rickett}  
+\begin{center}
+{\bf Your Name: Bobby Robson}
+\end{center}
+
+\boxit{
+In this lab we solve the parabolic wave-equation in 2-D by
+implicit finite-difference methods in $(\omega,x,z)$-space.  The
+exercises come from BEI Section~10.4.
+You have to change the subroutine \GPROG{wavemovie} to reproduce
+the movies from which the Figures in that section are 
+taken. 
+}
+
+\section{Introduction}
+We will be using finite-differences to solve the {\bf parabolic wave
+equation}: 
+\[ \frac{\partial P}{\partial z} = \frac{i \omega}{v(x,z)} P +
+\frac{v(x,z)}{-2 i \omega} \frac{\partial^2 P}{\partial x^2} \]
+
+Chapter~10 of BEI covers the basics of finite-difference
+wavefield extrapolation.  The subject is covered in more depth in
+Chapter~2 of {\em Imaging the Earth's Interior} (IEI), aka SEP report
+40. 
+
+\section{Exercise}
+You are given a basic monochromatic wave extrapolation program {\tt
+Wavemovie} that simply calls the subroutine \GPROG{wavemovie} with the
+command-line arguments.
+
+The Figures for each of the questions below are built with different
+versions of the subroutine {\tt wavemovie} called {\tt wavemovie1.rt},
+{\tt wavemovie2.rt}, {\tt wavemovie3.rt} etc.  Initially all of these
+are identical. It is your task to edit the subroutines to perform the
+task asked in the question.  The {\em edit} button for each Figure
+will allow you to edit the subroutine used to build it. The {\em burn}
+and {\em build} buttons will then allow you to up-date the Figure.
+
+The text of BEI Section~10.4 describes how the program works,
+and follows these questions closely. It also provides many clues
+(and even answers). The Figures for that 
+section show the results that hopefully you will reproduce.  Your
+results will look slightly different, however, because you will be
+using a larger grid - we have faster computers than they did back in
+the old days.
+
+Begin the exercise in the usual way by moving to the {\tt lab6}
+directory and typing {\tt netscape paper\_html/index.html}.
+This button (\syscall{paper.edit}) will open the {\tt paper.tex} file,
+where you can enter your name and answer the written parts of the
+questions. 
+
+The movies look best when played fast. Use the ``f'' key to speed up
+them up once they have been loaded into memory.
+
+\subsection{Question 1}
+Change the program so that the initial plane wave is propagating
+downwards at an angle of 15$^\circ$ to the right of vertical.
+\sideplot{question1}{width=3.5in,height=3.5in}
+{Question 1: Plane wave 15$^\circ$ to the right of vertical} 
+
+\subsection{Question 2}
+Given that the domain of computation is 
+$0 \le  x  \le \  ${\tt xmax}  and  $0 \le  z  \le  ${\tt zmax},
+modify the initial conditions at  $z=0$  to simulate
+a point source at $(x,z)=$ {\tt (xmax/3, -zmax/2)}.
+\sideplot{question2}{width=3.5in,height=3.5in}
+{Question 2: Point source at $(x,z)=$ {\tt (xmax/3, -zmax/2)}} 
+
+\subsection{Question 3}
+Observe and describe various computational artifacts by testing
+the program using a point source at  $(x,z)$ = {\tt (xmax/2,0)}.
+Such a source is rich in the high spatial frequencies
+for which difference equations
+do not mimic their differential counterparts.
+\sideplot{question3}{width=3.5in,height=3.5in}
+{Question 3: Point source artifacts.} 
+
+\subsection{Question 4}
+Your starting point for this question should be your answer to
+Question~2.  Press the following button to replace the existing {\tt
+wavemovie4.rt} with your version of {\tt wavemovie2.rt}.
+\syscall{question4.start}
+
+Now modify the program so that zero-slope side boundaries are
+replaced by zero-value side boundaries.
+\sideplot{question4}{width=3.5in,height=3.5in}
+{Question 4: Zero-valued side boundaries.} 
+
+\subsection{Question 5}
+Incorporate the 45$^\circ$ term, $ \partial_{xxz} $, for
+the collapsing spherical wave. Compare your result with the 15$^\circ$
+result from a Figure you have not changed yet
+(Figure~\ref{fig:question8} for example).
+
+On the paper version that you hand in, mark an $X$  at the
+theoretical focus location. 
+\sideplot{question5}{width=3.5in,height=3.5in}
+{Question 5: 45$^\circ$ equation.} 
+
+\subsection{Question 6}
+The starting point for this question is your answer to
+Question~1.  Press the following button to replace the existing {\tt
+wavemovie6.rt} with your version of {\tt wavemovie1.rt}.
+\syscall{question6.start}
+
+First change the program so the initial wave is propagating vertically
+downwards. Then make changes to the program to include a {\em
+thin-lens} term with a lateral velocity change of 40\% across the
+frame produced by a constant slowness gradient.
+
+Identify other parts of the program which are affected by lateral
+velocity variation. You need not make these other changes. 
+Why are they expected to be small?
+\sideplot{question6}{width=3.5in,height=3.5in}
+{Question 6: Lateral velocity gradient.} 
+
+\subsection{Question 7: Extra credit}
+Back to Question~2 for the starting point for this question.  Press
+the following button to replace the existing {\tt wavemovie7.rt} with
+your version of {\tt wavemovie2.rt}. 
+\syscall{question7.start}
+
+Section 4.4 (page~267) of IEI explains how to absorb energy at the
+side boundaries. Make the necessary changes to the program
+to absorb waves incident on the left-side boundary.
+\sideplot{question7}{width=3.5in,height=3.5in}
+{Question 7: Absorbing boundary conditions} 
+
+\subsection{Question 8: Extra credit}
+Start this question from your answer to Question 5.  Press
+the following button to replace the existing {\tt wavemovie8.rt} with
+your version of {\tt wavemovie5.rt}. 
+\syscall{question8.start}
+
+The accuracy of the $x$-derivative may be improved by
+a technique that is analyzed later in Section~4.3 (page~262) of IEI. 
+Briefly, instead of representing  $k_x^2 \,\Delta x^2$  by the
+tridiagonal matrix  ${\bf T}$  with  $(-1,2,-1)$  on the main
+diagonal, you use  $ {\bf T}  / ( {\bf I} - {\bf T} / 6 )$.
+
+Modify the extrapolation analysis by multiplying through
+by the denominator. Make the necessary changes to the 45$^\circ$
+collapsing wave program, and compare your results with
+Figure~\ref{fig:question5}.
+\sideplot{question8}{width=3.5in,height=3.5in}
+{Question 8: 1/6 trick}
+
+\section{HAND IN}
+Once your Figures and answers are all in place, and you have 
+checked that they are all OK, then print out the pages with pictures 
+on them and hand them in. {\tt gmake read} will compile the latex, and
+bring up a dvi file for you to read. {\tt gmake paper.ps} will make a
+postscript version that you can print with {\tt lp paper.ps}.
+
+Alternatively you can use the buttons below:
+\syscall{read}
+\syscall{paper.ps}
+\syscall{print}
+
+\newpage
+\section{PROGRAM}
+The main program {\tt Wavemovie.rs}, written in ratfor-saw, 
+handles all the in/output of
+parameters and data. It calls the subroutine {\tt wavemovie}., which does the
+actual extrapolation. 
+\gprogblock{wavemovie}{Src/wavemovie1.rt}
+
+
+
+
+
+
+
+
+
+

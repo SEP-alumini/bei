@@ -1,0 +1,129 @@
+$#define USRLIBS BEILIB
+#define LIBS SEPLIBF SEPLIB SEPCLASSLIB FLIB2 SYSLIB USRLIBS
+#include <SEP.defs>
+#define RASTER Byte pclip=100 | Ta2vplot title=" "
+#define FIGLIST check-ball spike airwave1 airwave2 dipfltrd
+#define FTFIGLIST ft-fig1 ft-fig2 ft-fig3
+#define BINDIR	/r5/jon/bei-old/bin
+#define B	BINDIR
+
+default& : preview
+
+ftps&:  [[ sub -i X X.ps FTFIGLIST ]]
+
+allps&:  [[ sub -i X X.ps FIGLIST ]]
+
+preview& :
+	cake allps
+	texpr -s -v paper.tex
+	cake clean
+
+print&:
+	cake allps
+	texpr -s -2 paper.tex
+	cake clean
+
+%.ps&: %.v
+	pstexpen %.v %.ps
+
+show-%&: %.v
+	TUBE -geometry 600x380 %.v
+
+check-ball.v&:
+	cp check-ball.v.orig check-ball.v
+
+$check-ball.v&: spike.p
+$	Spike n1=64 n2=64 k1=33 k2=33 nsp=1 > junk.H
+$	Smooth < junk.H rect1=2 rect2=3 > junk1.H
+$	Smooth < junk1.H rect1=2 rect2=3 > spike.H
+$	Rtoc < spike.H > junk.H
+$	Ft3d < junk.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > spike.F
+$	< spike.F RASTER > /dev/null out=check-ball.v
+
+ft-fig1.v&:
+        </q2/cos/Halaska Smooth rect1=2 > junk.H
+	Rtoc < junk.H > junk1.H
+	Ft3d < junk1.H  center1=1 center2=1 sign1=1 	     | Cabs > junk2.F
+	Ft3d < junk1.H  center1=1 center2=1 	    sign2=-1 | Cabs > junk3.F
+	Ft3d < junk1.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > junk4.F
+	< junk.H  RASTER title="p(t,x)" wheretitle=t wherexlabel=b titlesz=18 Xtitlefat=4 labelsz=12 Xlabelfat=2 > /dev/null out=junk1.v
+	< junk2.F RASTER wantaxis=0 label1=" " label2=" "> /dev/null out=junk2.v
+	< junk3.F RASTER wantaxis=0 label1=" " label2=" "> /dev/null out=junk3.v
+	< junk4.F RASTER wantaxis=0 label1=" " label2=" "> /dev/null out=junk4.v
+	vp_SideBySideAniso junk1.v junk2.v > junk12.v
+	vp_SideBySideAniso junk3.v junk4.v > junk34.v
+	vp_OverUnderAniso  junk12.v junk34.v > ft-fig1.v
+
+
+ft-fig2.v&:
+	Spike n1=64 n2=64 k1=4 k2=8 nsp=1 > junk.H
+	Smooth < junk.H rect1=2 rect2=3 > junk1.H
+	Smooth < junk1.H rect1=2 rect2=3 > spike.H
+	Rtoc < spike.H > junk.H
+	Ft3d < junk.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > spike.F
+	Spike n1=64 n2=64 > spike.F
+	< spike.H RASTER label1="time" label2="space" d1=1 d2=1 > /dev/null out=junk.v
+	< spike.F RASTER label1="1/[time]" label2="1/[space]" o1=-.5 d1=.015625 o2=-.5 d2=.015625 > /dev/null out=junk1.v
+	vp_SideBySideAniso junk.v junk1.v > ft-fig2.v
+
+ft-fig3.v&:
+	Window < /q2/dataset/AFshot.H j1=2 n1=256 n2=32 > shot.H
+	Rtoc < shot.H > junk.H
+	Ft3d < junk.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > shot.F
+	< shot.H RASTER title="Shot profile" wheretitle=t label1="sec" label2="km"> /dev/null out=junk.v
+	< shot.F RASTER title="Amplitude spectrum" wheretitle=t label1="1/[sec]" label2="1/[km]"> /dev/null out=junk1.v
+	vp_SideBySideAniso junk.v junk1.v > ft-fig3.v
+
+spike.v&: spike.p
+	Spike n1=64 n2=64 par=spike.p > junk.H
+	Smooth < junk.H par=spike.p > junk1.H
+	Smooth < junk1.H par=spike.p > spike.H
+	Rtoc < spike.H > junk.H
+	Ft3d < junk.H  center1=1 center2=1 sign1=1 sign2=-1 | Real > spike.F
+	< spike.H RASTER > /dev/null out=junk.v
+	< spike.F RASTER > /dev/null out=junk1.v
+	vp_SideBySideAniso junk.v junk1.v > spike.v
+
+airwave%.v&: airwave airwave%.p
+        airwave par=airwave%.p  > junk.H
+	< junk.H Real > tx.H
+	Rtoc < tx.H > junk.H
+        < junk.H Ft3d center1=1 center2=1 sign1=1 sign2=-1 | Cabs > fk.H
+        <tx.H RASTER  > junk.H out=tx.v
+        <fk.H RASTER  > junk.H out=fk.v
+        vp_SideBySideAniso tx.v fk.v > airwave%.v
+
+csg.v&:
+	Window < /q2/csp/Hm2 n2=64 > csg.H
+	Pad < csg.H n1out=512. > junk.H
+	Rtoc < junk.H > junk1.H
+        Ft3d < junk1.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > csg.F
+        <csg.H Byte  | Ta2vplot title=" " > /dev/null out=tx-csg.v
+        <csg.F Byte  | Ta2vplot title=" " > /dev/null out=fk-csg.v
+        vp_SideBySideAniso tx-csg.v fk-csg.v > csg.v
+
+dipfltrd.v&: piecut piecut.p
+        Window < /q2/csp/Hm2 n2=64 > csg.H
+        Pad < csg.H n1out=512. > junk.H
+        Rtoc < junk.H > junk1.H
+	piecut < junk1.H par=piecut.p > junk2.H
+	Window < junk2.H n1=500 > junk3.H
+	Real < junk3.H > fltrd.H
+        Ft3d < junk2.H  center1=1 center2=1 sign1=1 sign2=-1 | Cabs > sptrm.H
+        <csg.H   Byte | Ta2vplot title=" " > /dev/null out=tx-csg.v
+        <fltrd.H Byte | Ta2vplot title=" " > /dev/null out=fltrd.v
+        <sptrm.H Byte | Ta2vplot title=" " > /dev/null out=sptrm.v
+        vp_SideBySideAniso tx-csg.v fltrd.v sptrm.v > dipfltrd.v
+
+airwave&: airwave.o 
+	FC LDOPTS airwave.o  LIBS -o airwave
+
+
+piecut&: piecut.o 
+	FC LDOPTS piecut.o LIBS -o piecut
+
+clean&:
+        -/bin/rm  core  *.trace *.o *.x *.v *.ps a.out *.H *.F *.A *log *aux *dvi
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

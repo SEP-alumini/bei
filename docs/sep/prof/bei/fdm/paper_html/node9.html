@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FINITE DIFFERENCING IN (omega,x)-SPACE</TITLE>
+<META NAME="description" CONTENT="FINITE DIFFERENCING IN (omega,x)-SPACE">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html">The lens equation</A>
+<B> Up:</B> <A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">Validity of the splitting</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+</H1>
+<P><P>
+The basic method for solving differential equations in a computer
+is 
+<EM>
+finite differencing.
+</EM>
+The nicest feature of the method is that it allows analysis of 
+objects of almost any shape, such as earth topography or geological structure.
+Ordinarily, finite differencing is a straightforward task.
+The main pitfall is instability. 
+It often happens that a seemingly reasonable approach
+to a reasonable physical problem
+leads to wildly oscillatory, divergent calculations.
+Luckily, a few easily learned tricks go a long way,
+and we will be covering them here.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html#SECTION00131000000000000000">
+The lens equation</A>
+<LI><A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html#SECTION00132000000000000000">
+First derivatives, explicit method</A>
+<LI><A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#SECTION00133000000000000000">
+First derivatives, implicit method</A>
+<LI><A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#SECTION00134000000000000000">
+Explicit heat-flow equation</A>
+<LI><A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html#SECTION00135000000000000000">
+The leapfrog method</A>
+<LI><A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#SECTION00136000000000000000">
+The Crank-Nicolson method</A>
+<LI><A NAME="tex2html186"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html#SECTION00137000000000000000">
+Solving tridiagonal simultaneous equations</A>
+<LI><A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node17.html#SECTION00138000000000000000">
+Finite-differencing in the time domain</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html">The lens equation</A>
+<B> Up:</B> <A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node1.html">Finite-difference migration</A>
+<B> Previous:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html">Validity of the splitting</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

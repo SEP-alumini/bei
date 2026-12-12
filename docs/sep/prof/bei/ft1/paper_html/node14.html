@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SETTING UP 2-D FT</TITLE>
+<META NAME="description" CONTENT="SETTING UP 2-D FT">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html">Basics of two-dimensional Fourier</A>
+<B> Up:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">Shifted spectrum</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+SETTING UP 2-D FT</A>
+</H1>
+The program <TT>fth()</TT> is set up so that the vectors transformed
+can be either rows or columns of a two-dimensional array.
+In any computer language there is a way to extract
+a vector (column or row) from a matrix.
+In some languages the vector can be processed directly without extraction.
+To see how this works in <B>Fortran</B>,
+recall a matrix allocated as
+<TT>(n1,n2)</TT>
+can be subscripted as a matrix
+<TT>(i1,i2)</TT>
+or as a long vector
+<TT>(i1 + n1*(i2-1),1)</TT>,
+and <TT>call sub(x(i1,i2))</TT> passes the subroutine
+a pointer to the <TT>(i1,i2)</TT> element.
+To transform an entire axis, the subroutines
+<TT>ft1axis()</TT> and
+<TT>ft2axis()</TT> are given.
+For a two-dimensional FT,
+we simply call both
+<TT>ft1axis()</TT> and
+<TT>ft2axis()</TT> in either order.<A NAME="_prog:ft1axis">&#160;</A> <FONT COLOR="#800080"><PRE>
+# 1D Fourier transform on a 2D data set along the 1-axis
+#
+subroutine  ft1axis( adj, sign1, n1,n2, cx)
+integer i2,          adj,        n1,n2
+complex cx(n1,n2)
+real sign1
+do i2= 1, n2
+                call fth( adj, sign1, 1,n1, cx(1,i2))
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:ft2axis">&#160;</A> <FONT COLOR="#800080"><PRE>
+# 1D Fourier transform on a 2D data set along the 2-axis
+#
+subroutine  ft2axis( adj, sign2, n1,n2, cx)
+integer i1,          adj,        n1,n2
+complex cx(n1,n2)
+real    sign2
+do i1= 1, n1
+                call fth( adj, sign2, n1,n2, cx(i1,1))
+return; end
+</PRE></FONT>
+<P><P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html#SECTION00151000000000000000">
+Basics of two-dimensional Fourier transform</A>
+<LI><A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node16.html#SECTION00152000000000000000">
+Signs in Fourier transforms</A>
+<LI><A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node17.html#SECTION00153000000000000000">
+Simple examples of 2-D FT</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node15.html">Basics of two-dimensional Fourier</A>
+<B> Up:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node13.html">Shifted spectrum</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,110 @@
+\def\figdir{./Fig} 
+
+\email{marie@sep.stanford.edu}
+\title{Lab 4b: 2D FFT and SEPlib}
+\keywords{Due Friday November 17}
+
+\author{TA: Marie Prucha}
+\begin{center}
+{\bf Your Name:Cotton Mather}
+\end{center}
+
+\boxit{In this lab you will write a program to filter data based on
+the dip, and use it to process a VSP and remove multiples from a cmp
+gather.  This is an {\em optional} exercise designed to make you
+learn to use SEPlib for yourself, as opposed to only interacting with
+it through buttons. } 
+
+\section{Introduction}
+
+Figure~\ref{fig:rawvsp} shows a common shot gather from a VSP
+(vertical seismic profile) shot by Schlumberger somewhere in Italy.   
+A VSP is a seismic survey where the shots are near the surface and the
+geophones are down a well.  Processing VSP's is done differently to
+conventional surface seismic.
+
+This shot gather was recorded by three component receivers, hence the
+three panels in the Figure. Each represents a different direction of
+Earth motion.
+
+\plot{rawvsp}{width=6in, height=3in}{VSP shot gather}
+
+\subsection{VSP wavefield separation}
+
+A simple way to process VSP's is to separate the wavefield into
+upgoing and downgoing waves, apply a linear moveout correction and
+stack to give an estimate of the reflectivity profile. 
+
+You just have to apply a dip-filter in the Fourier domain to separate
+the upgoing and downgoing wavefields, and include the results in this
+document.
+
+It should be straight forward to apply the 2D FFT using standard SEPlib
+utilities. You may need to write a small program yourself though to
+apply the right mute, especially if you want to taper it nicely.
+
+Alternatively, you could write a program that did the whole
+dip-filtering internally. The user can then `pipe' in the input
+section, specify the dip range they want to remove and how much
+tapering to apply on the command line, and the separated wavefield
+will pop out the other end.  You can easily link with the Jon's
+subroutines from BEI. {\tt ft1axis}, {\tt ft2axis} and {\tt pad2} may
+be useful for example.
+
+You can then use seplib's graphics (vplot) to display the results.
+
+\subsection{$Fk$ multiple suppression}
+
+Now you have written a program to separate upgoing and downgoing
+wavefields. You can now use this program to suppress multiples.
+ 
+The file {\tt intervel.HH} contains an RMS velocity field somewhere
+between the primary and multiple moveout velocities.  Moveout the data
+{\tt cmp.HH} with the SEPlib program, {\tt NMO}.  The multiples should
+now be dipping downwards and the primaries the upwards.  Apply your
+wave-field separation (dip-filter) program to remove the multiple
+energy. Be conservative - it is better to keep a bit of muliple energy
+rather than throw out any signal.  
+Lastly apply inverse NMO ({\tt NMO inv=1}) to transform the data
+back to a normal cmp gather.
+
+Subsample the data along the x-axis ({\tt Window j2=2}), and try to
+remove the multiples now.  Having fewer spatial offsets leads to
+data-aliasing and means the primaries and
+multiples are poorly separated in the Fourier domain. Can you see a
+need for interpolation here?
+
+\sideplot{rawcmp}{width=2in,height=3in}{Multiple contaminated cmp.}  
+
+\section{Questions}
+
+\begin{enumerate}
+\item Which VSP panel do you think is measuring the vertical component
+of Earth motion? Why?
+\item VSP's are usually higher frequency than surface seismic. Why do
+you think this is the case?
+\item Seismic amplitudes can often be inverted to estimate rock
+properties (impedance etc).  Multiples can corrupt the amplitudes
+though, making this kind of analysis impossible.  Do you think $Fk$
+multiple suppression makes the amplitudes more or less reliable?
+\end{enumerate}
+
+\section{Notes}
+
+\begin{enumerate}
+\item {\bf Ask for help when you need it.}  Students have historically
+learnt SEPlib from other students.  There is documentation, although
+it is generally more useful once you understand the basics.
+\item One of the easiest way to learn things is to copy examples from
+Jon's books or from the Labs.  You can find {\em BEI} in {\tt
+\~prof/bei}.
+\end{enumerate}
+
+
+
+
+
+
+
+
+

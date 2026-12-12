@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE HALF-ORDER DERIVATIVE WAVEFORM</TITLE>
+<META NAME="description" CONTENT="THE HALF-ORDER DERIVATIVE WAVEFORM">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html">Hankel tail</A>
+<B> Up:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node17.html">Simple examples of 2-D</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00160000000000000000">
+THE HALF-ORDER DERIVATIVE WAVEFORM</A>
+</H1>
+<P><P>
+Causal integration
+is represented in the time domain
+by convolution with a step function.
+In the frequency domain this amounts to multiplication by <IMG WIDTH="50" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img81.gif"
+ ALT="$1/(-i\omega)$">.(There is also delta function behavior at <IMG WIDTH="38" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img11.gif"
+ ALT="$\omega=0$">which may be ignored in practice and since
+at <IMG WIDTH="38" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img11.gif"
+ ALT="$\omega=0$">, wave theory reduces to potential theory).
+Integrating twice amounts to convolution by a ramp function,
+<IMG WIDTH="47" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img82.gif"
+ ALT="$t\, {\rm step}(t)$">, which in the Fourier domain is multiplication by
+<IMG WIDTH="57" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img83.gif"
+ ALT="$1/(-i\omega)^2$">.Integrating a third time is convolution with
+<IMG WIDTH="53" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img84.gif"
+ ALT="$t^2\, {\rm step}(t)$"> which in the Fourier domain is multiplication by
+<IMG WIDTH="56" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img85.gif"
+ ALT="$1/(-i\omega)^3$">.In general
+<P><A NAME="eqn:iterint">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:iterint">&#160;</A><IMG WIDTH="237" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img86.gif"
+ ALT="\begin{displaymath}
+t^{n-1}\ {\rm step}(t) \quad =\quad{\rm FT}\ \left( { 1 \over (-i\omega)^n} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+Proof of the validity of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:iterint">28</A>) for integer values of <I>n</I>
+is by repeated indefinite integration which also indicates
+the need of an <I>n</I>! scaling factor.
+Proof of the validity of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:iterint">28</A>) for fractional values of <I>n</I>
+would take us far afield mathematically.
+Fractional values of <I>n</I>, however,
+are exactly what we need to interpret Huygen's secondary wave sources in 2-D.
+The factorial function of <I>n</I> in the scaling factor becomes a gamma function.
+The poles suggest that a more thorough mathematical study of convergence
+is warranted, but this is not the place for it.
+<P><P>
+The principal artifact
+of the hyperbola-sum method of 2-D migration is the waveform
+represented by equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:iterint">28</A>) when <I>n</I>=1/2.
+For <I>n</I>=1/2, ignoring the scale factor,
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:iterint">28</A>) becomes
+<A NAME="eqn:halfint">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:halfint">&#160;</A><IMG WIDTH="226" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img87.gif"
+ ALT="\begin{displaymath}
+{1\over \sqrt{t}} \ {\rm step}(t) \quad =\quad
+{\rm FT}\ \left( { 1 \over \sqrt{-i\omega}} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+A waveform that should come out to be an impulse
+actually comes out to be equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:halfint">29</A>) because Kirchhoff
+migration needs a little more than summing or spreading on a hyperbola.
+To compensate for the erroneous filter response of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:halfint">29</A>)
+we need its inverse filter.
+We need <IMG WIDTH="42" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img1.gif"
+ ALT="$\sqrt{-i\omega}$">.To see what <IMG WIDTH="42" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img1.gif"
+ ALT="$\sqrt{-i\omega}$"> is in the time domain,
+we first recall that
+<A NAME="eqn:derivative">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:derivative">&#160;</A><IMG WIDTH="141" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img88.gif"
+ ALT="\begin{displaymath}
+{d \ \over dt} \quad =\quad
+{\rm FT}\ \left( -i\omega \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+A product in the frequency domain corresponds
+to a convolution in the time domain.
+A time derivative is like convolution with a doublet <IMG WIDTH="68" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img89.gif"
+ ALT="$(1,-1)/\Delta t$">.Thus, from
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:halfint">29</A>) and 
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:derivative">30</A>)
+we obtain
+<A NAME="eqn:huygens">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:huygens">&#160;</A><IMG WIDTH="244" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/img90.gif"
+ ALT="\begin{displaymath}
+{d \ \over dt} \ {1\over \sqrt{t}} \ {\rm step}(t) \quad =\quad
+{\rm FT}\ \left( \sqrt{-i\omega} \,\right) \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+Thus, we will see the way to overcome
+the principal artifact of hyperbola summation
+is to apply the filter of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:huygens">31</A>).
+In chapter&nbsp;<A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+we will learn more exact methods of migration.
+There we will observe that an impulse in the earth
+creates not a hyperbola with an impulsive waveform
+but in two dimensions,
+a hyperbola with the waveform of
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node18.html#eqn:huygens">31</A>),
+and in three dimensions,
+a hyperbola of revolution (umbrella?)
+carrying a time-derivative waveform.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html#SECTION00161000000000000000">
+Hankel tail</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node19.html">Hankel tail</A>
+<B> Up:</B> <A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node1.html">Waves and Fourier sums</A>
+<B> Previous:</B> <A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/ft1/paper_html/node17.html">Simple examples of 2-D</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

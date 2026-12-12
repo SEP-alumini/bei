@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Dot product test</TITLE>
+<META NAME="description" CONTENT="Dot product test">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node12.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Dot product test</A>
+</H2>
+<P><P>
+We define an adjoint when we write a program that computes one.
+In an abstract logical mathematical sense, however,
+every adjoint is defined by a <B>dot product test</B>.
+This abstract definition gives us no clues how to code our program.
+After we have finished coding, however, this abstract definition
+(which is actually a test) has considerable value to us.
+<P><P>
+Conceptually, the idea of matrix transposition is simply <I>a</I><SUB><I>ij</I></SUB>'=<I>a</I><SUB><I>ji</I></SUB>.
+In practice, however, we often encounter matrices far too large
+to fit in the memory of any computer.
+Sometimes it is also not obvious how to formulate the process at hand
+as a matrix multiplication.
+(Examples are differential equations and fast Fourier transforms.)
+What we find in practice is that an application and its adjoint 
+amounts to two subroutines. The first subroutine
+amounts to the matrix multiplication <IMG WIDTH="18" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img58.gif"
+ ALT="$ \bold F \bold x$">.The adjoint subroutine computes <IMG WIDTH="21" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img59.gif"
+ ALT="$\bold F' \bold y$">,where <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img23.gif"
+ ALT="$\bold F'$"> is the conjugate-transpose matrix.
+Most methods of solving inverse problems will fail
+if the programmer provides an inconsistent pair of subroutines
+for <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img22.gif"
+ ALT="$\bold F$"> and <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img23.gif"
+ ALT="$\bold F'$">.The dot product test described next
+is a simple test for verifying that the two 
+subroutines really are adjoint to each other.
+<P><P>
+The matrix expression
+<IMG WIDTH="30" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img60.gif"
+ ALT="$\bold y' \bold F \bold x $">may be written with parentheses as either
+<IMG WIDTH="39" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img61.gif"
+ ALT="$(\bold y' \bold F) \bold x $"> or
+<IMG WIDTH="39" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img62.gif"
+ ALT="$\bold y' (\bold F \bold x)$">.Mathematicians call this the ``associative'' property.
+If you write matrix multiplication using summation symbols,
+you will notice that putting parentheses around matrices simply
+amounts to reordering the sequence of computations.
+But we soon get a very useful result.
+Programs for some linear operators are far from obvious,
+for example <TT>causint()</TT> <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html#_prog:causint"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Now we build a useful test for it.
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:bilin2">&#160;</A><A NAME="eqn:bilin2">&#160;</A><A NAME="eqn:bilin2">&#160;</A><IMG WIDTH="137" HEIGHT="44" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img63.gif"
+ ALT="\begin{eqnarray}
+\bold y' ( \bold F \bold x ) &=& ( \bold y' \bold F ) \bold x \\ \bold y' ( \bold F \bold x ) &=& ( \bold F' \bold y )' \bold x\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+For the dot-product test,
+load the vectors <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> and <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img17.gif"
+ ALT="$\bold y$"> with random numbers.
+Compute the vector <IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img64.gif"
+ ALT="$\tilde \bold y = \bold F\bold x$">using your program for <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img22.gif"
+ ALT="$\bold F$">,and compute
+<IMG WIDTH="48" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img65.gif"
+ ALT="$\tilde \bold x = \bold F'\bold y$">using your program for <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img23.gif"
+ ALT="$\bold F'$">.Inserting these into equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node11.html#eqn:bilin2">17</A>)
+gives you two scalars that should be equal.
+<A NAME="eqn:bilin">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:bilin">&#160;</A><IMG WIDTH="300" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+\bold y' ( \bold F \bold x ) \eq
+\bold y' \tilde \bold y \eq \tilde \bold x ' \bold x
+\eq ( \bold F' \bold y )' \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+The left and right sides of this equation will be computationally equal
+only if the program doing <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img23.gif"
+ ALT="$\bold F'$"> is indeed adjoint
+to the program doing <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img22.gif"
+ ALT="$\bold F$">(unless the random numbers do something miraculous).
+Note that the vectors <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> and <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img17.gif"
+ ALT="$\bold y$">are generally of different lengths.
+<P><P>
+Of course passing the dot product test does not prove that a computer code
+is correct, but if the test fails we know the code is incorrect.
+More information about adjoint operators,
+and much more information about inverse operators
+is found in my other books,
+Earth Soundings Analysis: Processing versus inversion (PVI) and
+Geophysical Estimation by Example (GEE).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node12.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node10.html">ADJOINTS AND INVERSES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

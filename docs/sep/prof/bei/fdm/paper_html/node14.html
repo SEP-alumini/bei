@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The leapfrog method</TITLE>
+<META NAME="description" CONTENT="The leapfrog method">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">The Crank-Nicolson method</A>
+<B> Up:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">Explicit heat-flow equation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+The leapfrog method</A>
+</H2>
+<P><P>
+A difficulty with the given program is that it doesn't work for all 
+possible numerical values of  <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img80.gif"
+ ALT="$\alpha$">.You can see that when  <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img80.gif"
+ ALT="$\alpha$"> is too large (when <IMG WIDTH="19" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img81.gif"
+ ALT="$ \Delta x $"> is 
+too small) 
+the solution in the interior region of the data table
+contains growing oscillations.
+What is happening is that the low-frequency part of the solution
+is OK (for a while), but the high-frequency part is diverging.
+The mathematical reason the divergence occurs
+is the subject of mathematical analysis
+found in IEI section 2.8.
+Intuitively, at wavelengths long compared
+to  <IMG WIDTH="19" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img81.gif"
+ ALT="$ \Delta x $"> or  <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $">,we expect the difference approximation to agree with the true
+<B>heat-flow equation</B>,
+smoothing out irregularities in temperature.
+At short wavelengths the wild oscillation shows
+that the difference equation
+can behave in a way almost opposite
+to the way the differential equation behaves.
+The short wavelength discrepancy arises because difference operators
+become equal to differential operators only at long wavelengths.
+The divergence of the solution is a fatal problem because the subsequent
+round-off error will eventually destroy the low frequencies too.
+<P><P>
+By supposing that the instability arises because the time derivative
+is centered at a slightly different time  <I>t</I>+1/2 than
+the second  <I>x</I>-derivative at time  <I>t</I>,
+we are led to the so-called 
+<EM><B>leapfrog method</B></EM>,
+in which the time derivative is taken as a difference
+between  <I>t</I>-1 and  <I>t</I>+1:
+<A NAME="eqn:two10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two10">&#160;</A><IMG WIDTH="165" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img82.gif"
+ ALT="\begin{displaymath}
+{ \partial q \over \partial t } \quad \approx \quad
+{ q_{{t+1}}\ -\ q_{{t-1}} \over 2\ \Delta t }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+Here the result is even worse.
+An analysis found in IEI
+shows that the solution is now divergent for 
+<EM>all</EM>
+real numerical values of  <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img80.gif"
+ ALT="$\alpha$">.Although it was a good idea to center both derivatives in the same
+place, it turns out that it was a bad idea to express a first
+derivative over a span of more mesh points. 
+The enlarged operator has two solutions in time instead of just the
+familiar one. 
+The numerical solution is the sum of the two theoretical solutions,
+one of which, unfortunately (in this case), grows and oscillates for
+all real values of  <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img80.gif"
+ ALT="$\alpha$">.<P><P>
+To avoid all these problems (and get more accurate answers as well),
+we now turn to some slightly more complicated solution methods known as
+<EM><B>implicit method</B>s</EM>.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html">The Crank-Nicolson method</A>
+<B> Up:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html">Explicit heat-flow equation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

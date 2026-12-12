@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Finite-difference migration</TITLE>
+<META NAME="description" CONTENT="Finite-difference migration">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node42.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html">THE PARABOLIC EQUATION</A>
+<B> Up:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Finite-difference migration</H1>
+<A NAME="paper:fdm">&#160;</A>    
+<P>
+<EM>
+This chapter is a condensation of
+wave extrapolation and finite-difference basics from IEI
+which is now out of print.
+On the good side,
+this new organization is more compact
+and several errors have been corrected.
+On the bad side,
+to follow up on many
+many interesting details
+you will need to find a copy of IEI
+(http://sepwww.stanford.edu/sep/prof/).
+</EM>
+<P><P>
+In chapter <A HREF="#dwnc_paper:dwnc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> we learned how
+to extrapolate wavefields down into the earth.
+The process proceeded simply, since it is just a multiplication in the
+frequency domain by  <IMG WIDTH="97" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img1.gif"
+ ALT="$\exp [ ik_z ( \omega , k_x ) z ]$">.In this chapter
+instead of multiplying a wavefield by a function of <I>k</I><SUB><I>x</I></SUB>
+to downward continue waves,
+we will convolve them along the <I>x</I>-axis
+with a small filter that represents a differential equation.
+On space axes, a concern is the seismic velocity  <I>v</I>.
+With
+<P><B>lateral velocity variation</B>, say  <I>v</I>(<I>x</I>),
+then the operation of extrapolating wavefields upward and downward
+can no longer be expressed as a product in the <I>k</I><SUB><I>x</I></SUB>-domain.
+(Wave-extrapolation procedures in the
+spatial frequency domain are no longer multiplication,
+but convolution.)
+The alternative we choose here is to go to finite differences
+which are convolution in the physical <I>x</I> domain.
+This is what the wave equation itself does.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html#SECTION00110000000000000000">
+THE PARABOLIC EQUATION</A>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html#SECTION00120000000000000000">
+SPLITTING AND SEPARATION</A>
+<UL>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html#SECTION00121000000000000000">
+The heat-flow equation</A>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#SECTION00122000000000000000">
+Splitting</A>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html#SECTION00123000000000000000">
+Full separation</A>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node7.html#SECTION00124000000000000000">
+Splitting the parabolic equation</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node8.html#SECTION00125000000000000000">
+Validity of the splitting and full-separation concepts</A>
+</UL>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html#SECTION00130000000000000000">
+FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<UL>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node10.html#SECTION00131000000000000000">
+The lens equation</A>
+<LI><A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node11.html#SECTION00132000000000000000">
+First derivatives, explicit method</A>
+<LI><A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node12.html#SECTION00133000000000000000">
+First derivatives, implicit method</A>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#SECTION00134000000000000000">
+Explicit heat-flow equation</A>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html#SECTION00135000000000000000">
+The leapfrog method</A>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#SECTION00136000000000000000">
+The Crank-Nicolson method</A>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html#SECTION00137000000000000000">
+Solving tridiagonal simultaneous equations</A>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node17.html#SECTION00138000000000000000">
+Finite-differencing in the time domain</A>
+</UL>
+<LI><A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node18.html#SECTION00140000000000000000">
+WAVEMOVIE PROGRAM</A>
+<UL>
+<LI><A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node19.html#SECTION00141000000000000000">
+Earth surface boundary condition</A>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node20.html#SECTION00142000000000000000">
+Frames changing with time</A>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node21.html#SECTION00143000000000000000">
+Internals of the film-loop program</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node22.html#SECTION00144000000000000000">
+Side-boundary analysis</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node23.html#SECTION00145000000000000000">
+Lateral velocity variation</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node24.html#SECTION00146000000000000000">
+Migration in (omega,x)-space</A>
+</UL>
+<LI><A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node25.html#SECTION00150000000000000000">
+HIGHER ANGLE ACCURACY</A>
+<UL>
+<LI><A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node26.html#SECTION00151000000000000000">
+Another way to the parabolic wave equation</A>
+<LI><A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node27.html#SECTION00152000000000000000">
+Muir square-root expansion</A>
+<LI><A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node28.html#SECTION00153000000000000000">
+Dispersion relations</A>
+<LI><A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node29.html#SECTION00154000000000000000">
+The xxz derivative</A>
+</UL>
+<LI><A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node30.html#SECTION00160000000000000000">
+END OF CHAPTER FOR NOW</A>
+<UL>
+<LI><A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node31.html#SECTION00161000000000000000">
+Retardation (frequency domain)</A>
+<LI><A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node32.html#SECTION00162000000000000000">
+Lateral velocity variation again</A>
+<LI><A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node33.html#SECTION00163000000000000000">
+Splitting again</A>
+<LI><A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node34.html#SECTION00164000000000000000">
+Time domain</A>
+<LI><A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node35.html#SECTION00165000000000000000">
+Upcoming waves</A>
+</UL>
+<LI><A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node36.html#SECTION00170000000000000000">
+SPLITTING AND SEPARATION APPLICATIONS</A>
+<UL>
+<LI><A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node37.html#SECTION00171000000000000000">
+Application to 3-D downward continuation</A>
+<LI><A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node38.html#SECTION00172000000000000000">
+Separability of 3-D migration (Jakubowicz)</A>
+<LI><A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node39.html#SECTION00173000000000000000">
+Separability in shot-geophone space</A>
+</UL>
+<LI><A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node40.html#SECTION00180000000000000000">
+THE ACOUSTIC WAVE EQUATION</A>
+<UL>
+<LI><A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node41.html#SECTION00181000000000000000">
+Reflections and the high-frequency limit</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node2.html">THE PARABOLIC EQUATION</A>
+<B> Up:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

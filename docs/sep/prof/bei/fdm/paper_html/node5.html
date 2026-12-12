@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Splitting</TITLE>
+<META NAME="description" CONTENT="Splitting">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">Full separation</A>
+<B> Up:</B> <A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html">The heat-flow equation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Splitting</A>
+</H2>
+<P><P>
+The <B>splitting</B> method
+for numerically solving
+the <B>heat-flow equation</B>
+is to replace the two-dimensional heat-flow equation
+by two one-dimensional equations,
+each of which is used on alternate time steps:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:four2a">&#160;</A><A NAME="eqn:four2b">&#160;</A><A NAME="eqn:four2a">&#160;</A><A NAME="eqn:four2b">&#160;</A><A NAME="eqn:four2b">&#160;</A><A NAME="eqn:four2a">&#160;</A><IMG WIDTH="221" HEIGHT="89" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img26.gif"
+ ALT="\begin{eqnarray}
+{\partial T \over \partial t}\ \ \ & = & \ \ \ 2\, \sigma\ {\pa...
+ ...{\partial^2 T \over \partial y^2}\ \ \ \ \ \ 
+{\rm(all\ {\it x })}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+In equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2a">7</A>) the heat conductivity <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img21.gif"
+ ALT="$\sigma$"> has been
+doubled for flow in the <I>x</I>-direction and zeroed for
+flow in the <I>y</I>-direction.
+The reverse applies in equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2b">8</A>).
+At odd moments in time heat flows according to (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2a">7</A>) and
+at even moments in time it flows according to (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2b">8</A>).
+This solution by alternation between (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2a">7</A>) and (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node5.html#eqn:four2b">8</A>)
+can be proved mathematically to converge to the solution to 
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html#eqn:heatfloweqn">6</A>) with errors of the order of <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $">.Hence the error goes to zero as  <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $"> goes to zero.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node6.html">Full separation</A>
+<B> Up:</B> <A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node3.html">SPLITTING AND SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node4.html">The heat-flow equation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

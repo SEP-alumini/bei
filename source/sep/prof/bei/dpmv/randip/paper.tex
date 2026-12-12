@@ -1,0 +1,83 @@
+
+
+\subsection{Randomly dipping layers}
+On a horizontally layered earth,
+a common shotpoint gather looks like
+a common midpoint gather.
+For an earth model of random dipping planes
+the two kinds of gathers have quite different
+traveltime curves as we see in
+Figure \ref{fig:randip}.
+\activeplot{randip}{width=6in,height=3in}{.}{
+	Seismic arrival times on an earth of random dipping planes.
+	Left is for CSP.  Right is for CMP.
+	}
+
+\par
+The common-shot gather is more easily understood.
+Although a reflector is dipping,
+a spherical wave incident remains a spherical wave after reflection.
+The center of the reflected wave sphere is called the image point.
+The traveltime equation is again a cone centered
+at the image point.
+The traveltime curves are simply hyperbolas
+topped above the image point having the usual asymptotic slope.
+The new feature introduced by dip
+is that the hyperbola is laterally shifted
+which implies arrivals before the fastest possible straight-line arrivals
+at $vt = |g|$.
+Such arrivals cannot happen.
+These hyperbolas must be truncated where $vt = |g|$.
+This discontinuity has the physical meaning
+of a dipping bed hitting the surface
+at geophone location
+$|g|=vt$.
+
+\par
+On the common-midpoint gather we see 
+hyperbolas all topping at zero offset,
+but with asymptotic velocities
+higher (by the Levin cosine of dip)
+than the earth velocity.
+Hyperbolas truncate, now at $|h| = tv/2 $,
+again where a dipping bed hits the surface at a geophone.
+
+\par
+On a CMP gather, some hyperbolas may seem high velocity,
+but it is the dip, not the earth velocity itself that causes it.
+Imagine Figure \ref{fig:randip} with all layers at $90^\circ$ dip
+(abandon curves and keep straight lines).
+Such dip is like the backscattered groundroll
+seen on the common-shot gather of Figure \ref{fig:shell}.
+The backscattered groundroll
+becomes a ``flat top'' on
+the CMP gather in Figure \ref{fig:randip}.
+Such strong horizontal events near zero offset
+will match any velocity,
+particularly higher velocities such as primaries.
+Unfortunately such noise events
+thus make a strong contribution to a CMP stack.
+The same difficulty arises in a marine environment:
+Rocks on a water bottom are strong scatterers
+with low velocity but high dip.
+They create a ``flat top'' event on a CMP gather
+which again matches the higher stacking velocity of deep primaries.
+The result (first recognized by Ken Larner) on a CDP stacked section
+is water velocity asymtotes originating at the water bottom.
+Larner's illustration is shown in Figure \ref{fig:shelikof}.
+\activeplot{shelikof}{height=3.3in}{.}{
+        CDP stack with water noise from the Shelikof Strait, Alaska.
+        (by permission from
+        {\em  Geophysics,}
+        Larner et al.{[1983]})   % Don't remove the braces!  Latex bug!
+        }
+\par
+Thus, backscattered low-velocity noises have
+a way of showing up on higher-velocity stacked data.
+There are two approaches
+to suppressing this noise:
+(1) mute the inner traces,
+and as we will see,
+(2) dip moveout processing.
+
+

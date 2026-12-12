@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Data-push binning</TITLE>
+<META NAME="description" CONTENT="Data-push binning">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">Linear interpolation</A>
+<B> Up:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html">Nearest-neighbor coordinates</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00115000000000000000">
+Data-push binning</A>
+</H2>
+<P>
+Binning is putting data values in bins.
+Nearest-neighbor binning is an operator.
+There is both a forward operator and its adjoint.
+Normally the model consists of values given on a uniform mesh,
+and the data consists of pairs of numbers (ordinates at coordinates)
+sprinkled around in the continuum
+(although sometimes the data is uniformly spaced and the model is not).
+<P><P>
+In both the forward and the adjoint operation,
+each data coordinate is examined
+and the nearest mesh point (the bin) is found.
+For the forward operator,
+the value of the bin is added to that of the data.
+The adjoint is the reverse:
+we add the value of the data to that of the bin.
+Both are shown in two dimensions in subroutine <TT>dpbin2()</TT>.
+<A NAME="_prog:dpbin2">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Data-push binning in 2-D.
+#
+subroutine dpbin2 ( adj, add, o1,d1,o2,d2, xy,       mm,m1,m2,  dd, nd)
+integer      i1,i2, adj, add,                   id,     m1,m2,      nd
+real                          o1,d1,o2,d2, xy(2,nd), mm(m1,m2), dd( nd)
+call adjnull(       adj, add,                        mm,m1*m2,  dd, nd)
+do id=1,nd {
+        i1 = 1.5 + (xy(1,id)-o1)/d1
+        i2 = 1.5 + (xy(2,id)-o2)/d2
+        if( 1&lt;=i1 &amp;&amp; i1&lt;=m1 &amp;&amp;
+            1&lt;=i2 &amp;&amp; i2&lt;=m2   )
+                if( adj == 0)
+                        dd( id)   = dd( id)   +  mm(i1,i2)
+                else
+                        mm(i1,i2) = mm(i1,i2) +  dd( id)
+        }
+return; end
+</PRE></FONT>
+<P>
+The most typical application requires an additional step, inversion.
+In the inversion applications
+each bin contains a different number of data values.
+After the adjoint operation is performed,
+the inverse operator divides the bin value
+by the number of points in the bin.
+It is this inversion operator that is generally called binning.
+To find the number of data points in a bin,
+we can simply apply the adjoint of <TT>dpbin2()</TT> to pseudo data of all ones.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html">Linear interpolation</A>
+<B> Up:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node6.html">Nearest-neighbor coordinates</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

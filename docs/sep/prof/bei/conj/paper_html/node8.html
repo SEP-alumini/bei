@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Linear interpolation</TITLE>
+<META NAME="description" CONTENT="Linear interpolation">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">Causal integration</A>
+<B> Up:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html">Data-push binning</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00116000000000000000">
+Linear interpolation</A>
+</H2>
+<P><P>
+The <B>linear interpolation</B>
+operator is much like the binning operator but a little fancier.
+When we perform the forward operation, we take each data coordinate
+and see which two model mesh points bracket it.
+Then we pick up the two bracketing model values
+and weight each of them
+in proportion to their nearness to the data coordinate,
+and add them to get the data value (ordinate).
+The adjoint operation is adding a data value
+back into the model vector;
+using the same two weights,
+this operation distributes the ordinate value
+between the two nearest points in the model vector.
+For example, suppose we have a data point near each end of the model
+and a third data point exactly in the middle.
+Then for a model space 6 points long,
+as shown in Figure <A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html#fig:helgerud">1</A>,
+we have the operator in (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html#eqn:lintseq">8</A>).
+<P><CENTER>
+<A NAME="fig:helgerud">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/conj/Gif/helgerud.gif">helgerud</A>
+<BR>
+Figure 1</STRONG> 
+	Uniformly sampled model space
+	and irregularly sampled data space corresponding
+	to (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html#eqn:lintseq">8</A>).
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/conj/Gif/helgerud.gif" width=225 ALT = "helgerud"></TD>
+</TABLE>
+ <A HREF="../Gif/helgerud_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><A NAME="eqn:lintseq">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:lintseq">&#160;</A><IMG WIDTH="354" HEIGHT="123"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ d_0 \\  
+ d_1 \\  
+ d_2 
+ \end{ar...
+ ...m_1 \\  
+ m_2 \\  
+ m_3 \\  
+ m_4 \\  
+ m_5
+ \end{array}\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+The two weights in each row sum to unity.
+If a binning operator were used for the same data and model,
+the binning operator would contain a ``1.'' in each row.
+In one dimension (as here),
+data coordinates are often sorted into sequence,
+so that the matrix is crudely a diagonal matrix like equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node8.html#eqn:lintseq">8</A>).
+If the data coordinates covered the model space uniformly,
+the adjoint would roughly be the inverse.
+Otherwise,
+when data values pile up in some places and gaps remain elsewhere,
+the adjoint would be far from the inverse.
+<P><P>
+Subroutine <TT>lint1()</TT> does linear interpolation and its adjoint.
+<A NAME="_prog:lint1">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Linear interpolation 1-D, uniform model mesh to data coordinates and values.
+#
+subroutine lint1( adj, add, o1,d1,coordinate,     mm,m1,  dd, nd)
+integer i, im,    adj, add,                  id,     m1,      nd
+real    f, fx,gx,           o1,d1,coordinate(nd), mm(m1), dd( nd)
+call adjnull(     adj, add,                       mm,m1,  dd, nd)
+do id= 1, nd {
+        f = (coordinate(id)-o1)/d1;     i=f;     im= 1+i
+        if( 1&lt;=im &amp;&amp; im&lt;m1) {          fx=f-i;   gx= 1.-fx
+                if( adj == 0)                                   
+                        dd(id) = dd(id) + gx * mm(im) + fx * mm(im+1)
+                else {                                  
+                        mm(im  ) = mm(im  ) + gx * dd(id)
+                        mm(im+1) = mm(im+1) + fx * dd(id)
+                        }
+                }
+        }
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node9.html">Causal integration</A>
+<B> Up:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/conj/paper_html/node7.html">Data-push binning</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

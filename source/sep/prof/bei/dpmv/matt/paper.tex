@@ -1,0 +1,113 @@
+\par
+Migration and diffraction operators can be conceived
+and programmed in two different ways.
+Let $\vec {\bold t}$ denote data and $\vec {\bold z}$ denote the depth image.
+We have
+\begin{eqnarray}
+\vec {\bold t} &=& \bold H\ \vec {\bold z}
+	\quad\quad {\rm spray\ or\ push\ a\ Hyperbola\ into\ the\ output}  \\
+\vec {\bold z} &=& \bold C\ \vec {\bold t}
+	\quad\quad {\rm spray\ or\ push\ a\ semiCircle\ into\ the\ output}
+\end{eqnarray}
+The adjoints are
+\begin{eqnarray}
+\vec {\bold z} &=& \bold H' \; \vec {\bold t}
+	\quad\quad {\rm sum\ or\ pull\ a\ Hyperbola\ from\ the\ input}
+	\\
+\vec {\bold t} &=& \bold C' \; \vec {\bold z}
+	\quad\quad {\rm sum\ or\ pull\ a\ semiCircle\ from\ the\ input}
+\end{eqnarray}
+Generally
+we can choose between the two similar operators
+$\bold H \approx \bold C'$.
+For modelling we can make
+$\vec {\bold t}$ from either
+$\bold H  \vec {\bold z}$
+	or
+$\bold C' \vec {\bold z}$.
+For migration we can make
+$\vec {\bold z}$ from either
+$ \bold C  \vec {\bold t}$
+	or
+$ \bold H' \vec {\bold t}$.
+
+\par
+Analogous to the hyperbola push operator $\bold H$
+and semicircle push operator $\bold C$
+defined above, let us define $\bold C_h$ and $\bold H_h$
+for pushing ellipses and flat-topped hyperbolas.
+(Here $h$ is half the shot-geophone offset.)
+\begin{eqnarray}
+\vec {\bold z} &=& \bold C_h\ \vec {\bold t}
+        \quad\quad {\rm spray\ or\ push\ an\ ellipse\ into\ the\ output}
+ \\
+\vec {\bold t} &=& \bold H_h\ \vec {\bold z}
+\quad\quad {\rm spray\ or\ push\ a\ flattened\ hyperbola\ into\ the\ output}
+\end{eqnarray}
+
+
+\par
+Given data on a nonzero-offset section,
+we seek to convert it to a zero-offset section.
+Conceptually the simplest approach is to first
+migrate the constant offset data with an ellipsoid
+push operator $\bold C_h$ and then take each point
+on the ellipsoid and diffract it out
+to a zero-offset hyperbola with a push operator $\bold H_0$.
+The product of push operators
+$\bold R = \bold H_0 \bold C_h$
+is known as Rocca's smile.
+This smile operator includes both normal moveout and dip moveout.
+(We could say that dip moveout is defined by Rocca's smile
+after restoring the normal moveout.)
+
+
+\par
+Because of the approximation $\bold H \approx \bold C'$,
+we have four different ways to express the Rocca smile:
+\begin{equation}
+\bold R \eq
+		 \bold H_0 \bold C_h
+\quad\approx\quad
+		 \bold H_0 \bold H'_h
+\quad\approx\quad
+		 \bold C'_0 \bold C_h
+\quad\approx\quad
+		 \bold C'_0 \bold H'_h
+\end{equation}
+$\bold H_0 \bold H'_h$ says sum over a flat-top and then spray
+a regular hyperbola.
+More interesting is the operator $ \bold C'_0 \bold C_h$
+which says spray an ellipse and then sum over a circle.
+This approach,
+associated with Gerry Gardner,
+says that we are interested in all circles
+that are inside and tangent to an ellipse,
+since only the ones that are tangent
+will have a constructive interference.
+The last operator $\bold C'_0 \bold H'_h$,
+having two pull operators should have smoothest output.
+Sergey Fomel suggests an interesting illustration of it:
+Its adjoint is two push operators,
+$ \bold R' = \bold H_h \bold C_0$.
+$ \bold R'$ takes us from zero offset to nonzero offset
+first by pushing a data point to a semicircle
+and then by pushing points on the semicircle to flat-topped hyperbolas.
+As before, to make the hyperbolas more distinct,
+I broke the circle into dots along the circle
+and show the result in Figure \FIG{sergey}.
+\activesideplot{sergey}{width=3in}{matt}{
+	The adjoint of Rocca's smile
+	is a superposition of flattened hyperbolas,
+	each with its top on a circle.
+        }
+
+
+\par
+It is worth noticing
+that the concepts in this section
+are not limited to constant velocity
+but apply as well to $v(z)$.
+When we see analytic expressions for the Rocca operator,
+however, we will have a big chore, even in a constant velocity media.
+

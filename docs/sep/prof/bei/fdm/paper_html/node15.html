@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The Crank-Nicolson method</TITLE>
+<META NAME="description" CONTENT="The Crank-Nicolson method">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">Solving tridiagonal simultaneous equations</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">The leapfrog method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00136000000000000000">
+The Crank-Nicolson method</A>
+</H2>
+<P><P>
+The <B>Crank-Nicolson method</B> solves both the accuracy and the
+stability problem.
+Recall the difference representation of the <B>heat-flow equation</B> (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two9">27</A>).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="285" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img83.gif"
+ ALT="\begin{displaymath}
+q_{{t+1}}^x \ -\ q_t^x \eq a\ \left( q_t^{{x+1}} - 2
+q_t^x + q_t^{{x-1}} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+Now, instead of expressing the right-hand side entirely at time  <I>t</I>,
+it will be averaged at  <I>t</I> and  <I>t</I>+1, giving
+<A NAME="eqn:two12a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two12a">&#160;</A><IMG WIDTH="465" HEIGHT="32"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img84.gif"
+ ALT="\begin{displaymath}
+q_{{t+1}}^x - q_t^x \eq {a \over 2 }\left[
+\left( q_t^{{x+1}...
+ ...}^{{x+1}} - 2q_{{t+1}}^x + q_{{t+1}}^{{x-1}} \right) \, \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+This is called the <B>Crank-Nicolson method</B>.
+Defining a new parameter
+<IMG WIDTH="53" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img85.gif"
+ ALT="$\alpha = a/2$">,the difference star is 
+<A NAME="eqn:two12b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two12b">&#160;</A><IMG WIDTH="306" HEIGHT="217"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img86.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert lccc\vert c\vert} \hline
+& &\multicol...
+ ...column{3}{c}{} \\ \ $t$\ &\multicolumn{4}{c}{} \\ \end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+When placing this star over the data table, note that, 
+typically, three elements at a time cover unknowns.
+To say the same thing with equations,
+move all the  <I>t</I>+1 terms in
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two12a">30</A>) to the left and the <I>t</I> terms to the right, obtaining
+<A NAME="eqn:two13a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two13a">&#160;</A><IMG WIDTH="491" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img87.gif"
+ ALT="\begin{displaymath}
+- \alpha q_{{t+1}}^{{x+1}} \,+\,
+( 1+2 \alpha )q_{{t+1}}^x \...
+ ... q_t^{{x+1}} \,+\,
+(1-2 \alpha ) q_t^x \,+\, \alpha q_t^{{x-1}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+Now think of the left side of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13a">32</A>)
+as containing all the <EM>unknown</EM> quantities
+and the right side as containing all <EM>known</EM> quantities.
+Everything on the right can be combined into a single known quantity,
+say, <I>d</I><SUB><I>t</I></SUB><SUP><I>x</I></SUP>.
+Now we can rewrite equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13a">32</A>)
+as a set of simultaneous equations.
+For definiteness,
+take the  <I>x</I>-axis to be limited to five points.
+Then these equations are:
+<P><A NAME="eqn:two13b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:two13b">&#160;</A><IMG WIDTH="421" HEIGHT="107"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img88.gif"
+ ALT="\begin{displaymath}
+\left[
+\matrix {
+\matrix { e_{\rm left} \cr - \alpha_{}^{}\c...
+ ...rix {
+d_t^1 \cr d_t^2 \cr d_t^3 \cr d_t^4 \cr d_t^5 }
+}
+\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13a">32</A>) 
+does not give us each <I>q</I><SUB><I>t</I>+1</SUB><SUP><I>x</I></SUP>
+<EM>explicitly</EM>, but
+equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13b">33</A>) 
+gives them
+<EM>implicitly</EM> 
+by the solution of simultaneous equations.
+<P><P>
+The values  <IMG WIDTH="21" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img89.gif"
+ ALT="$e_{\rm left}$"> and  <IMG WIDTH="28" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img90.gif"
+ ALT="$e_{\rm right}$"> are adjustable
+and have to do with the side <B>boundary condition</B>s.
+The important thing to notice is that the matrix is <B>tridiagonal</B>, that is,
+except for three central diagonals all the elements of the
+matrix in (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13b">33</A>) are zero.
+The solution to such a set of simultaneous equations
+may be economically obtained.
+It turns out that the cost is only about twice 
+that of the <B>explicit method</B> given by (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two9">27</A>).
+In fact, this <B>implicit method</B> turns out to
+be cheaper, since the increased accuracy
+of (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node15.html#eqn:two13a">32</A>) over (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node13.html#eqn:two9">27</A>)
+allows the use of a much larger numerical choice of <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $">.A program that demonstrates the stability of the method,
+even for large  <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/img27.gif"
+ ALT="$ \Delta t $">,  is given next.
+<P><P>
+A <B>tridiagonal</B> simultaneous equation
+solving subroutine <TT>rtris()</TT> explained in the next section.
+The results are stable, as you can see.
+<P><P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node16.html">Solving tridiagonal simultaneous equations</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node9.html">FINITE DIFFERENCING IN (omega,x)-SPACE</A>
+<B> Previous:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/fdm/paper_html/node14.html">The leapfrog method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

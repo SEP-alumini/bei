@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Formal inversion</TITLE>
+<META NAME="description" CONTENT="Formal inversion">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">THE NORMAL MOVEOUT MAPPING</A>
+<B> Up:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">INTERPOLATION AS A MATRIX</A>
+<B> Previous:</B> <A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html">Looping over output space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00113000000000000000">
+Formal inversion</A>
+</H2>
+We have thought of equation&nbsp;(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html#eqn:interp1">1</A>)
+as a formula for finding <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img5.gif"
+ ALT="$\bold y$"> from <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$">.Now consider the opposite problem, finding <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$"> from <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img5.gif"
+ ALT="$\bold y$">.Begin by multiplying equation (<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html#eqn:interp2">2</A>)
+by the <B>transpose matrix</B>
+to define a new quantity <IMG WIDTH="8" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img6.gif"
+ ALT="$\tilde\bold x$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="339" HEIGHT="125"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img7.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ \tilde x_1 \\  
+ \tilde x_2 \\  ...
+ ...\\  
+ y_2 \\  y_3 \\  y_4 \\  y_5 \\  y_6
+ \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+<IMG WIDTH="8" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img6.gif"
+ ALT="$\tilde\bold x$"> is not the same as <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$">,but these two vectors have the same dimensionality
+and in many applications
+it may happen that
+<IMG WIDTH="8" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img6.gif"
+ ALT="$\tilde\bold x$"> is a good approximation to <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$">.In general, 
+<IMG WIDTH="8" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img6.gif"
+ ALT="$\tilde\bold x$"> may be called an ``image'' of <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$">.Finding the image is the first step of finding <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$"> itself.
+Formally, the problem is
+<A NAME="eqn:formalproblem">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:formalproblem">&#160;</A><IMG WIDTH="87" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img2.gif"
+ ALT="\begin{displaymath}
+\bold y \eq \bold B \, \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+And the formal solution to the problem is
+<A NAME="eqn:interpinv">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:interpinv">&#160;</A><IMG WIDTH="150" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img8.gif"
+ ALT="\begin{displaymath}
+\bold x \eq ({\bf B'\, B})^{-1} \, {\bf B'} \, \bold y\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+Formally, we verify this solution by substituting
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html#eqn:formalproblem">4</A>) into
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html#eqn:interpinv">5</A>).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="311" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img9.gif"
+ ALT="\begin{displaymath}
+\bold x \eq ( {\bf B' \, B} )^{-1} \, ({\bf B'} \, \bold B) \,\bold x
+ \eq \bold I \, \bold x \eq \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+In applications,
+the possible nonexistence of an inverse for the matrix <IMG WIDTH="35" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img10.gif"
+ ALT="$( {\bf B' \, B} )$">is always a topic for discussion.
+For now we simply examine this matrix for the interpolation problem.
+We see that it is diagonal:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="560" HEIGHT="123"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img11.gif"
+ ALT="\begin{displaymath}
+\bold B' \, \bold B
+\eq
+ \left[ 
+ \begin{array}
+{ccccccc}
+ 1...
+ ...& 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 2
+ \end{array} \right] \;\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+So, <IMG WIDTH="46" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img12.gif"
+ ALT="${\bf \tilde x}_1 = \bold x_1$">; but
+    <IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img13.gif"
+ ALT="${\bf \tilde x}_2 = 2 \bold x_2$">.To recover the original data,
+we need to divide <IMG WIDTH="8" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img14.gif"
+ ALT="${\bf \tilde x}$"> by the diagonal matrix <IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img15.gif"
+ ALT="$\bold B'\,\bold B$">.Thus, matrix inversion is easy here.
+<P><P>
+Equation
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html#eqn:interpinv">5</A>)
+has an illustrious reputation, which
+arises in the context of ``least squares.''
+<B>Least squares</B>
+is a general method for solving sets of equations
+that have more equations than unknowns.
+<P><P>
+Recovering <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img1.gif"
+ ALT="$\bold x$"> from <IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img5.gif"
+ ALT="$\bold y$"> using equation
+(<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node5.html#eqn:interpinv">5</A>)
+presumes the existence of the inverse of
+<IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img15.gif"
+ ALT="$\bold B'\,\bold B$">.As you might expect, this matrix is nonsingular when <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img16.gif"
+ ALT="${\bf B}$"><EM>stretches</EM> the data,
+because then a few data values are distributed
+among a greater number of locations.
+Where the transformation <EM>squeezes</EM> the data,
+<IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img15.gif"
+ ALT="$\bold B'\,\bold B$">must become singular,
+since returning
+uniquely to the uncompressed condition is impossible.
+<P><P>
+We can now understand why an adjoint operator is often an
+approximate inverse.
+This equivalency happens in proportion to the nearness of the matrix
+<IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img15.gif"
+ ALT="$\bold B'\,\bold B$">to an identity matrix.
+The interpolation example we have just examined is one in which
+<IMG WIDTH="26" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/img15.gif"
+ ALT="$\bold B'\,\bold B$">differs from an identity matrix merely by a scaling.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node6.html">THE NORMAL MOVEOUT MAPPING</A>
+<B> Up:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node2.html">INTERPOLATION AS A MATRIX</A>
+<B> Previous:</B> <A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/vela/paper_html/node4.html">Looping over output space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

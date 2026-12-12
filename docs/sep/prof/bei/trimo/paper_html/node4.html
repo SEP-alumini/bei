@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Adjoint of data acquisition</TITLE>
+<META NAME="description" CONTENT="Adjoint of data acquisition">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">NMO and stack with</A>
+<B> Up:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<B> Previous:</B> <A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Adjoint of data acquisition</A>
+</H2>
+Knowing how data is recorded,
+or how we would like it to be recorded,
+suggests various possibilities for data processing.
+Should we ignore the little rectangle functions,
+or should we include them in the data processing?
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#fig:migalias">4</A> shows a simple model and its implied data,
+along with migrations,
+with and without attention to aliasing the horizontal space axis.
+The figure shows that migration without attention to aliasing
+leads to systematic noise and (apparently) random noise.
+<P><CENTER>
+<A NAME="fig:migalias">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/migalias.gif" width=322 ALT = "migalias"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/migalias.gif">migalias</A>
+<BR>
+Figure 4</STRONG> 
+	Top left is a synthetic image.
+	Top right is synthetic data from the synthetic image.
+	Bottom are migrations of the data with and without
+	antialiasing.
+<P>
+<BR>
+ <A HREF="../Gif/migalias_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/migalias_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/migalias_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/migalias_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/migalias_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+This figure is based on realistic parameters
+except that I compute and display the results
+on a very coarse mesh (<IMG WIDTH="56" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img12.gif"
+ ALT="$20\times 100$">)to enable you to see clearly the phenomena of numerical analysis.
+No additional values were used between mesh points
+or off the edges of what is shown.
+<P><P>
+The practical need to limit operator aliasing
+is often reduced by three indirect measures.
+First is temporal low pass filtering
+which has the unfortunate side effect
+of reducing the temporal bandwidth.
+Second is dip limiting (limiting the aperture of the hyperbola)
+which has the unfortunate side effect of limiting the dip bandwidth.
+Third is interlacing the data traces.
+Interpolating the data also interpolates the operator
+so if enough trace interpolation is done, the operator is no longer subsampled.
+A disadvantage of data interpolation is that the data becomes more bulky.
+Here we attack the operator aliasing problem directly.
+<P><P>
+A simple program designed for antialiasing
+gave the result in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#fig:boxmo1">5</A>.
+A zero-offset signal is input to adjoint NMO to make
+synthetic data which is then NMO'ed and stacked.
+Notice that the end of each rectangle
+is the beginning of the rectangle at the next offset. <P><CENTER>
+<A NAME="fig:boxmo1">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/boxmo1.gif">boxmo1</A>
+<BR>
+Figure 5</STRONG> 
+	Rectangle smoothing during NMO and stacking.
+	Notice that the end of one rectangle exactly coincides
+	with the beginning of the rectangle at next larger offset.
+	Thus, rectangle width increases with offset and decreases with time.
+	(<TT>antialias=1.</TT>)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/bei/sep/prof/bei/trimo/Gif/boxmo1.gif" width=225 height=300 ALT = "boxmo1"></TD>
+</TABLE>
+ <A HREF="../Gif/boxmo1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/boxmo1_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/boxmo1_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/boxmo1_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/boxmo1_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+You might fear the coding that led up to Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#fig:boxmo1">5</A>
+is a fussy and inefficient business
+because of all the short little summation loops.
+Luckily, there is a marvelous little formula that allows
+us to express the integral under any of the little rectangles,
+no matter how many points it contains,
+by a single subtraction.
+Integration is the key.
+It is only necessary to realize that the sums are,
+like a definite integral,
+representable by the difference of the indefinite integral at each end.
+In other words, to find the sum of all the values between
+<TT>it</TT> and <TT>it+n</TT> we begin with
+a recursive summation such as <TT>qq(it)=qq(it-1)+pp(it)</TT>.
+Then, any sum of values like <TT>pp(it)+<IMG WIDTH="14" HEIGHT="2" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/img13.gif"
+ ALT="$\cdots $">+p(it+n)</TT> is simply
+<TT>qq(it+n+1) - qq(it) </TT>.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#fig:boxmo1">5</A> is not fully consistent with Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html#fig:nmotraj">1</A>.
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node4.html#fig:boxmo1">5</A> notice that the last point in each rectangular area
+overlaps the next rectangular area by one point.
+Overlap could be avoided by shortening each rectangle by one point,
+but then rectangles near the apex of the hyperbola
+would have <EM>zero length</EM> which is wholly unacceptable.
+Should we write a code to match Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html#fig:nmotraj">1</A>?
+This would be better, but far from perfect.
+Notice in Figure&nbsp;<A HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node1.html#fig:nmotraj">1</A> that a horizontal sum of the number of boxes
+is not a smooth function of time.
+To achieve more smoothness, we later turn to triangles,
+but first we look at some implementation details for rectangles.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node5.html">NMO and stack with</A>
+<B> Up:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<B> Previous:</B> <A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/bei/sep/prof/bei/trimo/paper_html/node3.html">MIMICING FIELD ARRAY ANTIALIASING</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+12/26/2000
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,42 @@
+#define DEBUG
+#define TUBEARGS -geometry 700x700
+#define USRLIBS SEPCLASSLIB
+#include <SEP.defs>
+#define FIGLIST whead awhead iawhead comp
+#define TA2VPLOT Ta2vplot title=" " > /dev/null
+
+default&: tube
+
+whead.H :   CLASSDATA/midpts.HH 
+	< CLASSDATA/midpts.HH Window n3=1 n1=1000 > whead.H
+
+awhead.H :  whead.H Ahead.x     ahead.p
+	 < whead.H Ahead.x par=ahead.p conj=1 > awhead.H
+
+iawhead.H : awhead.H Ahead.x 
+	< awhead.H Ahead.x conj=0 > iawhead.H
+
+mhead.H : Ahead.x spike.H
+	< spike.H Ahead.x conj=0 > mhead.H
+
+spike.H: 
+	Spike n1=75 n2=100 n3=1 k1=31 k2=41 > spike.H
+
+FIGDIR/%head.v : %head.H
+	< %head.H Byte pclip=100 > junk1.H
+	< junk1.H  TA2VPLOT  out=FIGDIR/%head.v
+
+FIGDIR/comp.v : whead.H iawhead.H
+	<   whead.H Byte pclip=100 > junk1.H
+	< iawhead.H Byte pclip=100 > junk2.H
+	Merge space=n axis=3 junk1.H junk2.H  > junk.h
+	< junk.h  TA2VPLOT  out=FIGDIR/comp.v
+
+clean&: jclean
+
+safe&:
+	-cp * Safe
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>
